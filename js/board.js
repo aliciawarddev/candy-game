@@ -38,10 +38,10 @@ const Board = (() => {
     [596, 598], [659, 617], [723, 656], [800, 679], [863, 656], [892, 598], [863, 534], [800, 504],
     [730, 508], [647, 527], [596, 495], [532, 482], [468, 514], [398, 534], [315, 592], [226, 585],
     [162, 559], [117, 527], [124, 488], [175, 475], [239, 482], [302, 491], [376, 482], [372, 460],
-    [347, 441], [302, 421], [258, 390], [245, 353], [264, 323], [309, 310], [353, 321], [392, 346],
+    [347, 441], [302, 421], [258, 390], [245, 353], [262, 331], [309, 320], [353, 331], [392, 352],
     [430, 372], [487, 405], [532, 419], [589, 432], [653, 445], [736, 450], [812, 430], [863, 385],
     [832, 340], [774, 295], [723, 254], [679, 205], [636, 174], [596, 202], [589, 243], [570, 295],
-    [526, 327], [468, 323], [417, 304], [366, 285], [321, 272], [239, 269], [175, 263], [137, 243],
+    [526, 327], [468, 323], [417, 296], [366, 272], [321, 258], [239, 257], [175, 255], [137, 243],
     [120, 205], [130, 159], [168, 117], [213, 106], [258, 114], [302, 146], [334, 179], [372, 211],
   ];
 
@@ -64,7 +64,23 @@ const Board = (() => {
       }
     }
     pts.push(w[w.length - 1]);
-    return pts;
+    return smooth(pts);
+  }
+
+  // Round off tight bends: replace each point by the average of its neighbors, a few times.
+  // Raise SMOOTHNESS for gentler curves, lower it to keep the bends sharper.
+  const SMOOTHNESS = 3, REACH = 16;
+  function smooth(pts) {
+    let cur = pts;
+    for (let pass = 0; pass < SMOOTHNESS; pass++) {
+      cur = cur.map((p, i) => {
+        const r = Math.min(REACH, i, cur.length - 1 - i); // shrink near the ends so Start and the finish stay put
+        let x = 0, y = 0;
+        for (let k = i - r; k <= i + r; k++) { x += cur[k][0]; y += cur[k][1]; }
+        return [x / (2 * r + 1), y / (2 * r + 1)];
+      });
+    }
+    return cur;
   }
 
   // Place the spaces evenly along the line.
@@ -85,7 +101,7 @@ const Board = (() => {
       spaces.push({
         x: pts[j][0] + (pts[j + 1][0] - pts[j][0]) * f,
         y: pts[j][1] + (pts[j + 1][1] - pts[j][1]) * f,
-        color: i === 0 || i === n - 1 ? null : CONFIG.colors[(i - 1) % CONFIG.colors.length],
+        color: i === 0 ? null : CONFIG.colors[(i - 1) % CONFIG.colors.length], // Start is white; every other tile has a color
       });
     }
     return pts;
