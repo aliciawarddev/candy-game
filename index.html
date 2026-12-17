@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sugar Road</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header><h1>Sugar Road</h1></header>
+  <main>
+    <svg id="board" aria-label="Game board"></svg>
+    <section id="panel">
+      <div id="turn"><img id="turn-img" alt=""><span id="turn-name"></span></div>
+      <div id="controls">
+        <div id="die">?</div>
+        <button id="roll">Roll</button>
+        <div id="card" hidden><img id="card-img" alt=""><span id="card-text"></span></div>
+      </div>
+      <p id="message"></p>
+      <button id="again" hidden>Play again</button>
+      <details id="rules">
+        <summary>How to play</summary>
+        <ul>
+          <li>Press Roll and move that many spaces.</li>
+          <li>&#9733; spaces: draw a card. Color cards send you to the next space of that color. Kingdom cards warp you to that kingdom.</li>
+          <li>&#8593; spaces: a shortcut that zooms you ahead.</li>
+          <li>&bull;&bull; spaces: Sticky Syrup. You miss your next turn.</li>
+          <li>First to reach Sugarcrown Palace wins!</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/cpu.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

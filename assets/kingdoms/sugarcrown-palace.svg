@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Sugarcrown Palace, the finish (placeholder) -->
+  <rect x="15" y="45" width="70" height="45" fill="#ffe08a" stroke="#c99a1e" stroke-width="3"/>
+  <rect x="10" y="30" width="18" height="60" fill="#ffd23f" stroke="#c99a1e" stroke-width="3"/>
+  <rect x="72" y="30" width="18" height="60" fill="#ffd23f" stroke="#c99a1e" stroke-width="3"/>
+  <path d="M35 45 L35 25 L43 35 L50 18 L57 35 L65 25 L65 45Z" fill="#ff6fae" stroke="#b8326f" stroke-width="3"/>
+  <rect x="42" y="65" width="16" height="25" rx="8" fill="#c99a1e"/>
+</svg>
