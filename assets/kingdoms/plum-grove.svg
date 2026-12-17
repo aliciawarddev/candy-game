@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gingersnap Plum Grove (placeholder) -->
+  <rect x="44" y="55" width="12" height="35" rx="4" fill="#a0642d"/>
+  <circle cx="50" cy="40" r="30" fill="#c98a4b" stroke="#8a4f17" stroke-width="3"/>
+  <circle cx="38" cy="36" r="7" fill="#7a3fa0"/><circle cx="58" cy="30" r="7" fill="#7a3fa0"/><circle cx="52" cy="50" r="7" fill="#7a3fa0"/>
+</svg>

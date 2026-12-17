@@ -2,13 +2,15 @@
 const Cards = (() => {
   let deck = [];
 
-  function build() {
+  // A new game starts with every candy. When the bag runs out mid-game it is refilled
+  // with the color candies only, because kingdom candies can be used just once per game.
+  function build(withKingdoms = true) {
     deck = [];
     CONFIG.colors.forEach(c => {
       for (let i = 0; i < 4; i++) deck.push({ type: 'color', color: c, times: 1 });
       deck.push({ type: 'color', color: c, times: 2 });
     });
-    CONFIG.kingdoms.slice(0, -1).forEach(k => deck.push({ type: 'kingdom', kingdom: k }));
+    if (withKingdoms) CONFIG.kingdoms.slice(0, -1).forEach(k => deck.push({ type: 'kingdom', kingdom: k }));
     for (let i = deck.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [deck[i], deck[j]] = [deck[j], deck[i]];
@@ -16,7 +18,7 @@ const Cards = (() => {
   }
 
   function draw() {
-    if (!deck.length) build();
+    if (!deck.length) build(false);
     return deck.pop();
   }
 

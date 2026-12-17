@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gummy Peaks (placeholder) -->
+  <path d="M5 90 Q15 25 35 40 Q50 5 65 40 Q85 25 95 90Z" fill="#ff7a8a" stroke="#fff" stroke-width="3"/>
+  <path d="M25 90 Q32 55 45 60 Q55 35 65 60 Q75 55 80 90Z" fill="#a98bff" opacity="0.85"/>
+  <circle cx="45" cy="30" r="3" fill="#fff"/><circle cx="58" cy="32" r="3" fill="#fff"/>
+</svg>

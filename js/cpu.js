@@ -1,7 +1,7 @@
-// The computer player. It just waits a moment, then rolls.
+// The computer player. It just waits a moment, then draws a candy.
 const CPU = {
   thinkTime: 900,
-  takeTurn(roll) {
-    setTimeout(roll, this.thinkTime);
+  takeTurn(drawCandy) {
+    setTimeout(drawCandy, this.thinkTime);
   },
 };

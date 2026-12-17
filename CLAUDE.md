@@ -4,11 +4,48 @@ Owner is new to coding. Keep every change small (one thing per request) and expl
 
 ## Rules of the game
 - 1 player (Pip) vs 1 computer (Bonbon Bot), taking turns.
-- Roll a die (1-6) and move that many spaces along the winding road.
-- Star spaces: draw a card. Color card = go to the next space of that color (double = twice). Kingdom card = warp to that kingdom (can move backward).
+- Each turn, draw one candy from the bag (no die). Color candy = go to the next space of that color (double = twice). Kingdom candy = warp to that kingdom (can move backward); each kingdom candy is used only once per game.
+- When the bag runs out, refill it with the color candies only.
+- (The rules are based on the 2025 board game rulebook Alicia supplied. We copy the mechanics only, never its names, characters or art. More rules from it are being added one at a time: same-space rule, split paths, 2-4 players, team mode.)
 - Arrow spaces: shortcut that jumps ahead.
 - Sticky Syrup spaces (dotted): miss your next turn.
-- First to reach Sugarcrown Palace (last space) wins. Exact roll not needed.
+- First to reach Sugarcrown Palace (last space) wins. Any color candy lands you on it (exact count not needed).
+
+## Story, characters, places (our own names; planned, being built in small steps)
+Story: Queen Truffle's Sugarcrown has vanished. Pip and Bonbon Bot race along Sugar Road to find it.
+Board shape, space count and color order follow the 1984 board Alicia chose. Candy themes match it, but every name and picture is our own.
+
+Characters (candy theme: name):
+- cotton candy king: King Floss
+- frosting queen: Queen Meringue
+- lollipop princess: Princess Bonnie Pop
+- licorice villain: Count Black Twist
+- peppermint lumberjack: Woodsman Wintergreen
+- purple gumdrop: Gumbert
+- peanut brittle granny: Granny Crackle
+- molasses blob: Squelch
+- gingerbread plum-tree keeper: Twiggle
+- gingerbread mama: Mama Gingersnap
+- chocolate swirl duke: Earl Ripple
+- gooey chocolate granny: Nana Fondue
+
+Places (candy theme: name). These replace the four old kingdoms.
+- castle at the end: Sugarcrown Palace
+- gingerbread plum trees: Gingersnap Plum Grove
+- gumdrop pass: Gummy Gap
+- gumdrop mountains: Gummy Peaks
+- ice cream sea: Sorbet Sea
+- licorice castle: Black Twist Tower
+- lollipop woods: Swirl-Pop Forest
+- molasses swamp: Treacle Marsh
+- peanut brittle house: Crackle Cottage
+- peppermint forest: Wintergreen Woods
+- rainbow trail (the shortcut): Ribbon Rise
+
+Perils (replace Sticky Syrup): you stay put until you draw a set color.
+- Lost in Swirl-Pop Forest
+- Stuck in Treacle Marsh
+- Gooey Gummies
 
 ## Files
 - `index.html` page layout

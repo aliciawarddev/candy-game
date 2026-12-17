@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Crackle Cottage (placeholder) -->
+  <rect x="20" y="45" width="60" height="45" fill="#e0a85a" stroke="#8a4f17" stroke-width="3"/>
+  <path d="M12 47 L50 15 L88 47Z" fill="#b8742e" stroke="#8a4f17" stroke-width="3"/>
+  <path d="M30 60 L42 70 L34 82 M62 55 L70 68 L60 80" fill="none" stroke="#8a4f17" stroke-width="2"/>
+  <rect x="43" y="62" width="14" height="28" rx="6" fill="#7a3f17"/>
+</svg>

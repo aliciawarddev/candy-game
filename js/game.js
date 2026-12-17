@@ -1,4 +1,4 @@
-// Turns, rolling, moving and winning.
+// Turns, drawing candies, moving and winning.
 const Game = (() => {
   const $ = id => document.getElementById(id);
   const last = () => CONFIG.totalSpaces - 1;
@@ -17,16 +17,15 @@ const Game = (() => {
     Cards.build();
     tokens.forEach((t, i) => place(i));
     $('card').hidden = true;
-    $('die').textContent = '?';
     updateTurn();
-    say('Press Roll to start your trip to Sugarcrown Palace!');
+    say('Press Draw a candy to start your trip to Sugarcrown Palace!');
   }
 
   function updateTurn() {
     const p = CONFIG.players[turn];
     $('turn-img').src = p.img;
     $('turn-name').textContent = p.cpu ? p.name + "'s turn" : 'Your turn';
-    $('roll').disabled = busy || over || p.cpu;
+    $('draw').disabled = busy || over || p.cpu;
   }
 
   async function walkTo(target) {
@@ -49,7 +48,7 @@ const Game = (() => {
   }
 
   // What happens on the space you land on.
-  async function land(canDraw) {
+  async function land() {
     const i = pos[turn];
     if (i >= last()) return;
     const kingdom = CONFIG.kingdoms.find(k => k.space === i);
@@ -61,32 +60,25 @@ const Game = (() => {
       await wait(700);
       pos[turn] = s.to; place(turn);
       await wait(700);
-      return land(true);
+      return land();
     }
     if (kind === 'sticky') {
       skip[turn] = true;
       say('Oh no! ' + who() + ' is stuck in Sticky Syrup and will miss a turn.');
       await wait(1200);
     }
-    if (kind === 'card' && canDraw) {
-      const card = Cards.draw();
-      showCard(card);
-      say(who() + ' drew a card: ' + Cards.describe(card));
-      await wait(1300);
-      await walkTo(Cards.target(card, i));
-      return land(false);
-    }
   }
 
-  async function roll() {
+  // Your turn: draw one candy from the bag and move to where it sends you.
+  async function drawCandy() {
     if (busy || over) return;
     busy = true; updateTurn();
-    $('card').hidden = true;
-    const n = 1 + Math.floor(Math.random() * CONFIG.dieSides);
-    $('die').textContent = n;
-    say(who() + ' rolled a ' + n + '.');
-    await walkTo(Math.min(pos[turn] + n, last()));
-    await land(true);
+    const card = Cards.draw();
+    showCard(card);
+    say(who() + ' drew a candy: ' + Cards.describe(card));
+    await wait(1300);
+    await walkTo(Cards.target(card, pos[turn]));
+    await land();
     if (pos[turn] >= last()) {
       over = true;
       say(CONFIG.players[turn].cpu ? who() + ' reached Sugarcrown Palace first. Try again!'
@@ -107,12 +99,12 @@ const Game = (() => {
       return nextTurn();
     }
     busy = false; updateTurn();
-    if (CONFIG.players[turn].cpu) { say(who() + ' is thinking...'); CPU.takeTurn(roll); }
-    else say('Your turn! Press Roll.');
+    if (CONFIG.players[turn].cpu) { say(who() + ' is thinking...'); CPU.takeTurn(drawCandy); }
+    else say('Your turn! Press Draw a candy.');
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    $('roll').addEventListener('click', roll);
+    $('draw').addEventListener('click', drawCandy);
     $('again').addEventListener('click', () => { $('again').hidden = true; start(); });
     start();
   });

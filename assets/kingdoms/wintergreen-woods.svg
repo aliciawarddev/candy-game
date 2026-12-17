@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Wintergreen Woods (placeholder) -->
+  <path d="M30 90 L30 40" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M30 80 L30 70 M30 60 L30 50" stroke="#ff4d6d" stroke-width="10"/>
+  <path d="M65 90 L65 25" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+  <path d="M65 80 L65 68 M65 56 L65 44 M65 32 L65 25" stroke="#2fbf71" stroke-width="12"/>
+  <circle cx="30" cy="35" r="9" fill="#7be0a8"/><circle cx="65" cy="18" r="11" fill="#7be0a8"/>
+</svg>

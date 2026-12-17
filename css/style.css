@@ -19,15 +19,15 @@ main { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; paddi
   background: #dff7e4; border-radius: 24px; border: 6px solid #fff;
   box-shadow: 0 4px 16px rgba(200, 80, 140, 0.2);
 }
-.road-edge { fill: none; stroke: #fff; stroke-width: 64; stroke-linecap: round; stroke-linejoin: round; }
-.road { fill: none; stroke: #fbe3c8; stroke-width: 52; stroke-linecap: round; stroke-linejoin: round; }
-.shortcut { fill: none; stroke: #ff6fae; stroke-width: 8; stroke-dasharray: 4 14; stroke-linecap: round; opacity: 0.8; }
-.space circle { stroke: #fff; stroke-width: 4; }
-.space text { font-size: 20px; font-weight: bold; text-anchor: middle; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,0.35); stroke-width: 3px; }
-.space.sticky circle { stroke: #7a4a2a; stroke-dasharray: 5 4; }
-.space.shortcut circle { stroke: #ff3d8b; stroke-width: 5; }
-.space.shortcut text { font-size: 26px; }
-.kingdom-ring { fill: none; stroke: #ffc400; stroke-width: 5; }
+.road-edge { fill: none; stroke: #fff; stroke-width: 44; stroke-linecap: round; stroke-linejoin: round; }
+.road { fill: none; stroke: #fbe3c8; stroke-width: 36; stroke-linecap: round; stroke-linejoin: round; }
+.shortcut { fill: none; stroke: #ff6fae; stroke-width: 6; stroke-dasharray: 3 11; stroke-linecap: round; opacity: 0.8; }
+.space rect { stroke: #fff; stroke-width: 2; }
+.space text { font-size: 13px; font-weight: bold; text-anchor: middle; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,0.35); stroke-width: 3px; }
+.space.sticky rect { stroke: #7a4a2a; stroke-dasharray: 4 3; }
+.space.shortcut rect { stroke: #ff3d8b; stroke-width: 4; }
+.space.shortcut text { font-size: 17px; }
+.kingdom-ring { fill: none; stroke: #ffc400; stroke-width: 4; }
 .kingdom-name { font-size: 15px; font-weight: bold; text-anchor: middle; fill: var(--text); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
 .token { transition: x 0.15s, y 0.15s; filter: drop-shadow(0 3px 2px rgba(0,0,0,0.3)); }
 
