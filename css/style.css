@@ -26,7 +26,6 @@ main { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; paddi
 .space.sticky polygon { stroke: #7a4a2a; stroke-width: 2; stroke-dasharray: 4 3; }
 .space.shortcut polygon { stroke: #ff3d8b; stroke-width: 3; }
 .space.shortcut text { font-size: 17px; }
-.kingdom-ring { fill: none; stroke: #ffc400; stroke-width: 4; }
 .kingdom-name { font-size: 15px; font-weight: bold; text-anchor: middle; fill: var(--text); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
 .token { transition: x 0.15s, y 0.15s; filter: drop-shadow(0 3px 2px rgba(0,0,0,0.3)); }
 
