@@ -15,7 +15,7 @@ const CONFIG = {
     { name: 'Bonbon Bot', img: 'assets/players/cpu.svg', cpu: true },
   ],
   kingdoms: [
-    { name: 'Gingersnap Plum Grove', space: 5, img: 'assets/kingdoms/plum-grove.svg' },
+    { name: 'Gingersnap Plum Grove', space: 1, img: 'assets/kingdoms/plum-grove.svg' },
     { name: 'Wintergreen Woods', space: 14, img: 'assets/kingdoms/wintergreen-woods.svg' },
     { name: 'Black Twist Tower', space: 30, img: 'assets/kingdoms/black-twist-tower.svg' },
     { name: 'Gummy Peaks', space: 40, img: 'assets/kingdoms/gummy-peaks.svg' },
@@ -27,9 +27,10 @@ const CONFIG = {
   ],
   // Land on "from" and you zoom ahead to "to"
   shortcuts: [
-    { from: 6, to: 59, name: 'Ribbon Rise' }, // near the start, jumps up to the left-middle
+    { from: 5, to: 56, name: 'Ribbon Rise', rainbow: true }, // the rainbow: from an orange tile near the start up to a purple tile above it
     { from: 32, to: 47, name: 'Gummy Gap' }, // skips the loop on the right
   ],
+  rainbowColors: ['#0b9ae4', '#52c393', '#e4d34b', '#da8a44', '#da545c'], // blue, green, yellow, orange, red
   sticky: [48, 87, 120], // placed where the 1984 board has its three "stay here" spaces
   cardSpaces: [], // star spaces are not used now: you draw a candy every turn instead
   cardBack: 'assets/cards/card-back.svg',
