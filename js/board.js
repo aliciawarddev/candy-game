@@ -157,10 +157,13 @@ const Board = (() => {
     });
 
     spaces.forEach((s, i) => {
-      const g = el('g', { class: 'space ' + kindOf(i) }, svg);
+      // the tile where the rainbow starts looks like any other tile (no arrow, no outline)
+      const plain = CONFIG.shortcuts.some(sc => sc.rainbow && sc.from === i);
+      const kind = plain ? '' : kindOf(i);
+      const g = el('g', { class: 'space ' + kind }, svg);
       const fill = s.color ? s.color.hex : '#ffffff';
       tileShape(i, 0, { fill }, g);
-      const label = i === 0 ? 'GO' : ICONS[kindOf(i)];
+      const label = i === 0 ? 'GO' : ICONS[kind];
       if (label) el('text', { x: s.x, y: s.y + 5 }, g).textContent = label;
     });
 
