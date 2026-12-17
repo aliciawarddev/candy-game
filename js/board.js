@@ -2,14 +2,31 @@
 const Board = (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const W = 1000, H = 1000; // the board is a square, like the real game board
-  let spaces = [], tile = 36; // tile = side length of one square space
+  let spaces = [], tile = 36; // tile = how wide the road is
+  let roadPts = [], roadLens = [], step = 36; // the road line, distance along it, and distance between spaces
 
-  // A square centered on a space and turned to follow the road.
-  function square(s, size, attrs, parent) {
-    return el('rect', Object.assign({
-      x: -size / 2, y: -size / 2, width: size, height: size, rx: 4,
-      transform: `translate(${s.x} ${s.y}) rotate(${s.angle})`,
-    }, attrs), parent);
+  // Find the point at distance s along the road, and which way the road points there.
+  function pointAt(s) {
+    let lo = 0, hi = roadLens.length - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (roadLens[mid] < s) lo = mid; else hi = mid; }
+    const a = roadPts[lo], b = roadPts[hi], len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const f = (s - roadLens[lo]) / (roadLens[hi] - roadLens[lo] || 1);
+    return { x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f, tx: (b[0] - a[0]) / len, ty: (b[1] - a[1]) / len };
+  }
+
+  // One space of the road: a piece of the road itself, bending the way the road bends.
+  // "extra" makes it a little wider on each side (used for the gold ring around places).
+  function tileShape(i, extra, attrs, parent) {
+    const half = tile / 2 + extra, total = roadLens[roadLens.length - 1];
+    const from = Math.max(0, (i - 0.5) * step), to = Math.min(total, (i + 0.5) * step);
+    const left = [], right = [];
+    for (let k = 0; k <= 8; k++) {
+      const p = pointAt(from + ((to - from) * k) / 8);
+      left.push([p.x - p.ty * half, p.y + p.tx * half]);
+      right.push([p.x + p.ty * half, p.y - p.tx * half]);
+    }
+    const points = left.concat(right.reverse()).map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+    return el('polygon', Object.assign({ points }, attrs), parent);
   }
 
   // The road's shape: Start at the bottom left, wind back and forth, finish at the top.
@@ -56,7 +73,9 @@ const Board = (() => {
     for (let i = 1; i < pts.length; i++)
       lens.push(lens[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     const total = lens[lens.length - 1], n = CONFIG.totalSpaces;
-    tile = (total / (n - 1)) * 0.94; // each square is almost as wide as the gap between spaces
+    step = total / (n - 1);
+    tile = step; // the road is as wide as each space is long
+    roadPts = pts; roadLens = lens;
     spaces = [];
     let j = 0;
     for (let i = 0; i < n; i++) {
@@ -66,7 +85,6 @@ const Board = (() => {
       spaces.push({
         x: pts[j][0] + (pts[j + 1][0] - pts[j][0]) * f,
         y: pts[j][1] + (pts[j + 1][1] - pts[j][1]) * f,
-        angle: Math.atan2(pts[j + 1][1] - pts[j][1], pts[j + 1][0] - pts[j][0]) * 180 / Math.PI, // which way the road points here
         color: i === 0 || i === n - 1 ? null : CONFIG.colors[(i - 1) % CONFIG.colors.length],
       });
     }
@@ -87,7 +105,6 @@ const Board = (() => {
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const d = 'M' + pts.map(p => p.join(',')).join(' L');
     el('path', { d, class: 'road-edge' }, svg);
-    el('path', { d, class: 'road' }, svg);
 
     CONFIG.shortcuts.forEach(s => {
       const a = spaces[s.from], b = spaces[s.to];
@@ -98,14 +115,14 @@ const Board = (() => {
     spaces.forEach((s, i) => {
       const g = el('g', { class: 'space ' + kindOf(i) }, svg);
       const fill = s.color ? s.color.hex : '#ffffff';
-      square(s, tile, { fill }, g);
+      tileShape(i, 0, { fill }, g);
       const label = i === 0 ? 'GO' : ICONS[kindOf(i)];
       if (label) el('text', { x: s.x, y: s.y + 5 }, g).textContent = label;
     });
 
     CONFIG.kingdoms.forEach(k => {
       const s = spaces[k.space];
-      square(s, tile + 10, { class: 'kingdom-ring' }, svg);
+      tileShape(k.space, 3, { class: 'kingdom-ring' }, svg);
       el('image', { href: k.img, x: s.x - 30, y: s.y - 92, width: 60, height: 60 }, svg);
       el('text', { x: s.x, y: s.y - 28, class: 'kingdom-name' }, svg).textContent = k.name;
     });

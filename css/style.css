@@ -20,12 +20,11 @@ main { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; paddi
   box-shadow: 0 4px 16px rgba(200, 80, 140, 0.2);
 }
 .road-edge { fill: none; stroke: #fff; stroke-width: 44; stroke-linecap: round; stroke-linejoin: round; }
-.road { fill: none; stroke: #fbe3c8; stroke-width: 36; stroke-linecap: round; stroke-linejoin: round; }
 .shortcut { fill: none; stroke: #ff6fae; stroke-width: 6; stroke-dasharray: 3 11; stroke-linecap: round; opacity: 0.8; }
-.space rect { stroke: #fff; stroke-width: 2; }
+.space polygon { stroke: none; }
 .space text { font-size: 13px; font-weight: bold; text-anchor: middle; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,0.35); stroke-width: 3px; }
-.space.sticky rect { stroke: #7a4a2a; stroke-dasharray: 4 3; }
-.space.shortcut rect { stroke: #ff3d8b; stroke-width: 4; }
+.space.sticky polygon { stroke: #7a4a2a; stroke-width: 2; stroke-dasharray: 4 3; }
+.space.shortcut polygon { stroke: #ff3d8b; stroke-width: 3; }
 .space.shortcut text { font-size: 17px; }
 .kingdom-ring { fill: none; stroke: #ffc400; stroke-width: 4; }
 .kingdom-name { font-size: 15px; font-weight: bold; text-anchor: middle; fill: var(--text); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
