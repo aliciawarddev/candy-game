@@ -15,22 +15,22 @@ const CONFIG = {
     { name: 'Bonbon Bot', img: 'assets/players/cpu.svg', cpu: true },
   ],
   kingdoms: [
-    { name: 'Gingersnap Plum Grove', space: 12, img: 'assets/kingdoms/plum-grove.svg' },
-    { name: 'Wintergreen Woods', space: 24, img: 'assets/kingdoms/wintergreen-woods.svg' },
-    { name: 'Black Twist Tower', space: 36, img: 'assets/kingdoms/black-twist-tower.svg' },
-    { name: 'Gummy Peaks', space: 52, img: 'assets/kingdoms/gummy-peaks.svg' },
-    { name: 'Crackle Cottage', space: 68, img: 'assets/kingdoms/crackle-cottage.svg' },
-    { name: 'Swirl-Pop Forest', space: 84, img: 'assets/kingdoms/swirl-pop-forest.svg' },
+    { name: 'Gingersnap Plum Grove', space: 5, img: 'assets/kingdoms/plum-grove.svg' },
+    { name: 'Wintergreen Woods', space: 14, img: 'assets/kingdoms/wintergreen-woods.svg' },
+    { name: 'Black Twist Tower', space: 30, img: 'assets/kingdoms/black-twist-tower.svg' },
+    { name: 'Gummy Peaks', space: 40, img: 'assets/kingdoms/gummy-peaks.svg' },
+    { name: 'Crackle Cottage', space: 62, img: 'assets/kingdoms/crackle-cottage.svg' },
+    { name: 'Swirl-Pop Forest', space: 78, img: 'assets/kingdoms/swirl-pop-forest.svg' },
     { name: 'Sorbet Sea', space: 99, img: 'assets/kingdoms/sorbet-sea.svg' },
-    { name: 'Treacle Marsh', space: 112, img: 'assets/kingdoms/treacle-marsh.svg' },
+    { name: 'Treacle Marsh', space: 123, img: 'assets/kingdoms/treacle-marsh.svg' },
     { name: 'Sugarcrown Palace', space: 133, img: 'assets/kingdoms/sugarcrown-palace.svg' }, // keep this one last
   ],
   // Land on "from" and you zoom ahead to "to"
   shortcuts: [
-    { from: 8, to: 46, name: 'Ribbon Rise' },
-    { from: 80, to: 107, name: 'Gummy Gap' },
+    { from: 6, to: 59, name: 'Ribbon Rise' }, // near the start, jumps up to the left-middle
+    { from: 32, to: 47, name: 'Gummy Gap' }, // skips the loop on the right
   ],
-  sticky: [31, 61, 90, 120], // Sticky Syrup: lose your next turn
+  sticky: [48, 86, 119], // placed where the 1984 board has its three "stay here" spaces
   cardSpaces: [], // star spaces are not used now: you draw a candy every turn instead
   cardBack: 'assets/cards/card-back.svg',
 };
