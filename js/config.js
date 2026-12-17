@@ -3,12 +3,12 @@ const CONFIG = {
   totalSpaces: 135, // space 0 is Start, then 134 colored tiles (counted from the 1984 board); the last tile is the finish
   // The colors repeat along the road in this order (read from the 1984 board: it starts red and ends purple).
   colors: [
-    { name: 'red', hex: '#ff5a6e' },
-    { name: 'purple', hex: '#a98bff' },
-    { name: 'yellow', hex: '#ffd23f' },
-    { name: 'blue', hex: '#4fc3f7' },
-    { name: 'orange', hex: '#ff9f43' },
-    { name: 'green', hex: '#5fd068' },
+    { name: 'red', hex: '#da545c' },
+    { name: 'purple', hex: '#9243bc' },
+    { name: 'yellow', hex: '#e4d34b' },
+    { name: 'blue', hex: '#0b9ae4' },
+    { name: 'orange', hex: '#da8a44' },
+    { name: 'green', hex: '#52c393' },
   ],
   players: [
     { name: 'Pip', img: 'assets/players/player.svg', cpu: false },

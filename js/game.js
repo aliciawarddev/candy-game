@@ -41,6 +41,10 @@ const Game = (() => {
     const c = $('card');
     c.hidden = false;
     c.style.background = card.type === 'color' ? card.color.hex : '#fff';
+    // white writing on dark cards (purple, blue, red), dark writing on light ones
+    const hex = card.type === 'color' ? card.color.hex : '#ffffff';
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    c.style.color = 0.299 * r + 0.587 * g + 0.114 * b < 160 ? '#fff' : '';
     $('card-img').hidden = card.type !== 'kingdom';
     if (card.type === 'kingdom') $('card-img').src = card.kingdom.img;
     $('card-text').textContent = card.type === 'kingdom' ? card.kingdom.name
