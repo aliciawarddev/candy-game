@@ -13,7 +13,7 @@ const Game = (() => {
   const pace = () => SPEEDS[settings.speed] || 1;
   const wait = ms => { const g = gen; return new Promise((res, rej) => setTimeout(() => (g === gen ? res() : rej(STALE)), ms * pace())); };
 
-  // Saving: the game is remembered in this browser, so you can visit the Characters or Cards page and come back.
+  // Saving: the game is remembered in this browser, so you can visit the Biomes or Cards page and come back.
   const SAVE_KEY = 'sugarRoadSave-86'; // (changes when the board changes, so an old saved game is never loaded onto a new board)
   function save() { localStorage.setItem(SAVE_KEY, JSON.stringify({ settings, pos, skip, turn })); }
   function loadSave() {
@@ -109,6 +109,7 @@ const Game = (() => {
     while (pos[turn] !== target) {
       pos[turn] += step;
       place(turn);
+      const tk = tokens[turn]; tk.classList.remove('step'); void tk.getBoundingClientRect(); tk.classList.add('step'); // a little hop at every step
       await wait(180);
     }
   }
@@ -234,6 +235,7 @@ const Game = (() => {
     // A character's pink tile gives a gift when you move onto it.
     const owner = dest !== start && giftOwner(pos[turn]);
     if (owner) {
+      Board.sparkle($('board'), pos[turn]);
       say(who() + ' landed on ' + owner.name + "'s pink tile: " + CONFIG.giftText[owner.gift]);
       await wait(1500);
       if (owner.gift === 'hop') {

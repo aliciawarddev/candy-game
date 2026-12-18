@@ -36,9 +36,9 @@ Owner is new to coding. Keep every change small (one thing per request) and expl
 - Live at https://aliciawarddev.github.io/candy-game/
 
 ## Extra pages
-- `characters.html` shows each character (a place for her drawings), `cards.html` shows every card. Both are linked under the title in `index.html`, along with the "How to play" box.
+- `biomes.html` shows each biome (area picture), `cards.html` shows every card. Both are linked under the title in `index.html`, along with the "How to play" box.
 - Fonts are saved in `assets/fonts` (Fredoka for text, Lilita One for the title), so nothing loads from the internet.
 - A "New game" button is under the title. The game is saved in the browser (localStorage) after every turn.
 - Setup box also has a Computer speed choice (slow/normal/fast). With two or more people, a "name's turn!" banner shows at each turn. "Play again" restarts with the same players.
-- The characters are Cotton Candy (pink), Rock Candy (blue), Peppermint (red candy canes), Gumdrop (purple), Licorice (green) and Lollipop (yellow); Cotton Candy (finish).
+- The biomes are Cotton Candy (pink), Rock Candy (blue), Peppermint (red candy canes), Gumdrop (purple), Licorice (green) and Lollipop (yellow); Cotton Candy (finish).
 - Later (ask her again): sound effects, phone/tablet testing.

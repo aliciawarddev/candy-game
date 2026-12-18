@@ -158,6 +158,13 @@ const Board = (() => {
     svg.innerHTML = '';
     const pts = layout();
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    // sprinkles scattered over the board (the same pattern every time)
+    let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const SPRINKLES = ['#ff7eb6', '#ffcf06', '#5cc8ff', '#b77cf0', '#f58a1f', '#5fdc9a'];
+    for (let n = 0; n < 140; n++) {
+      el('rect', { x: -9, y: -3.5, width: 18, height: 7, rx: 3.5, fill: SPRINKLES[Math.floor(rnd() * SPRINKLES.length)], opacity: 0.75,
+        transform: `translate(${Math.round(rnd() * W)},${Math.round(rnd() * H)}) rotate(${Math.round(rnd() * 180)})` }, svg);
+    }
     // a soft colored circle for each character: the open space where their picture will go
     CONFIG.kingdoms.forEach(k => {
       const [cx, cy] = k.at;
@@ -166,11 +173,11 @@ const Board = (() => {
       const defs = el('defs', {}, svg), gid = 'fade-' + k.space;
       const grad = el('radialGradient', { id: gid }, defs);
       el('stop', { offset: '0', 'stop-color': '#fff' }, grad);
-      el('stop', { offset: '0.62', 'stop-color': '#fff' }, grad);
+      el('stop', { offset: '0.8', 'stop-color': '#fff' }, grad);
       el('stop', { offset: '1', 'stop-color': '#000' }, grad);
       const mask = el('mask', { id: 'mask-' + k.space, maskUnits: 'userSpaceOnUse', x: cx - CIRCLE, y: cy - CIRCLE, width: CIRCLE * 2, height: CIRCLE * 2 }, defs);
       el('rect', { x: cx - CIRCLE, y: cy - CIRCLE, width: CIRCLE * 2, height: CIRCLE * 2, fill: 'url(#' + gid + ')' }, mask);
-      const im = el('image', { href: k.img, x: cx - CIRCLE, y: cy - CIRCLE, width: CIRCLE * 2, height: CIRCLE * 2, mask: 'url(#mask-' + k.space + ')', preserveAspectRatio: 'xMidYMid slice' }, svg);
+      const im = el('image', { href: k.img, x: cx - CIRCLE, y: cy - CIRCLE, width: CIRCLE * 2, height: CIRCLE * 2, class: 'area', style: 'animation-delay:-' + (k.space % 7) + 's', mask: 'url(#mask-' + k.space + ')', preserveAspectRatio: 'xMidYMid slice' }, svg);
       im.addEventListener('error', () => { im.remove(); el('circle', { cx, cy, r: CIRCLE * 0.8, fill: k.color }, svg); }); // (a plain colored circle if a picture is missing)
     });
     const d = 'M' + pts.map(p => p.join(',')).join(' L');
@@ -207,7 +214,7 @@ const Board = (() => {
       const w = k.name.length * 16 + 30;
       const r = parseInt(k.color.slice(1, 3), 16), gr = parseInt(k.color.slice(3, 5), 16), b = parseInt(k.color.slice(5, 7), 16);
       const ink = 0.299 * r + 0.587 * gr + 0.114 * b > 140 ? '#000000' : '#ffffff';
-      el('rect', { x: k.at[0] - w / 2, y: ty - 33, width: w, height: 46, rx: 18, fill: k.color, stroke: '#ffffff', 'stroke-width': 3 }, svg);
+      el('rect', { x: k.at[0] - w / 2, y: ty - 33, width: w, height: 46, rx: 18, fill: k.color, stroke: '#2a1a2a', 'stroke-width': 3.5 }, svg);
       const t = el('text', { x: k.at[0], y: ty, class: 'kingdom-name', style: `fill:${ink};stroke:none` }, svg);
       t.textContent = k.name;
     });
@@ -240,5 +247,17 @@ const Board = (() => {
     if (token.badge) { token.badge.setAttribute('x', s.x + offset); token.badge.setAttribute('y', s.y - TOKEN - 2); }
   }
 
-  return { render, placeToken, highlight, kindOf, get spaces() { return spaces; } };
+  // A little burst of sparkles on a tile (for landing on a pink tile).
+  function sparkle(svg, index) {
+    const s = spaces[index], g = el('g', {}, svg);
+    for (let n = 0; n < 6; n++) {
+      const a = n / 6 * Math.PI * 2 + 0.3;
+      const holder = el('g', { transform: `translate(${s.x},${s.y})` }, g);
+      el('path', { d: 'M0,-11 L3,-3 L11,0 L3,3 L0,11 L-3,3 L-11,0 L-3,-3 Z', class: 'spark', fill: ['#ffffff', '#ffcf06', '#ff7eb6'][n % 3], stroke: '#2a1a2a', 'stroke-width': 1.6, 'stroke-linejoin': 'round', style: `--dx:${Math.round(Math.cos(a) * 42)}px;--dy:${Math.round(Math.sin(a) * 42)}px` }, holder);
+    }
+    svg.insertBefore(g, svg.querySelector('.token'));
+    setTimeout(() => g.remove(), 1000);
+  }
+
+  return { render, placeToken, highlight, sparkle, kindOf, get spaces() { return spaces; } };
 })();

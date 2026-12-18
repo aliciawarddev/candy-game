@@ -4,12 +4,12 @@ const CONFIG = {
   coloredTiles: 86, // how many colored tiles there are. 86 starts on red and ends on the 15th purple (it must be 2 more than a multiple of 6)
   // The colors repeat along the road in this order (read from the 1984 board: it starts red and ends purple).
   colors: [
-    { name: 'red', hex: '#da545c' },
-    { name: 'purple', hex: '#9243bc' },
-    { name: 'yellow', hex: '#e4d34b' },
-    { name: 'blue', hex: '#0b9ae4' },
-    { name: 'orange', hex: '#da8a44' },
-    { name: 'green', hex: '#52c393' },
+    { name: 'red', hex: '#f23535' },
+    { name: 'purple', hex: '#a24ec6' },
+    { name: 'yellow', hex: '#ffcf06' },
+    { name: 'blue', hex: '#0a9ae6' },
+    { name: 'orange', hex: '#f58a1f' },
+    { name: 'green', hex: '#46a836' },
   ],
   // Everyone who can play. The setup box picks how many people and how many computers (2 to 4 players in all).
   // The smiley face tokens, in the order players join (the first player gets the first face, and so on).
@@ -28,11 +28,11 @@ const CONFIG = {
   // What a character's pink tile gives you when you land on it: 'again' = draw another candy.
   giftText: { again: 'Draw another candy!', hop: 'Hop ahead 3 tiles!' },
   kingdoms: [
-    { name: 'Rock Candy', gift: 'again', at: [252, 758], color: '#0b9ae4', space: 39, img: 'assets/areas/rock-candy.png', symbol: 'assets/symbols/rock-candy.png' },
-    { name: 'Lollipop', gift: 'again', at: [258, 1192], color: '#e4d34b', space: 8, img: 'assets/areas/lollipops.png', symbol: 'assets/symbols/lollipop.png' },
-    { name: 'Peppermint', gift: 'again', at: [248, 252], color: '#da545c', space: 70, img: 'assets/areas/candy-canes.png', symbol: 'assets/symbols/candy-cane.png' },
-    { name: 'Gumdrop', gift: 'again', at: [727, 495], color: '#9243bc', space: 55, img: 'assets/areas/gumdrops.png', symbol: 'assets/symbols/gumdrop.png' },
-    { name: 'Licorice', gift: 'again', at: [728, 1008], color: '#52c393', space: 24, img: 'assets/areas/licorice.png', symbol: 'assets/symbols/licorice.png' },
+    { name: 'Rock Candy', gift: 'again', at: [252, 758], color: '#0a9ae6', space: 39, img: 'assets/areas/rock-candy.png', symbol: 'assets/symbols/rock-candy.png' },
+    { name: 'Lollipop', gift: 'again', at: [258, 1192], color: '#ffcf06', space: 8, img: 'assets/areas/lollipops.png', symbol: 'assets/symbols/lollipop.png' },
+    { name: 'Peppermint', gift: 'again', at: [248, 252], color: '#f23535', space: 70, img: 'assets/areas/candy-canes.png', symbol: 'assets/symbols/candy-cane.png' },
+    { name: 'Gumdrop', gift: 'again', at: [727, 495], color: '#a24ec6', space: 55, img: 'assets/areas/gumdrops.png', symbol: 'assets/symbols/gumdrop.png' },
+    { name: 'Licorice', gift: 'again', at: [728, 1008], color: '#46a836', space: 24, img: 'assets/areas/licorice.png', symbol: 'assets/symbols/licorice.png' },
     { name: 'Cotton Candy', at: [828, 215], color: '#ffa6c9', space: 86, img: 'assets/areas/cotton-candy.png', symbol: 'assets/symbols/cotton-candy.png' }, // keep this one last (the final tile)
   ],
   // Land on "from" and you zoom ahead to "to"
@@ -40,7 +40,7 @@ const CONFIG = {
     { fromId: 'ribbon-a', toId: 'ribbon-b', name: 'Ribbon Rise', rainbow: true },
     { fromId: 'arch-a', toId: 'arch-b', name: 'Candy Arch', rainbow: true },
   ],
-  rainbowColors: ['#9243bc', '#0b9ae4', '#52c393', '#e4d34b', '#da8a44', '#da545c'], // purple, blue, green, yellow, orange, red
+  rainbowColors: ['#a24ec6', '#0a9ae6', '#46a836', '#ffcf06', '#f58a1f', '#f23535'], // purple, blue, green, yellow, orange, red
   cardBack: 'assets/cards/card-back.svg',
 
   // Extra tiles that sit BETWEEN the colored tiles. "after: 30" means "right after the 30th colored tile".

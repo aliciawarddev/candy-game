@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sugar Road: the characters</title>
+  <title>Sugar Road: the biomes</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
     #all { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; padding: 16px; }
@@ -15,7 +15,7 @@
   </style>
 </head>
 <body>
-  <header><h1 data-text="Characters"><span>Characters</span></h1></header>
+  <header><h1 data-text="Biomes"><span>Biomes</span></h1></header>
   <nav id="links"><a href="index.html">Back to the game</a></nav>
   <div id="all"></div>
   <script src="js/config.js"></script>
@@ -27,7 +27,7 @@
       box.className = 'who';
       box.innerHTML = '<div class="pic" style="background:' + k.color + '"><img src="' + k.img + '" alt="" onerror="this.remove()"></div><h2></h2><p></p>';
       box.querySelector('h2').textContent = k.name;
-      box.querySelector('p').textContent = last ? 'Waits at the finish, with a pink tile.' : 'Has their own pink tile and a pink card.';
+      box.querySelector('p').textContent = last ? 'Waits at the finish, with a pink tile.' : 'Has its own pink tile and a pink card.';
       document.getElementById('all').appendChild(box);
     });
   </script>
