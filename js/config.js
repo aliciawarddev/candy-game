@@ -15,10 +15,10 @@ const CONFIG = {
   // The smiley face tokens, in the order players join (the first player gets the first face, and so on).
   faces: ['assets/players/face-black.svg', 'assets/players/face-white.svg', 'assets/players/face-pink.svg', 'assets/players/face-blue.svg'],
   humans: [
-    { name: 'Pip', cpu: false },
+    { name: 'Plop', cpu: false },
     { name: 'Fizz', cpu: false },
-    { name: 'Jelly', cpu: false },
-    { name: 'Gumbo', cpu: false },
+    { name: 'Crackle', cpu: false },
+    { name: 'Snap', cpu: false },
   ],
   bots: [
     { name: 'Bonbon Bot', cpu: true },

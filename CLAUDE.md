@@ -3,7 +3,7 @@
 Owner is new to coding. Keep every change small (one thing per request) and explain results in plain words, no jargon.
 
 ## Rules of the game
-- 2 to 4 players, any mix of people (Pip, Fizz, Jelly, Gumbo) and computers (Bonbon Bot, Taffy Bot, Gizmo Bot), shown as smiley face tokens (black, white, pink, blue), chosen in a box at the start. Players taking turns can never share a tile: land on someone and you hop ahead to the next free tile.
+- 2 to 4 players, any mix of people (Plop, Fizz, Crackle, Snap) and computers (Bonbon Bot, Taffy Bot, Gizmo Bot), shown as smiley face tokens (black, white, pink, blue), chosen in a box at the start. Players taking turns can never share a tile: land on someone and you hop ahead to the next free tile.
 - Each turn, tap the candy pile to draw one candy (no die). Color candy = go to the next space of that color (double = twice, triple = three times). Rainbow candy = next rainbow start. Black candy = next black tile. Pink candy = go to that character's pink tile; only characters still ahead of you can be drawn. Nobody ever moves backward. The only punishment is a black tile (miss a turn). Landing on a character's pink tile (by moving there) lets you draw another candy. A badge above a token shows a missed turn. (There is no shield.)
 
 
