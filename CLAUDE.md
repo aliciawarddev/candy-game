@@ -8,7 +8,7 @@ Owner is new to coding. Keep every change small (one thing per request) and expl
 
 
 - Rainbow tiles (striped, at both ends of each rainbow): land on the start end and you take the shortcut. There are 2 rainbows.
-- Pink tiles: one right next to each character (5), plus the pink finish tile (Cotton Candy, no gift).
+- Pink tiles: one right next to each character (6, one per biome), plus the pink finish tile.
 - Black tiles (6, spread out): miss your next turn.
 - First to reach Sugarcrown Palace (last space) wins. Any color candy lands you on it (exact count not needed).
 

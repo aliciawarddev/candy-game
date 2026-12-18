@@ -17,8 +17,8 @@ const Cards = (() => {
       for (let i = 0; i < 2; i++) deck.push({ type: 'color', color: c, times: 2 });
       deck.push({ type: 'color', color: c, times: 3 });
     });
-    // one pink card per character: it takes you to THEIR pink tile (never the last character, who is the finish)
-    CONFIG.kingdoms.slice(0, -1).forEach(k => deck.push({ type: 'color', color: CONFIG.pinkColor, times: 1, kingdom: k }));
+    // one pink card per character: it takes you to THEIR pink tile (one for every biome)
+    CONFIG.kingdoms.forEach(k => deck.push({ type: 'color', color: CONFIG.pinkColor, times: 1, kingdom: k }));
     for (let i = 0; i < 3; i++) deck.push({ type: 'color', color: CONFIG.rainbowTileColor, times: 1 }); // rainbow: next rainbow tile (and zoom ahead)
     for (let i = 0; i < 3; i++) deck.push({ type: 'color', color: CONFIG.blackColor, times: 1 }); // black: next black tile, miss a turn
     for (let i = deck.length - 1; i > 0; i--) {

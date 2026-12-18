@@ -14,7 +14,7 @@ const Game = (() => {
   const wait = ms => { const g = gen; return new Promise((res, rej) => setTimeout(() => (g === gen ? res() : rej(STALE)), ms * pace())); };
 
   // Saving: the game is remembered in this browser, so you can visit the Biomes or Cards page and come back.
-  const SAVE_KEY = 'sugarRoadSave-86'; // (changes when the board changes, so an old saved game is never loaded onto a new board)
+  const SAVE_KEY = 'sugarRoadSave-87'; // (changes when the board changes, so an old saved game is never loaded onto a new board)
   function save() { localStorage.setItem(SAVE_KEY, JSON.stringify({ settings, pos, skip, turn })); }
   function loadSave() {
     try {
@@ -204,8 +204,8 @@ const Game = (() => {
     return true;
   }
 
-  // The character whose pink tile is space i (the finish belongs to Cotton Candy, who gives no gift).
-  const giftOwner = i => CONFIG.kingdoms.slice(0, -1).find(k => Cards.pinkTileOf(k) === i);
+  // The biome whose pink tile is space i.
+  const giftOwner = i => CONFIG.kingdoms.find(k => Cards.pinkTileOf(k) === i);
 
   // Your turn: draw one candy from the pile and move to where it sends you.
   async function drawCandy() {

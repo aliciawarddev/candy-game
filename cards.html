@@ -20,7 +20,7 @@
     // Shows one of every kind of card, drawn the same way as in the game. (Open this file by double-clicking it.)
     const cards = [];
     CONFIG.colors.forEach(c => { cards.push({ color: c, times: 1 }); cards.push({ color: c, times: 2 }); cards.push({ color: c, times: 3 }); });
-    CONFIG.kingdoms.slice(0, -1).forEach(k => cards.push({ color: CONFIG.pinkColor, times: 1, kingdom: k }));
+    CONFIG.kingdoms.forEach(k => cards.push({ color: CONFIG.pinkColor, times: 1, kingdom: k }));
     cards.push({ color: CONFIG.rainbowTileColor, times: 1 }, { color: CONFIG.blackColor, times: 1 });
     cards.forEach(card => {
       const hex = card.color.hex;
