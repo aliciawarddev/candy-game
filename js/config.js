@@ -22,7 +22,7 @@ const CONFIG = {
     { name: 'Chocolate', color: '#7b4a2a', space: 71, img: 'assets/kingdoms/crackle-cottage.svg' },
     { name: 'Peppermint', color: '#da545c', space: 94, img: 'assets/kingdoms/swirl-pop-forest.svg' },
     { name: 'Grape Gumdrop', color: '#9243bc', space: 102, img: 'assets/kingdoms/sorbet-sea.svg' },
-    { name: 'Sour Apple', color: '#52c393', space: 120, img: 'assets/kingdoms/treacle-marsh.svg' },
+    { name: 'Sour Apple', color: '#52c393', space: 118, img: 'assets/kingdoms/treacle-marsh.svg' },
     { name: 'Cotton Candy', color: '#ffa6c9', space: 128, img: 'assets/kingdoms/sugarcrown-palace.svg' }, // keep this one last (the final tile)
   ],
   // Land on "from" and you zoom ahead to "to"
