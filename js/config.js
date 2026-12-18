@@ -13,7 +13,7 @@ const CONFIG = {
   ],
   // Everyone who can play. The setup box picks how many people and how many computers (2 to 4 players in all).
   // The smiley face tokens, in the order players join (the first player gets the first face, and so on).
-  faces: ['assets/players/face-black.svg', 'assets/players/face-white.svg', 'assets/players/face-pink.svg', 'assets/players/face-blue.svg'],
+  faces: ['assets/players/plop.png', 'assets/players/fizz.png', 'assets/players/crackle.png', 'assets/players/snap.png'], // the four gumballs, in the order players join
   humans: [
     { name: 'Plop', cpu: false },
     { name: 'Fizz', cpu: false },
