@@ -2,18 +2,25 @@
 const Game = (() => {
   const $ = id => document.getElementById(id);
   const last = () => CONFIG.totalSpaces - 1;
-  let players = [], tokens, pos, skip, turn, busy, over;
+  let players = [], tokens, pos, skip, shield, turn, busy, over;
   let settings = { humans: 1, bots: 1 }; // how many people and how many computers (2 to 4 players in all)
-  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  // Every new game gets a new "generation". Waiting steps from an old game stop quietly, so
+  // pressing New game in the middle of a move can't mess up the next game.
+  let gen = 0;
+  const STALE = { stale: true };
+  const wait = ms => { const g = gen; return new Promise((res, rej) => setTimeout(() => (g === gen ? res() : rej(STALE)), ms)); };
 
   // Saving: the game is remembered in this browser, so you can visit the Characters or Cards page and come back.
   const SAVE_KEY = 'sugarRoadSave-86'; // (changes when the board changes, so an old saved game is never loaded onto a new board)
-  function save() { localStorage.setItem(SAVE_KEY, JSON.stringify({ settings, pos, skip, turn })); }
+  function save() { localStorage.setItem(SAVE_KEY, JSON.stringify({ settings, pos, skip, shield, turn })); }
   function loadSave() {
     try {
       const s = JSON.parse(localStorage.getItem(SAVE_KEY));
       const n = s.settings.humans + s.settings.bots;
-      return (n >= 2 && n <= 4 && s.pos.length === n && s.skip.length === n && s.pos.every(p => p >= 0 && p < last()) && s.turn >= 0 && s.turn < n) ? s : null;
+      if (!s.shield) s.shield = s.pos.map(() => false);
+      return (n >= 2 && n <= 4 && s.pos.length === n && s.skip.length === n && s.shield.length === n &&
+        s.pos.every(p => p >= 0 && p < last()) && s.turn >= 0 && s.turn < n) ? s : null;
     } catch (e) { return null; }
   }
 
@@ -23,29 +30,47 @@ const Game = (() => {
   function place(i) { Board.placeToken(tokens[i], pos[i], OFFSETS[players.length][i]); }
   const onlyOneHuman = () => players.filter(p => !p.cpu).length === 1;
 
+  // A little badge above each token: a shield, or "zzz" for a player who will miss a turn.
+  function setBadges() {
+    tokens.forEach((t, i) => { t.badge.textContent = (skip[i] ? '💤' : '') + (shield[i] ? '🛡️' : ''); });
+  }
+
+  // The computer's turn (it does nothing if the game was restarted while it was thinking).
+  function cpuGo() {
+    const g = gen;
+    CPU.takeTurn(() => { if (g === gen) drawCandy(); });
+  }
+
   // Start a new game with the people and computers chosen in the setup box.
   function start(saved) {
-    players = CONFIG.humans.slice(0, settings.humans).concat(CONFIG.bots.slice(0, settings.bots));
+    gen++;
+    players = CONFIG.humans.slice(0, settings.humans).concat(CONFIG.bots.slice(0, settings.bots))
+      .map((p, i) => Object.assign({}, p, { img: CONFIG.faces[i] }));
     tokens = Board.render($('board'), players);
     pos = saved ? saved.pos : players.map(() => 0);
     skip = saved ? saved.skip : players.map(() => false);
+    shield = saved ? saved.shield : players.map(() => false);
     turn = saved ? saved.turn : 0; busy = false; over = false;
     Cards.build();
     tokens.forEach((t, i) => place(i));
+    document.querySelectorAll('.confetti-box').forEach(e => e.remove());
     $('card').hidden = true;
     $('again').hidden = true;
     updateTurn();
     save();
     if (!saved) say('Tap the candy pile to start your trip to Sugarcrown Palace!');
-    else if (players[turn].cpu) { say('Welcome back! ' + who() + ' is thinking...'); CPU.takeTurn(drawCandy); }
+    else if (players[turn].cpu) { say('Welcome back! ' + who() + ' is thinking...'); cpuGo(); }
     else say('Welcome back! Your game was saved. ' + (onlyOneHuman() ? 'Tap the candy pile.' : who() + ', tap the candy pile.'));
   }
 
   function updateTurn() {
     const p = players[turn];
+    setBadges();
     $('turn-img').src = p.img;
     $('turn-name').textContent = p.cpu ? p.name + "'s turn" : (onlyOneHuman() ? 'Your turn' : p.name + "'s turn");
-    $('deck').classList.toggle('off', busy || over || p.cpu);
+    const off = busy || over || p.cpu;
+    $('deck').classList.toggle('off', off);
+    $('deck').setAttribute('aria-disabled', off);
   }
 
   async function walkTo(target) {
@@ -100,14 +125,55 @@ const Game = (() => {
       }
     }
     if (kind === 'black') {
-      skip[turn] = true;
-      say('Oh no! ' + who() + ' landed on a black tile and will miss a turn.');
+      if (shield[turn]) {
+        shield[turn] = false; setBadges();
+        say(who() + "'s shield blocks the black tile!");
+      } else {
+        skip[turn] = true; setBadges();
+        say('Oh no! ' + who() + ' landed on a black tile and will miss a turn.');
+      }
       await wait(1200);
     }
   }
 
+  // Confetti and a hopping token for the winner.
+  function celebrate() {
+    tokens[turn].classList.add('winner');
+    const box = document.createElement('div');
+    box.className = 'confetti-box';
+    const colors = CONFIG.colors.map(c => c.hex).concat([CONFIG.pinkColor.hex, '#ffffff']);
+    for (let i = 0; i < 120; i++) {
+      const p = document.createElement('span');
+      p.style.left = Math.random() * 100 + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = 2.5 + Math.random() * 2.5 + 's';
+      p.style.animationDelay = Math.random() * 1.5 + 's';
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 8000);
+  }
+
+  // Did the player who just moved reach the finish?
+  function checkWin() {
+    if (pos[turn] < last()) return false;
+    over = true; localStorage.removeItem(SAVE_KEY);
+    say(players[turn].cpu ? who() + ' reached Sugarcrown Palace first. Try again!'
+      : onlyOneHuman() ? 'You reached Sugarcrown Palace! You win!' : who() + ' reached Sugarcrown Palace and wins!');
+    $('again').hidden = false;
+    busy = false; updateTurn();
+    celebrate();
+    return true;
+  }
+
+  // The character whose pink tile is space i (the finish belongs to Cotton Candy, who gives no gift).
+  const giftOwner = i => CONFIG.kingdoms.slice(0, -1).find(k => Cards.pinkTileOf(k) === i);
+
   // Your turn: draw one candy from the pile and move to where it sends you.
   async function drawCandy() {
+    try { await playTurn(); } catch (e) { if (e !== STALE) throw e; }
+  }
+  async function playTurn() {
     if (busy || over) return;
     busy = true; updateTurn();
     const card = Cards.draw(pos[turn]);
@@ -123,22 +189,26 @@ const Game = (() => {
       if (pos[turn] < last()) await bumpAhead();
       await land();
     }
-    if (pos[turn] >= last()) {
-      over = true; localStorage.removeItem(SAVE_KEY);
-      say(players[turn].cpu ? who() + ' reached Sugarcrown Palace first. Try again!'
-        : onlyOneHuman() ? 'You reached Sugarcrown Palace! You win!' : who() + ' reached Sugarcrown Palace and wins!');
-      $('again').hidden = false;
-      busy = false; updateTurn();
-      return;
-    }
-    // A pink tile is a bonus: if you just moved onto one, you draw again.
-    if (dest !== start && Board.kindOf(pos[turn]) === 'pink') {
-      say(who() + ' landed on a pink tile: draw another candy!');
-      await wait(1300);
-      busy = false; updateTurn(); save();
-      if (players[turn].cpu) CPU.takeTurn(drawCandy);
-      else say('Pink tile! Tap the candy pile again.');
-      return;
+    if (checkWin()) return;
+
+    // A character's pink tile gives a gift when you move onto it.
+    const owner = dest !== start && giftOwner(pos[turn]);
+    if (owner) {
+      say(who() + ' landed on ' + owner.name + "'s pink tile: " + CONFIG.giftText[owner.gift]);
+      await wait(1500);
+      if (owner.gift === 'shield') { shield[turn] = true; setBadges(); }
+      if (owner.gift === 'hop') {
+        await walkTo(Math.min(pos[turn] + 3, last()));
+        if (pos[turn] < last()) await bumpAhead();
+        await land();
+        if (checkWin()) return;
+      }
+      if (owner.gift === 'again') {
+        busy = false; updateTurn(); save();
+        if (players[turn].cpu) cpuGo();
+        else say('Tap the candy pile again!');
+        return;
+      }
     }
     await nextTurn();
   }
@@ -146,13 +216,13 @@ const Game = (() => {
   async function nextTurn() {
     turn = (turn + 1) % players.length;
     if (skip[turn]) {
-      skip[turn] = false;
+      skip[turn] = false; setBadges();
       say(who() + ' is stuck on a black tile and skips this turn.');
       await wait(1300);
       return nextTurn();
     }
     busy = false; updateTurn(); save();
-    if (players[turn].cpu) { say(who() + ' is thinking...'); CPU.takeTurn(drawCandy); }
+    if (players[turn].cpu) { say(who() + ' is thinking...'); cpuGo(); }
     else say(onlyOneHuman() ? 'Your turn! Tap the candy pile.' : who() + ', tap the candy pile!');
   }
 
@@ -169,9 +239,22 @@ const Game = (() => {
     $('setup-hint').textContent = ok ? total + ' players in all.' : 'Pick 2 to 4 players in all.';
   }
 
+  // Pressing New game: stop everything, forget the saved game, and ask who is playing.
+  function newGame() {
+    if (!over && !confirm('Start a new game? Your current game will be lost.')) return;
+    gen++; busy = true; // any move that is still going stops by itself
+    localStorage.removeItem(SAVE_KEY);
+    openSetup();
+  }
+
+  // Tap the pile (or press Enter or Space while it is selected).
+  function pressPile() { if (!$('deck').classList.contains('off')) drawCandy(); }
+
   window.addEventListener('DOMContentLoaded', () => {
-    $('deck').addEventListener('click', () => { if (!$('deck').classList.contains('off')) drawCandy(); });
-    $('again').addEventListener('click', openSetup); // (a finished game is no longer saved)
+    $('deck').addEventListener('click', pressPile);
+    $('deck').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pressPile(); } });
+    $('again').addEventListener('click', openSetup);
+    $('new-open').addEventListener('click', newGame);
     $('humans').addEventListener('change', checkSetup);
     $('bots').addEventListener('change', checkSetup);
     $('setup-go').addEventListener('click', e => {

@@ -1,4 +1,10 @@
 /* Colors and fonts for the whole game */
+/* The fonts live inside the game folder (assets/fonts), so the game looks the same offline. Both are free (Open Font License). */
+@font-face { font-family: "Fredoka"; font-weight: 400; src: url(../assets/fonts/Fredoka-400.ttf) format("truetype"); font-display: swap; }
+@font-face { font-family: "Fredoka"; font-weight: 500; src: url(../assets/fonts/Fredoka-500.ttf) format("truetype"); font-display: swap; }
+@font-face { font-family: "Fredoka"; font-weight: 600; src: url(../assets/fonts/Fredoka-600.ttf) format("truetype"); font-display: swap; }
+@font-face { font-family: "Fredoka"; font-weight: 700; src: url(../assets/fonts/Fredoka-700.ttf) format("truetype"); font-display: swap; }
+@font-face { font-family: "Lilita One"; font-weight: 400; src: url(../assets/fonts/LilitaOne.ttf) format("truetype"); font-display: swap; }
 :root {
   --bg: #ffa6c9; /* same pink as the Cotton Candy circle */
   --accent: #ff6fae;
@@ -7,7 +13,7 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  font-family: "Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; /* round and playful (loaded from Google Fonts) */
+  font-family: "Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; /* round and playful */
   background: var(--bg);
   color: var(--text);
 }
@@ -120,3 +126,12 @@ dialog select { font: inherit; padding: 4px 8px; margin-right: 12px; }
   #board { max-width: calc((100vh - 175px) * 0.694); }
   #panel { max-width: 380px; }
 }
+
+/* Extras: keyboard focus, badges above the faces, the winner's hop and the confetti */
+#deck:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+.badge { font-size: 16px; pointer-events: none; }
+.token.winner { animation: hop 0.5s ease-in-out infinite; }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.confetti-box { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+.confetti-box span { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 2px; animation: fall 3s linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }

@@ -8,5 +8,7 @@
     </pattern>
   </defs>
   <rect x="0" y="0" width="70" height="100" fill="#ff8fc0"/>
-  <circle cx="35" cy="50" r="20" fill="url(#stripes)" stroke="#c2477a" stroke-width="3"/>
+  <circle cx="35" cy="50" r="22" fill="#fff"/>                 <!-- thin white outline (outside) -->
+  <circle cx="35" cy="50" r="20" fill="#c2477a"/>              <!-- thin dark outline -->
+  <circle cx="35" cy="50" r="18" fill="url(#stripes)"/>        <!-- striped candy -->
 </svg>

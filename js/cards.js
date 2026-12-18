@@ -64,5 +64,5 @@ const Cards = (() => {
       (card.times > 1 ? (card.times === 3 ? 'three ' : 'two ') + card.color.name + ' spaces' : card.color.name + ' space') + '.';
   }
 
-  return { build, draw, target, describe };
+  return { build, draw, target, describe, pinkTileOf };
 })();

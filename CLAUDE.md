@@ -3,8 +3,8 @@
 Owner is new to coding. Keep every change small (one thing per request) and explain results in plain words, no jargon.
 
 ## Rules of the game
-- 2 to 4 players, any mix of people (Pip, Fizz, Jelly, Gumbo) and computers (Bonbon Bot, Taffy Bot, Gizmo Bot), chosen in a box at the start. Players taking turns can never share a tile: land on someone and you hop ahead to the next free tile.
-- Each turn, tap the candy pile to draw one candy (no die). Color candy = go to the next space of that color (double = twice, triple = three times). Rainbow candy = next rainbow start. Black candy = next black tile. Pink candy = go to that character's pink tile; only characters still ahead of you can be drawn. Nobody ever moves backward. The only punishment is a black tile (miss a turn). Landing on a pink tile (by moving there) gives a bonus: draw again.
+- 2 to 4 players, any mix of people (Pip, Fizz, Jelly, Gumbo) and computers (Bonbon Bot, Taffy Bot, Gizmo Bot), shown as smiley face tokens (black, white, pink, blue), chosen in a box at the start. Players taking turns can never share a tile: land on someone and you hop ahead to the next free tile.
+- Each turn, tap the candy pile to draw one candy (no die). Color candy = go to the next space of that color (double = twice, triple = three times). Rainbow candy = next rainbow start. Black candy = next black tile. Pink candy = go to that character's pink tile; only characters still ahead of you can be drawn. Nobody ever moves backward. The only punishment is a black tile (miss a turn). Landing on a character's pink tile (by moving there) gives that character's gift: draw again (Lemon Drop, Sour Apple), a shield that blocks the next black tile (Rock Candy, Grape Gumdrop), or a hop ahead 3 tiles (Peppermint). A badge above a token shows a shield or a missed turn.
 - When the bag runs out, refill it with the color candies only.
 - (The rules are based on the 2025 board game rulebook Alicia supplied. We copy the mechanics only, never its names, characters or art. More rules from it are being added one at a time: same-space rule, split paths, 2-4 players, team mode.)
 - Rainbow tiles (striped, at both ends of each rainbow): land on the start end and you take the shortcut. There are 2 rainbows.
@@ -73,3 +73,5 @@ Perils (replace Sticky Syrup): you stay put until you draw a set color.
 
 ## Extra pages
 - `characters.html` shows each character (a place for her drawings), `cards.html` shows every card. Both are linked under the title in `index.html`, along with the "How to play" box.
+- Fonts are saved in `assets/fonts` (Fredoka for text, Lilita One for the title), so nothing loads from the internet.
+- A "New game" button is under the title. The game is saved in the browser (localStorage) after every turn.

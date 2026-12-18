@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- A simple smiley face token (placeholder: replace with your own drawing, keep the file name) -->
+  <circle cx="50" cy="50" r="42" fill="#000000" stroke="#ffffff" stroke-width="8"/>
+  <circle cx="36" cy="42" r="6" fill="#ffffff"/><circle cx="64" cy="42" r="6" fill="#ffffff"/>
+  <path d="M30 60 Q50 82 70 60" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>

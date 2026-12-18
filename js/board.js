@@ -201,7 +201,12 @@ const Board = (() => {
       t.textContent = k.name;
     });
 
-    return players.map(p => el('image', { href: p.img, width: 34, height: 34, class: 'token' }, svg));
+    // one face per player, plus a little badge above it (for a shield or a missed turn)
+    return players.map(p => {
+      const token = el('image', { href: p.img, width: 34, height: 34, class: 'token' }, svg);
+      token.badge = el('text', { class: 'badge', 'text-anchor': 'middle' }, svg);
+      return token;
+    });
   }
 
   // Draw a pulsing gold ring around a tile (or remove it when index is null).
@@ -216,6 +221,7 @@ const Board = (() => {
     const s = spaces[index];
     token.setAttribute('x', s.x - 17 + offset);
     token.setAttribute('y', s.y - 24);
+    if (token.badge) { token.badge.setAttribute('x', s.x + offset); token.badge.setAttribute('y', s.y - 28); }
   }
 
   return { render, placeToken, highlight, kindOf, get spaces() { return spaces; } };

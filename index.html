@@ -4,15 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sugar Road</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Lilita+One&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header><h1 data-text="Sugar Road"><span>Sugar Road</span></h1></header>
   <nav id="links">
     <button id="help-open" type="button">How to play</button>
+    <button id="new-open" type="button">New game</button>
     <a href="characters.html">Characters</a>
     <a href="cards.html">Cards</a>
   </nav>
@@ -33,9 +31,9 @@
       <li>Race along the road to the pink finish tile. The first one there wins.</li>
       <li>On your turn, tap the candy pile. The card you flip tells you where to go: a color card sends you to the next tile of that color (double and triple cards do it twice or three times).</li>
       <li><b>Pink card:</b> hop to that character's pink tile. <b>Rainbow card:</b> go to the next rainbow and zoom ahead. <b>Black card:</b> bad luck, you go to the next black tile.</li>
-      <li><b>Pink tile:</b> if you land on one, draw again!</li>
+      <li><b>Pink tiles:</b> each character has one, and each gives a gift: draw another candy, a shield that blocks your next black tile, or a hop ahead 3 tiles. Rock Candy and Grape Gumdrop give shields, Lemon Drop and Sour Apple let you draw again, and Peppermint hops you ahead.</li>
       <li><b>Rainbow tile:</b> land on the start of a rainbow and you ride it ahead.</li>
-      <li><b>Black tile:</b> you miss your next turn. It is the only bad tile.</li>
+      <li><b>Black tile:</b> you miss your next turn (a shield stops this). It is the only bad tile.</li>
       <li>Nobody ever moves backwards. If you land on a tile someone is already on, you hop ahead to the next free one.</li>
     </ul>
     <button id="help-close" type="button">Got it!</button>
@@ -47,14 +45,14 @@
       <div id="turn"><img id="turn-img" alt=""><span id="turn-name"></span></div>
       <div id="controls">
         <div id="pile">
-          <img id="deck" src="assets/cards/card-back.svg" alt="Tap the pile to draw a candy">
+          <img id="deck" src="assets/cards/card-back.svg" alt="Candy pile: press to draw a candy" role="button" tabindex="0" aria-label="Candy pile: press Enter to draw a candy">
           <div id="card" hidden>
             <div class="face back"><img src="assets/cards/card-back.svg" alt=""></div>
             <div class="face front" id="card-front"><img id="card-img" alt=""><span id="card-text"></span></div>
           </div>
         </div>
       </div>
-      <p id="message"></p>
+      <p id="message" aria-live="polite"></p>
       <button id="again" hidden>Play again</button>
     </section>
   </main>

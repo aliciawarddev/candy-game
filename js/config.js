@@ -12,23 +12,27 @@ const CONFIG = {
     { name: 'green', hex: '#52c393' },
   ],
   // Everyone who can play. The setup box picks how many people and how many computers (2 to 4 players in all).
+  // The smiley face tokens, in the order players join (the first player gets the first face, and so on).
+  faces: ['assets/players/face-black.svg', 'assets/players/face-white.svg', 'assets/players/face-pink.svg', 'assets/players/face-blue.svg'],
   humans: [
-    { name: 'Pip', img: 'assets/players/player.svg', cpu: false },
-    { name: 'Fizz', img: 'assets/players/player2.svg', cpu: false },
-    { name: 'Jelly', img: 'assets/players/player3.svg', cpu: false },
-    { name: 'Gumbo', img: 'assets/players/player4.svg', cpu: false },
+    { name: 'Pip', cpu: false },
+    { name: 'Fizz', cpu: false },
+    { name: 'Jelly', cpu: false },
+    { name: 'Gumbo', cpu: false },
   ],
   bots: [
-    { name: 'Bonbon Bot', img: 'assets/players/cpu.svg', cpu: true },
-    { name: 'Taffy Bot', img: 'assets/players/cpu2.svg', cpu: true },
-    { name: 'Gizmo Bot', img: 'assets/players/cpu3.svg', cpu: true },
+    { name: 'Bonbon Bot', cpu: true },
+    { name: 'Taffy Bot', cpu: true },
+    { name: 'Gizmo Bot', cpu: true },
   ],
+  // What a character's pink tile gives you when you land on it: 'again' = draw another candy, 'shield' = blocks your next black tile, 'hop' = move ahead 3 tiles.
+  giftText: { again: 'Draw another candy!', shield: 'A shield that blocks your next black tile!', hop: 'Hop ahead 3 tiles!' },
   kingdoms: [
-    { name: 'Rock Candy', at: [241, 758], color: '#0b9ae4', space: 39, img: 'assets/kingdoms/wintergreen-woods.svg' },
-    { name: 'Lemon Drop', at: [240, 1212], color: '#e4d34b', space: 8, img: 'assets/kingdoms/gummy-peaks.svg' },
-    { name: 'Peppermint', at: [219, 244], color: '#da545c', space: 70, img: 'assets/kingdoms/swirl-pop-forest.svg' },
-    { name: 'Grape Gumdrop', at: [727, 495], color: '#9243bc', space: 55, img: 'assets/kingdoms/sorbet-sea.svg' },
-    { name: 'Sour Apple', at: [746, 1015], color: '#52c393', space: 24, img: 'assets/kingdoms/treacle-marsh.svg' },
+    { name: 'Rock Candy', gift: 'shield', at: [241, 758], color: '#0b9ae4', space: 39, img: 'assets/kingdoms/wintergreen-woods.svg' },
+    { name: 'Lemon Drop', gift: 'again', at: [240, 1212], color: '#e4d34b', space: 8, img: 'assets/kingdoms/gummy-peaks.svg' },
+    { name: 'Peppermint', gift: 'hop', at: [219, 244], color: '#da545c', space: 70, img: 'assets/kingdoms/swirl-pop-forest.svg' },
+    { name: 'Grape Gumdrop', gift: 'shield', at: [727, 495], color: '#9243bc', space: 55, img: 'assets/kingdoms/sorbet-sea.svg' },
+    { name: 'Sour Apple', gift: 'again', at: [746, 1015], color: '#52c393', space: 24, img: 'assets/kingdoms/treacle-marsh.svg' },
     { name: 'Cotton Candy', at: [833, 125], color: '#ffa6c9', space: 86, img: 'assets/kingdoms/sugarcrown-palace.svg' }, // keep this one last (the final tile)
   ],
   // Land on "from" and you zoom ahead to "to"
