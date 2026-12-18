@@ -69,7 +69,7 @@ button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #
 .face.front img { width: 60px; }
 .face.front img[hidden] { display: none; }
 /* the light glow on the tile the candy is sending you to */
-.target-ring { fill: rgba(255, 255, 255, 0.35); stroke: #fffbe6; stroke-width: 5; stroke-linejoin: round; filter: drop-shadow(0 0 6px #fff7b0) drop-shadow(0 0 3px #fff); animation: ring 0.7s ease-in-out infinite alternate; pointer-events: none; }
+.target-ring { fill: none; stroke: #fffbe6; stroke-width: 5; stroke-linejoin: round; filter: drop-shadow(0 0 6px #fff7b0) drop-shadow(0 0 3px #fff); animation: ring 0.7s ease-in-out infinite alternate; pointer-events: none; }
 @keyframes ring { from { opacity: 0.5; } to { opacity: 1; } }
 #message { font-size: 1.1rem; min-height: 2.6em; margin: 6px 0; }
 
