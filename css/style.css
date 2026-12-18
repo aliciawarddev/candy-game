@@ -78,7 +78,21 @@ button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #
 @keyframes ring { from { opacity: 0.5; } to { opacity: 1; } }
 #message { font-size: 1.1rem; min-height: 2.6em; margin: 6px 0; }
 
-@media (min-width: 1300px) {
+
+/* Small screens: the panel (turn + candy pile) stays stuck to the bottom of the screen while you scroll. */
+#panel { position: sticky; bottom: 8px; z-index: 5; }
+
+/* Wider screens: the panel sits beside the board so the candy pile is always on screen. */
+@media (min-width: 860px) {
   main { flex-wrap: nowrap; align-items: flex-start; }
-  #panel { max-width: 320px; }
+  #panel { max-width: 320px; bottom: auto; top: 12px; }
+}
+
+/* ...and on small screens it is made compact so it doesn't cover much of the board. */
+@media (max-width: 859px) {
+  #panel { padding: 6px 12px; border-radius: 16px; }
+  #turn { font-size: 1rem; }
+  #pile { zoom: 0.6; }
+  #controls { min-height: 0; margin: 4px 0; }
+  #message { font-size: 0.9rem; min-height: 2.2em; margin: 2px 0; }
 }
