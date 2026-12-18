@@ -101,7 +101,7 @@ const Board = (() => {
       spaces.push({
         x: pts[j][0] + (pts[j + 1][0] - pts[j][0]) * f,
         y: pts[j][1] + (pts[j + 1][1] - pts[j][1]) * f,
-        color: i === 0 ? null : CONFIG.colors[(i - 1) % CONFIG.colors.length], // Start is white; every other tile has a color
+        color: CONFIG.spaceColors[i], // Start is white (null); pink event spaces are mixed in
       });
     }
     return pts;

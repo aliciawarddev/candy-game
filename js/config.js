@@ -1,6 +1,6 @@
 // All names, pictures and board settings live here. Change these to customize the game.
 const CONFIG = {
-  totalSpaces: 135, // space 0 is Start, then 134 colored tiles (counted from the 1984 board); the last tile is the finish
+  totalSpaces: 129, // space 0 is Start, then 128 colored tiles (22 red ... ends on the 22nd purple); 6 pink event spaces are added below
   // The colors repeat along the road in this order (read from the 1984 board: it starts red and ends purple).
   colors: [
     { name: 'red', hex: '#da545c' },
@@ -23,7 +23,7 @@ const CONFIG = {
     { name: 'Swirl-Pop Forest', space: 79, img: 'assets/kingdoms/swirl-pop-forest.svg' },
     { name: 'Sorbet Sea', space: 100, img: 'assets/kingdoms/sorbet-sea.svg' },
     { name: 'Treacle Marsh', space: 124, img: 'assets/kingdoms/treacle-marsh.svg' },
-    { name: 'Sugarcrown Palace', space: 134, img: 'assets/kingdoms/sugarcrown-palace.svg' }, // keep this one last (the final tile)
+    { name: 'Sugarcrown Palace', space: 128, img: 'assets/kingdoms/sugarcrown-palace.svg' }, // keep this one last (the final tile)
   ],
   // Land on "from" and you zoom ahead to "to"
   shortcuts: [
@@ -34,4 +34,25 @@ const CONFIG = {
   sticky: [48, 87, 120], // placed where the 1984 board has its three "stay here" spaces
   cardSpaces: [], // star spaces are not used now: you draw a candy every turn instead
   cardBack: 'assets/cards/card-back.svg',
+  // Pastel pink event spaces. Each number is the colored tile it comes right AFTER
+  // (counted along the road: 8 = 2nd purple, 16 = 3rd blue, 40 = 7th blue, 71 = 12th orange, 91 = 16th red, 98 = 17th purple).
+  eventSpaces: [8, 16, 40, 71, 91, 98],
+  eventColor: { name: 'Pink event', hex: '#ffc8dd', event: true },
 };
+
+// Add the pink spaces to the road. All the numbers above count only the colored tiles,
+// so move every place, shortcut and sticky space along to make room for the new pink ones.
+(() => {
+  const ev = CONFIG.eventSpaces;
+  const shift = n => n + ev.filter(e => e < n).length;
+  CONFIG.kingdoms.forEach(k => { k.space = shift(k.space); });
+  CONFIG.shortcuts.forEach(s => { s.from = shift(s.from); s.to = shift(s.to); });
+  CONFIG.sticky = CONFIG.sticky.map(shift);
+  CONFIG.totalSpaces += ev.length;
+  // what color is each space? (0 = Start, which is white)
+  CONFIG.spaceColors = [null];
+  for (let n = 1; n <= 128; n++) {
+    CONFIG.spaceColors.push(CONFIG.colors[(n - 1) % CONFIG.colors.length]);
+    if (ev.includes(n)) CONFIG.spaceColors.push(CONFIG.eventColor);
+  }
+})();
