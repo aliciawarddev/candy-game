@@ -159,7 +159,7 @@ const Board = (() => {
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     // a soft colored circle for each character: the open space where their picture will go
     CONFIG.kingdoms.forEach(k => {
-      el('circle', { cx: k.at[0], cy: k.at[1], r: CIRCLE, fill: k.color }, svg);
+      el('circle', { cx: k.at[0], cy: k.at[1], r: CIRCLE, fill: k.color, stroke: '#ffffff', 'stroke-width': 8 }, svg);
     });
     const d = 'M' + pts.map(p => p.join(',')).join(' L');
     el('path', { d, class: 'road-edge', style: 'stroke-width:' + (tile + 14) }, svg); // white outline: 7 wider on each side of the road
@@ -179,7 +179,7 @@ const Board = (() => {
     spaces.forEach((s, i) => {
       const kind = kindOf(i);
       const g = el('g', { class: 'space ' + kind }, svg);
-      const fill = s.color ? s.color.hex : '#ffffff';
+      const fill = (i === 0 || i === spaces.length - 1) ? CONFIG.pinkColor.hex : (s.color ? s.color.hex : '#ffffff'); // the first and last tiles are pink
       tileShape(i, 0, { fill }, g);
       if (kind === 'rainbow') {
         // a rainbow tile: the six rainbow colors side by side across the tile
