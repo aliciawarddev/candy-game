@@ -2,7 +2,7 @@
 const Board = (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const W = 1000, H = 1440; // the board is tall (like a phone screen)
-  const CIRCLE = 150; // size (radius) of each area picture
+  const CIRCLE = 150; // the biggest an area picture can be (radius); each one is made smaller if it would touch the road
   const TOKEN = 68;   // size of each player's face
   const rainbowForward = {}; // for each rainbow end tile: do the stripes run the same way as the road?
   let spaces = [], tile = 36; // tile = how wide the road is
@@ -157,6 +157,30 @@ const Board = (() => {
   function render(svg, players) {
     svg.innerHTML = '';
     const pts = layout();
+    // make the area pictures as big as they can be without touching the road or the edge of the board
+    const gapTo = (x, y) => {
+      let best = Infinity;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [ax, ay] = pts[i], [bx, by] = pts[i + 1], dx = bx - ax, dy = by - ay;
+        const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / ((dx * dx + dy * dy) || 1)));
+        best = Math.min(best, Math.hypot(x - (ax + t * dx), y - (ay + t * dy)));
+      }
+      return best - (tile + 14) / 2; // (the road and its white edge take up some room)
+    };
+    // the START and FINISH words are in the way too
+    const f0 = spaces[0], f1 = spaces[spaces.length - 1], words = [];
+    for (let x = 0; x <= 150; x += 15) { words.push([f0.x + 56 + x, f0.y + 10], [f1.x + 44 + x, f1.y + 2]); }
+    const wordGap = (x, y) => Math.min(...words.map(([wx, wy]) => Math.hypot(x - wx, y - wy))) - 26;
+    // each picture sits where it has the most room (a small nudge from its spot in config.js), and is made as big as fits
+    const roomAt = (x, y) => Math.min(gapTo(x, y), wordGap(x, y), x, W - x, y, H - y) - 14;
+    CONFIG.kingdoms.forEach(k => {
+      let best = { p: k.at, room: roomAt(k.at[0], k.at[1]) };
+      for (let dx = -80; dx <= 80; dx += 10) for (let dy = -80; dy <= 80; dy += 10) {
+        const x = k.at[0] + dx, y = k.at[1] + dy, room = roomAt(x, y);
+        if (room > best.room + 1) best = { p: [x, y], room };
+      }
+      k.p = best.p; k.r = Math.max(70, Math.min(CIRCLE, Math.floor(best.room)));
+    });
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     // sprinkles scattered over the board (the same pattern every time)
     let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
@@ -167,16 +191,16 @@ const Board = (() => {
     }
     // a soft colored circle for each character: the open space where their picture will go
     CONFIG.kingdoms.forEach(k => {
-      const [cx, cy] = k.at;
-      if (!k.img) { el('circle', { cx, cy, r: CIRCLE, fill: k.color }, svg); return; }
+      const [cx, cy] = k.p, R = k.r;
+      if (!k.img) { el('circle', { cx, cy, r: R, fill: k.color }, svg); return; }
       // the picture sits in a circle with a dark outline and a thin white edge (like the panel and the cards)
       const defs = el('defs', {}, svg), cp = el('clipPath', { id: 'clip-' + k.space }, defs);
-      el('circle', { cx, cy, r: CIRCLE }, cp);
+      el('circle', { cx, cy, r: R }, cp);
       const g = el('g', { class: 'area', style: 'animation-delay:-' + (k.space % 7) + 's' }, svg);
-      el('circle', { cx, cy, r: CIRCLE + 9, fill: '#ffffff' }, g);
-      el('circle', { cx, cy, r: CIRCLE + 3, fill: '#2a1a2a' }, g);
-      const im = el('image', { href: k.img, x: cx - CIRCLE, y: cy - CIRCLE, width: CIRCLE * 2, height: CIRCLE * 2, 'clip-path': 'url(#clip-' + k.space + ')', preserveAspectRatio: 'xMidYMid slice' }, g);
-      im.addEventListener('error', () => { im.remove(); el('circle', { cx, cy, r: CIRCLE, fill: k.color }, g); }); // (a plain colored circle if a picture is missing)
+      el('circle', { cx, cy, r: R + 9, fill: '#ffffff' }, g);
+      el('circle', { cx, cy, r: R + 3, fill: '#2a1a2a' }, g);
+      const im = el('image', { href: k.img, x: cx - R, y: cy - R, width: R * 2, height: R * 2, 'clip-path': 'url(#clip-' + k.space + ')', preserveAspectRatio: 'xMidYMid slice' }, g);
+      im.addEventListener('error', () => { im.remove(); el('circle', { cx, cy, r: R, fill: k.color }, g); }); // (a plain colored circle if a picture is missing)
     });
     const d = 'M' + pts.map(p => p.join(',')).join(' L');
     el('path', { d, class: 'road-edge', style: 'stroke-width:' + (tile + 14) }, svg); // white outline: 7 wider on each side of the road
@@ -208,12 +232,12 @@ const Board = (() => {
     CONFIG.kingdoms.forEach(k => {
       const s = spaces[k.space];
       // a name tag in the character's color, with black or white writing (whichever is easier to read)
-      const ty = k.at[1] + CIRCLE * 0.72; // near the bottom of the picture
+      const ty = k.p[1] + k.r * 0.72; // near the bottom of the picture
       const w = k.name.length * 16 + 30;
       const r = parseInt(k.color.slice(1, 3), 16), gr = parseInt(k.color.slice(3, 5), 16), b = parseInt(k.color.slice(5, 7), 16);
       const ink = 0.299 * r + 0.587 * gr + 0.114 * b > 140 ? '#000000' : '#ffffff';
-      el('rect', { x: k.at[0] - w / 2, y: ty - 33, width: w, height: 46, rx: 18, fill: k.color, stroke: '#2a1a2a', 'stroke-width': 3.5 }, svg);
-      const t = el('text', { x: k.at[0], y: ty, class: 'kingdom-name', style: `fill:${ink};stroke:none` }, svg);
+      el('rect', { x: k.p[0] - w / 2, y: ty - 33, width: w, height: 46, rx: 18, fill: k.color, stroke: '#2a1a2a', 'stroke-width': 3.5 }, svg);
+      const t = el('text', { x: k.p[0], y: ty, class: 'kingdom-name', style: `fill:${ink};stroke:none` }, svg);
       t.textContent = k.name;
     });
 
