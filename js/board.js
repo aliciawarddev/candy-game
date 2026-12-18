@@ -1,7 +1,7 @@
 ﻿// Draws the winding road and works out where each space sits.
 const Board = (() => {
   const NS = 'http://www.w3.org/2000/svg';
-  const W = 1000, H = 1000; // the board is a square, like the real game board
+  const W = 1000, H = 1440; // the board is tall (like a phone screen)
   let spaces = [], tile = 36; // tile = how wide the road is
   let roadPts = [], roadLens = [], step = 36; // the road line, distance along it, and distance between spaces
 
@@ -34,19 +34,16 @@ const Board = (() => {
   // To reshape the road, move these [x, y] points (the board is 1000 wide and 1000 tall).
   // (These points were traced from the 1984 board picture, so the bends match it.)
   const WAYPOINTS = [
-    [130, 890], [190, 916], [250, 916], [310, 890], [370, 864], [430, 864], [490, 890], [550, 916],
-    [610, 916], [670, 890], [730, 864], [790, 864], [850, 890], [890, 879], [919, 850], [930, 810],
-    [919, 770], [890, 741], [850, 730], [790, 756], [730, 756], [670, 730], [610, 704], [550, 704],
-    [490, 730], [430, 756], [370, 756], [310, 730], [250, 704], [190, 704], [130, 730], [90, 719],
-    [61, 690], [50, 650], [61, 610], [90, 581], [130, 570], [190, 596], [250, 596], [310, 570],
-    [370, 544], [430, 544], [490, 570], [550, 596], [610, 596], [670, 570], [730, 544], [790, 544],
-    [850, 570], [890, 559], [919, 530], [930, 490], [919, 450], [890, 421], [850, 410], [790, 436],
-    [730, 436], [670, 410], [610, 384], [550, 384], [490, 410], [430, 436], [370, 436], [310, 410],
-    [250, 384], [190, 384], [130, 410], [90, 399], [61, 370], [50, 330], [61, 290], [90, 261],
-    [130, 250], [190, 276], [250, 276], [310, 250], [370, 224], [430, 224], [490, 250], [550, 276],
-    [610, 276], [670, 250], [730, 224], [790, 224], [850, 250], [890, 239], [919, 210], [930, 170],
-    [919, 130], [890, 101], [850, 90], [790, 116], [730, 116], [670, 90], [610, 64], [550, 64],
-    [490, 90], [430, 116], [370, 116], [310, 90], [250, 64], [190, 64], [130, 90],
+    [95, 1385], [150, 1396], [210, 1396], [262, 1388], [300, 1365], [322, 1325], [361, 1270], [390, 1215],
+    [357, 1160], [297, 1105], [257, 1050], [263, 995], [297, 940], [345, 885], [388, 830], [409, 775],
+    [402, 720], [374, 665], [332, 610], [288, 555], [254, 500], [240, 445], [257, 390], [291, 335],
+    [307, 280], [352, 215], [369, 150], [417, 102], [482, 85], [547, 102], [595, 150], [612, 215],
+    [618, 270], [625, 325], [632, 380], [640, 435], [631, 490], [610, 545], [600, 600], [586, 655],
+    [558, 710], [545, 765], [572, 820], [614, 875], [629, 930], [676, 985], [700, 1040], [668, 1095],
+    [640, 1150], [599, 1205], [565, 1300], [585, 1362], [630, 1393], [705, 1398], [790, 1397], [880, 1388],
+    [925, 1350], [948, 1300], [947, 1245], [916, 1190], [871, 1135], [860, 1080], [860, 1025], [864, 970],
+    [886, 915], [918, 860], [943, 805], [948, 750], [903, 695], [855, 640], [863, 585], [915, 530],
+    [950, 475], [928, 420], [876, 365], [850, 310], [879, 255], [932, 200], [950, 145], [945, 90],
   ];
 
   function el(tag, attrs, parent) {
@@ -155,6 +152,10 @@ const Board = (() => {
     svg.innerHTML = '';
     const pts = layout();
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    // a soft colored circle for each character: the open space where their picture will go
+    CONFIG.kingdoms.forEach(k => {
+      el('circle', { cx: k.at[0], cy: k.at[1], r: 80, fill: k.color, opacity: 0.3 }, svg);
+    });
     const d = 'M' + pts.map(p => p.join(',')).join(' L');
     el('path', { d, class: 'road-edge' }, svg);
 
@@ -186,12 +187,12 @@ const Board = (() => {
     CONFIG.kingdoms.forEach(k => {
       const s = spaces[k.space];
       // a name tag in the character's color, with black or white writing (whichever is easier to read)
-      const ty = Math.max(s.y - 28, 22);
+      const ty = k.at[1] + 80 + 16; // just under the character's circle
       const w = k.name.length * 8.6 + 16;
       const r = parseInt(k.color.slice(1, 3), 16), gr = parseInt(k.color.slice(3, 5), 16), b = parseInt(k.color.slice(5, 7), 16);
       const ink = 0.299 * r + 0.587 * gr + 0.114 * b > 140 ? '#000000' : '#ffffff';
-      el('rect', { x: s.x - w / 2, y: ty - 16, width: w, height: 22, rx: 8, fill: k.color, stroke: '#ffffff', 'stroke-width': 2 }, svg);
-      const t = el('text', { x: s.x, y: ty, class: 'kingdom-name', style: `fill:${ink};stroke:none` }, svg);
+      el('rect', { x: k.at[0] - w / 2, y: ty - 16, width: w, height: 22, rx: 8, fill: k.color, stroke: '#ffffff', 'stroke-width': 2 }, svg);
+      const t = el('text', { x: k.at[0], y: ty, class: 'kingdom-name', style: `fill:${ink};stroke:none` }, svg);
       t.textContent = k.name;
     });
 

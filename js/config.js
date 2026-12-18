@@ -15,15 +15,15 @@ const CONFIG = {
     { name: 'Bonbon Bot', img: 'assets/players/cpu.svg', cpu: true },
   ],
   kingdoms: [
-    { name: 'Orange Jelly', color: '#da8a44', space: 1, img: 'assets/kingdoms/plum-grove.svg' },
-    { name: 'Rock Candy', color: '#0b9ae4', space: 16, img: 'assets/kingdoms/wintergreen-woods.svg' },
-    { name: 'Licorice', color: '#222222', space: 24, img: 'assets/kingdoms/black-twist-tower.svg' },
-    { name: 'Lemon Drop', color: '#e4d34b', space: 59, img: 'assets/kingdoms/gummy-peaks.svg' },
-    { name: 'Chocolate', color: '#7b4a2a', space: 71, img: 'assets/kingdoms/crackle-cottage.svg' },
-    { name: 'Peppermint', color: '#da545c', space: 94, img: 'assets/kingdoms/swirl-pop-forest.svg' },
-    { name: 'Grape Gumdrop', color: '#9243bc', space: 102, img: 'assets/kingdoms/sorbet-sea.svg' },
-    { name: 'Sour Apple', color: '#52c393', space: 118, img: 'assets/kingdoms/treacle-marsh.svg' },
-    { name: 'Cotton Candy', color: '#ffa6c9', space: 128, img: 'assets/kingdoms/sugarcrown-palace.svg' }, // keep this one last (the final tile)
+    { name: 'Orange Jelly', at: [175, 764], color: '#da8a44', space: 22, img: 'assets/kingdoms/plum-grove.svg' },
+    { name: 'Rock Candy', at: [175, 1222], color: '#0b9ae4', space: 8, img: 'assets/kingdoms/wintergreen-woods.svg' },
+    { name: 'Licorice', at: [514, 1034], color: '#222222', space: 75, img: 'assets/kingdoms/black-twist-tower.svg' },
+    { name: 'Lemon Drop', at: [166, 157], color: '#e4d34b', space: 40, img: 'assets/kingdoms/gummy-peaks.svg' },
+    { name: 'Chocolate', at: [476, 439], color: '#7b4a2a', space: 56, img: 'assets/kingdoms/crackle-cottage.svg' },
+    { name: 'Peppermint', at: [796, 1253], color: '#da545c', space: 97, img: 'assets/kingdoms/swirl-pop-forest.svg' },
+    { name: 'Grape Gumdrop', at: [800, 470], color: '#9243bc', space: 117, img: 'assets/kingdoms/sorbet-sea.svg' },
+    { name: 'Sour Apple', at: [802, 764], color: '#52c393', space: 109, img: 'assets/kingdoms/treacle-marsh.svg' },
+    { name: 'Cotton Candy', at: [752, 157], color: '#ffa6c9', space: 128, img: 'assets/kingdoms/sugarcrown-palace.svg' }, // keep this one last (the final tile)
   ],
   // Land on "from" and you zoom ahead to "to"
   shortcuts: [
@@ -39,11 +39,11 @@ const CONFIG = {
   pinkColor: { name: 'pink', hex: '#ffc8dd' },   // pink tiles: a pink candy sends you to the next one
   blackColor: { name: 'black', hex: '#222222' }, // black tiles: you miss your next turn
   rainbowTileColor: { name: 'rainbow', hex: '#ffffff' }, // the tile at each end of a rainbow
-  blackAfter: [12, 38, 66, 88, 122], // where the black (lose a turn) tiles go // where the black (lose a turn) tiles go
+  blackAfter: [15, 48, 85, 104, 120], // where the black (lose a turn) tiles go
   rainbowTiles: [ // the two ends of each rainbow, each one is its own tile
-    { after: 8, id: 'gap-a' }, { after: 31, id: 'gap-b' },
-    { after: 47, id: 'ribbon-a' }, { after: 82, id: 'ribbon-b' },
-    { after: 105, id: 'arch-a' }, { after: 113, id: 'arch-b' },
+    { after: 23, id: 'gap-a' }, { after: 65, id: 'gap-b' },
+    { after: 76, id: 'ribbon-a' }, { after: 101, id: 'ribbon-b' },
+    { after: 51, id: 'arch-a' }, { after: 124, id: 'arch-b' },
   ],
 };
 
