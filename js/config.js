@@ -17,9 +17,9 @@ const CONFIG = {
   kingdoms: [
     { name: 'Orange Jelly', color: '#da8a44', space: 1, img: 'assets/kingdoms/plum-grove.svg' },
     { name: 'Rock Candy', color: '#0b9ae4', space: 16, img: 'assets/kingdoms/wintergreen-woods.svg' },
-    { name: 'Licorice', color: '#222222', space: 39, img: 'assets/kingdoms/black-twist-tower.svg' },
+    { name: 'Licorice', color: '#222222', space: 24, img: 'assets/kingdoms/black-twist-tower.svg' },
     { name: 'Lemon Drop', color: '#e4d34b', space: 59, img: 'assets/kingdoms/gummy-peaks.svg' },
-    { name: 'Chocolate', color: '#7b4a2a', space: 78, img: 'assets/kingdoms/crackle-cottage.svg' },
+    { name: 'Chocolate', color: '#7b4a2a', space: 71, img: 'assets/kingdoms/crackle-cottage.svg' },
     { name: 'Peppermint', color: '#da545c', space: 94, img: 'assets/kingdoms/swirl-pop-forest.svg' },
     { name: 'Grape Gumdrop', color: '#9243bc', space: 102, img: 'assets/kingdoms/sorbet-sea.svg' },
     { name: 'Sour Apple', color: '#52c393', space: 120, img: 'assets/kingdoms/treacle-marsh.svg' },
