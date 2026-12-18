@@ -18,7 +18,7 @@ const Board = (() => {
   // "extra" makes it a little wider on each side (used for the gold ring around places).
   function tileShape(i, extra, attrs, parent) {
     const half = tile / 2 + extra, total = roadLens[roadLens.length - 1];
-    const from = Math.max(0, (i - 0.5) * step), to = Math.min(total, (i + 0.5) * step);
+    const from = i * step, to = Math.min(total, (i + 1) * step);
     const left = [], right = [];
     for (let k = 0; k <= 8; k++) {
       const p = pointAt(from + ((to - from) * k) / 8);
@@ -89,13 +89,13 @@ const Board = (() => {
     for (let i = 1; i < pts.length; i++)
       lens.push(lens[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     const total = lens[lens.length - 1], n = CONFIG.totalSpaces;
-    step = total / (n - 1);
+    step = total / n; // every space, including Start and the finish, gets a full-size tile
     tile = step; // the road is as wide as each space is long
     roadPts = pts; roadLens = lens;
     spaces = [];
     let j = 0;
     for (let i = 0; i < n; i++) {
-      const d = (total * i) / (n - 1);
+      const d = step * (i + 0.5);
       while (j < pts.length - 2 && lens[j + 1] < d) j++;
       const f = (d - lens[j]) / (lens[j + 1] - lens[j] || 1);
       spaces.push({
