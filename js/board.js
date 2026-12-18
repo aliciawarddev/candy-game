@@ -169,16 +169,14 @@ const Board = (() => {
     CONFIG.kingdoms.forEach(k => {
       const [cx, cy] = k.at;
       if (!k.img) { el('circle', { cx, cy, r: CIRCLE, fill: k.color }, svg); return; }
-      // the picture fades softly into the board: a mask that is solid in the middle and see-through at the edge
-      const defs = el('defs', {}, svg), gid = 'fade-' + k.space;
-      const grad = el('radialGradient', { id: gid }, defs);
-      el('stop', { offset: '0', 'stop-color': '#fff' }, grad);
-      el('stop', { offset: '0.8', 'stop-color': '#fff' }, grad);
-      el('stop', { offset: '1', 'stop-color': '#000' }, grad);
-      const mask = el('mask', { id: 'mask-' + k.space, maskUnits: 'userSpaceOnUse', x: cx - CIRCLE, y: cy - CIRCLE, width: CIRCLE * 2, height: CIRCLE * 2 }, defs);
-      el('rect', { x: cx - CIRCLE, y: cy - CIRCLE, width: CIRCLE * 2, height: CIRCLE * 2, fill: 'url(#' + gid + ')' }, mask);
-      const im = el('image', { href: k.img, x: cx - CIRCLE, y: cy - CIRCLE, width: CIRCLE * 2, height: CIRCLE * 2, class: 'area', style: 'animation-delay:-' + (k.space % 7) + 's', mask: 'url(#mask-' + k.space + ')', preserveAspectRatio: 'xMidYMid slice' }, svg);
-      im.addEventListener('error', () => { im.remove(); el('circle', { cx, cy, r: CIRCLE * 0.8, fill: k.color }, svg); }); // (a plain colored circle if a picture is missing)
+      // the picture sits in a circle with a dark outline and a thin white edge (like the panel and the cards)
+      const defs = el('defs', {}, svg), cp = el('clipPath', { id: 'clip-' + k.space }, defs);
+      el('circle', { cx, cy, r: CIRCLE }, cp);
+      const g = el('g', { class: 'area', style: 'animation-delay:-' + (k.space % 7) + 's' }, svg);
+      el('circle', { cx, cy, r: CIRCLE + 9, fill: '#ffffff' }, g);
+      el('circle', { cx, cy, r: CIRCLE + 3, fill: '#2a1a2a' }, g);
+      const im = el('image', { href: k.img, x: cx - CIRCLE, y: cy - CIRCLE, width: CIRCLE * 2, height: CIRCLE * 2, 'clip-path': 'url(#clip-' + k.space + ')', preserveAspectRatio: 'xMidYMid slice' }, g);
+      im.addEventListener('error', () => { im.remove(); el('circle', { cx, cy, r: CIRCLE, fill: k.color }, g); }); // (a plain colored circle if a picture is missing)
     });
     const d = 'M' + pts.map(p => p.join(',')).join(' L');
     el('path', { d, class: 'road-edge', style: 'stroke-width:' + (tile + 14) }, svg); // white outline: 7 wider on each side of the road
