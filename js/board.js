@@ -120,7 +120,7 @@ const Board = (() => {
   const STRIPE = 7; // how wide each stripe is
   function drawRainbow(ai, bi, svg, colors) {
     // Leave each end straight out of the side of its tile (sideways to the road), then curve across the gap.
-    const edge = tile / 2 - 1;
+    const edge = 0; // start from the middle of the tile (the tile is drawn on top) so there is never a gap
     const stripe = tile / colors.length; // the stripes together are as wide as a tile
     const sideways = (i, toward) => {
       const p = spaces[Math.max(i - 1, 0)], q = spaces[Math.min(i + 1, spaces.length - 1)];
