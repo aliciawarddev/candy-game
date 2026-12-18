@@ -276,3 +276,8 @@ header { display: flex; align-items: center; justify-content: center; gap: 14px;
 .spark { animation: spark 0.95s ease-out forwards; }
 @keyframes spark { 0% { transform: translate(0, 0) scale(0.3); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .area, .ticon, .token.step, .spark { animation: none; } }
+
+/* more space between the buttons under the title and the board / cards below them */
+#links { margin: 0 0 22px; }
+@media (min-width: 860px) { #links { margin: 0 0 20px; } #board { max-width: calc((100vh - 200px) * 0.694); } }
+@media (max-width: 600px) { #links { margin: 0 0 14px; } }
