@@ -167,7 +167,7 @@ dialog select { font: inherit; padding: 4px 8px; margin-right: 12px; }
 #history li:nth-child(1) { opacity: 0.5; } #history li:nth-child(2) { opacity: 0.7; } #history li:nth-child(3) { opacity: 0.9; }
 
 /* the player whose turn it is has a glowing face on the board */
-.token.current { filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px #ffb400); }
+.token.current { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #fff) drop-shadow(0 0 12px #fff); }
 
 /* white buttons with dark writing, so they stand out on the pink page */
 #links button { background: #fff; color: #000; }
