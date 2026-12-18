@@ -118,20 +118,32 @@ const Board = (() => {
   // A rainbow band from space a to space b: stripes side by side, no outline,
   // curving gently like the rainbow trail on the 1984 board.
   const STRIPE = 7; // how wide each stripe is
-  function drawRainbow(a, b, svg, colors) {
-    const vx = b.x - a.x, vy = b.y - a.y, len = Math.hypot(vx, vy);
-    const nx = -vy / len, ny = vx / len; // which way the rainbow bulges out
-    const bulge = len * 0.3;
-    const cx = (a.x + b.x) / 2 + nx * bulge, cy = (a.y + b.y) / 2 + ny * bulge;
-    colors.forEach((color, k) => {
-      const off = (k - (colors.length - 1) / 2) * STRIPE; // first color is on the inside, last on the outside
+  function drawRainbow(ai, bi, svg, colors) {
+    // Leave each end straight out of the side of its tile (sideways to the road), then curve across the gap.
+    const edge = tile / 2 - 1;
+    const sideways = (i, toward) => {
+      const p = spaces[Math.max(i - 1, 0)], q = spaces[Math.min(i + 1, spaces.length - 1)];
+      let dx = q.x - p.x, dy = q.y - p.y; const l = Math.hypot(dx, dy) || 1;
+      let nx = -dy / l, ny = dx / l;
+      if (nx * (toward.x - spaces[i].x) + ny * (toward.y - spaces[i].y) < 0) { nx = -nx; ny = -ny; }
+      return { nx, ny };
+    };
+    const A = spaces[ai], B = spaces[bi];
+    const na = sideways(ai, B), nb = sideways(bi, A);
+    const len = Math.hypot(B.x - A.x, B.y - A.y), k = len * 0.4;
+    const P0 = [A.x + na.nx * edge, A.y + na.ny * edge], P3 = [B.x + nb.nx * edge, B.y + nb.ny * edge];
+    const P1 = [P0[0] + na.nx * k, P0[1] + na.ny * k], P2 = [P3[0] + nb.nx * k, P3[1] + nb.ny * k];
+    colors.forEach((color, c) => {
+      const off = (c - (colors.length - 1) / 2) * STRIPE; // first color is on the inside, last on the outside
       const pts = [];
-      for (let i = 0; i <= 40; i++) {
-        const t = i / 40, u = 1 - t;
-        const x = u * u * a.x + 2 * u * t * cx + t * t * b.x, y = u * u * a.y + 2 * u * t * cy + t * t * b.y;
-        let tx = 2 * u * (cx - a.x) + 2 * t * (b.x - cx), ty = 2 * u * (cy - a.y) + 2 * t * (b.y - cy);
+      for (let i = 0; i <= 50; i++) {
+        const t = i / 50, u = 1 - t;
+        const x = u*u*u*P0[0] + 3*u*u*t*P1[0] + 3*u*t*t*P2[0] + t*t*t*P3[0];
+        const y = u*u*u*P0[1] + 3*u*u*t*P1[1] + 3*u*t*t*P2[1] + t*t*t*P3[1];
+        let tx = 3*u*u*(P1[0]-P0[0]) + 6*u*t*(P2[0]-P1[0]) + 3*t*t*(P3[0]-P2[0]);
+        let ty = 3*u*u*(P1[1]-P0[1]) + 6*u*t*(P2[1]-P1[1]) + 3*t*t*(P3[1]-P2[1]);
         const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
-        pts.push((x + -ty * off).toFixed(1) + ',' + (y + tx * off).toFixed(1));
+        pts.push((x - ty * off).toFixed(1) + ',' + (y + tx * off).toFixed(1));
       }
       el('path', { d: 'M' + pts.join(' L'), fill: 'none', stroke: color, 'stroke-width': STRIPE + 0.6, 'stroke-linecap': 'butt' }, svg);
     });
@@ -149,7 +161,7 @@ const Board = (() => {
       if (s.rainbow) {
         // aim a little past the tile so the rainbow visibly lands on the right tile of the road
         const aim = s.rainbowAim || [0, 0];
-        drawRainbow(a, { x: b.x + aim[0], y: b.y + aim[1] }, svg, s.colors || CONFIG.rainbowColors);
+        drawRainbow(s.from, s.to, svg, s.colors || CONFIG.rainbowColors);
         return;
       }
       const mx = (a.x + b.x) / 2 + 60, my = (a.y + b.y) / 2;
