@@ -26,7 +26,7 @@
       box.className = 'who';
       box.innerHTML = '<div class="pic" style="background:' + k.color + '">your drawing here</div><h2></h2><p></p>';
       box.querySelector('h2').textContent = k.name;
-      box.querySelector('p').textContent = last ? 'Waits at the finish, with a pink tile.' : 'Has their own pink tile and a pink card. Pink tile gift: ' + CONFIG.giftText[k.gift];
+      box.querySelector('p').textContent = last ? 'Waits at the finish, with a pink tile.' : 'Has their own pink tile and a pink card.';
       document.getElementById('all').appendChild(box);
     });
   </script>
