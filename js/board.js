@@ -2,6 +2,7 @@
 const Board = (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const W = 1000, H = 1440; // the board is tall (like a phone screen)
+  const CIRCLE = 100; // size of each character's circle
   let spaces = [], tile = 36; // tile = how wide the road is
   let roadPts = [], roadLens = [], step = 36; // the road line, distance along it, and distance between spaces
 
@@ -30,21 +31,19 @@ const Board = (() => {
     return el('polygon', Object.assign({ points }, attrs), parent);
   }
 
-  // The road's shape: Start at the bottom left, wind back and forth, finish at the top.
-  // To reshape the road, move these [x, y] points (the board is 1000 wide and 1000 tall).
-  // (These points were traced from the 1984 board picture, so the bends match it.)
+  // The road's shape, traced from Alicia's drawing (the drawing is 1596 wide, so we shrink it to the 1000-wide board).
+  // Start is at the bottom right, Finish is at the top. To reshape the road, move these [x, y] points.
+  const DRAWING_TO_BOARD = 1000 / 1596;
   const WAYPOINTS = [
-    [95, 1385], [150, 1396], [210, 1396], [262, 1388], [300, 1365], [322, 1325], [361, 1270], [390, 1215],
-    [357, 1160], [297, 1105], [257, 1050], [263, 995], [297, 940], [345, 885], [388, 830], [409, 775],
-    [402, 720], [374, 665], [332, 610], [288, 555], [254, 500], [240, 445], [257, 390], [291, 335],
-    [307, 280], [352, 215], [369, 150], [417, 102], [482, 85], [547, 102], [595, 150], [612, 215],
-    [618, 270], [625, 325], [632, 380], [640, 435], [631, 490], [610, 545], [600, 600], [586, 655],
-    [558, 710], [545, 765], [572, 820], [614, 875], [629, 930], [676, 985], [700, 1040], [668, 1095],
-    [640, 1150], [599, 1205], [565, 1300], [585, 1362], [630, 1393], [705, 1398], [790, 1397], [880, 1388],
-    [925, 1350], [948, 1300], [947, 1245], [916, 1190], [871, 1135], [860, 1080], [860, 1025], [864, 970],
-    [886, 915], [918, 860], [943, 805], [948, 750], [903, 695], [855, 640], [863, 585], [915, 530],
-    [950, 475], [928, 420], [876, 365], [850, 310], [879, 255], [932, 200], [950, 145], [945, 90],
-  ];
+    [1235, 2290], [1190, 2190], [1100, 2110], [950, 2090], [800, 2130], [650, 2160], [500, 2180], [350, 2195], [220, 2150],
+    [110, 2060], [60, 1940], [80, 1830], [160, 1760], [300, 1740], [470, 1750], [700, 1800], [900, 1860], [1100, 1930],
+    [1250, 1950], [1400, 1880], [1480, 1740], [1490, 1590], [1420, 1460], [1300, 1370], [1150, 1345], [980, 1365],
+    [780, 1420], [600, 1485], [440, 1510], [290, 1485], [170, 1400], [90, 1280], [70, 1150], [100, 1010], [190, 920],
+    [330, 880], [500, 890], [700, 950], [900, 1010], [1100, 1070], [1250, 1100], [1380, 1065], [1470, 960],
+    [1505, 810], [1480, 665], [1390, 555], [1260, 490], [1100, 485], [900, 520], [700, 600], [500, 665], [340, 695],
+    [210, 665], [115, 570], [65, 430], [70, 280], [130, 160], [250, 95], [400, 80], [550, 105], [650, 175],
+    [750, 245], [850, 255], [935, 200], [985, 100], [1010, 20],
+  ].map(p => [p[0] * DRAWING_TO_BOARD, p[1] * DRAWING_TO_BOARD]);
 
   function el(tag, attrs, parent) {
     const e = document.createElementNS(NS, tag);
@@ -154,7 +153,7 @@ const Board = (() => {
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     // a soft colored circle for each character: the open space where their picture will go
     CONFIG.kingdoms.forEach(k => {
-      el('circle', { cx: k.at[0], cy: k.at[1], r: 80, fill: k.color, opacity: 0.3 }, svg);
+      el('circle', { cx: k.at[0], cy: k.at[1], r: CIRCLE, fill: k.color, opacity: 0.3 }, svg);
     });
     const d = 'M' + pts.map(p => p.join(',')).join(' L');
     el('path', { d, class: 'road-edge' }, svg);
@@ -187,7 +186,7 @@ const Board = (() => {
     CONFIG.kingdoms.forEach(k => {
       const s = spaces[k.space];
       // a name tag in the character's color, with black or white writing (whichever is easier to read)
-      const ty = k.at[1] + 80 + 16; // just under the character's circle
+      const ty = k.at[1] + CIRCLE - 22; // near the bottom of the character's circle
       const w = k.name.length * 8.6 + 16;
       const r = parseInt(k.color.slice(1, 3), 16), gr = parseInt(k.color.slice(3, 5), 16), b = parseInt(k.color.slice(5, 7), 16);
       const ink = 0.299 * r + 0.587 * gr + 0.114 * b > 140 ? '#000000' : '#ffffff';
