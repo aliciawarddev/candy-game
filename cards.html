@@ -33,11 +33,11 @@
       face.style.color = dark ? '#fff' : '#3a1a2a';
       face.classList.toggle('lightink', dark);
       face.classList.toggle('rainbowcard', rainbow);
-      const label = card.kingdom ? 'pink: ' + card.kingdom.name : card.times > 1 ? card.color.name + ' x' + card.times : card.color.name;
+      const label = card.kingdom ? card.kingdom.name : card.times > 1 ? card.color.name + ' x' + card.times : card.color.name;
       if (card.kingdom && card.kingdom.symbol) { const im = document.createElement('img'); im.src = card.kingdom.symbol; im.alt = ''; face.appendChild(im); }
       face.appendChild(document.createTextNode(label));
       face.style.transform = 'none';
-      if (card.kingdom) face.style.fontSize = '0.85rem'; else if (Math.max(...face.textContent.split(' ').map(w => w.length)) > 8) face.style.fontSize = '1rem';
+      if (card.kingdom) face.style.fontSize = '1rem'; else if (Math.max(...face.textContent.split(' ').map(w => w.length)) > 8) face.style.fontSize = '1rem';
       const item = document.createElement('div'); item.className = 'item'; item.appendChild(face);
       document.getElementById('all').appendChild(item);
     });
