@@ -20,6 +20,7 @@
       <h2>Who is playing?</h2>
       <p><label>People <select id="humans"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
          <label>Computers <select id="bots"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label></p>
+      <p><label>Computer speed <select id="speed"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option></select></label></p>
       <p id="setup-hint"></p>
       <button id="setup-go">Start!</button>
     </form>
@@ -58,7 +59,8 @@
       <ol id="history" aria-label="Recent moves"></ol>
     </section>
   </main>
-  <div id="winner" hidden role="dialog" aria-live="assertive" aria-label="Game over">
+  <div id="turn-toast" hidden aria-live="polite"><img id="toast-face" alt=""><span id="toast-text"></span></div>
+<div id="winner" hidden role="dialog" aria-live="assertive" aria-label="Game over">
     <div class="win-card">
       <img id="win-face" alt="">
       <h2 id="win-title"></h2>

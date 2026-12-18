@@ -3,13 +3,15 @@ const Game = (() => {
   const $ = id => document.getElementById(id);
   const last = () => CONFIG.totalSpaces - 1;
   let players = [], tokens, pos, skip, shield, turn, busy, over;
-  let settings = { humans: 1, bots: 1 }; // how many people and how many computers (2 to 4 players in all)
+  let settings = { humans: 1, bots: 1, speed: 'normal' }; // how many people and how many computers (2 to 4 players in all)
 
   // Every new game gets a new "generation". Waiting steps from an old game stop quietly, so
   // pressing New game in the middle of a move can't mess up the next game.
   let gen = 0;
   const STALE = { stale: true };
-  const wait = ms => { const g = gen; return new Promise((res, rej) => setTimeout(() => (g === gen ? res() : rej(STALE)), ms)); };
+  const SPEEDS = { slow: 1.6, normal: 1, fast: 0.5 }; // how long every pause lasts (the Computer speed choice)
+  const pace = () => SPEEDS[settings.speed] || 1;
+  const wait = ms => { const g = gen; return new Promise((res, rej) => setTimeout(() => (g === gen ? res() : rej(STALE)), ms * pace())); };
 
   // Saving: the game is remembered in this browser, so you can visit the Characters or Cards page and come back.
   const SAVE_KEY = 'sugarRoadSave-86'; // (changes when the board changes, so an old saved game is never loaded onto a new board)
@@ -17,6 +19,7 @@ const Game = (() => {
   function loadSave() {
     try {
       const s = JSON.parse(localStorage.getItem(SAVE_KEY));
+      s.settings.speed = SPEEDS[s.settings.speed] ? s.settings.speed : 'normal';
       const n = s.settings.humans + s.settings.bots;
       if (!s.shield) s.shield = s.pos.map(() => false);
       return (n >= 2 && n <= 4 && s.pos.length === n && s.skip.length === n && s.shield.length === n &&
@@ -46,7 +49,7 @@ const Game = (() => {
   // The computer's turn (it does nothing if the game was restarted while it was thinking).
   function cpuGo() {
     const g = gen;
-    CPU.takeTurn(() => { if (g === gen) drawCandy(); });
+    CPU.takeTurn(() => { if (g === gen) drawCandy(); }, pace());
   }
 
   // Start a new game with the people and computers chosen in the setup box.
@@ -62,13 +65,14 @@ const Game = (() => {
     Cards.build();
     tokens.forEach((t, i) => place(i));
     document.querySelectorAll('.confetti-box').forEach(e => e.remove());
+    $('turn-toast').hidden = true;
     history = []; $('history').innerHTML = '';
     $('card').hidden = true;
     $('again').hidden = true; $('winner').hidden = true;
     updateTurn();
     save();
     if (!saved && players[turn].cpu) { say(who() + ' is thinking...'); cpuGo(); } // (a game with only computers plays itself)
-    else if (!saved) say('Tap the candy pile to start your trip to Sugarcrown Palace!');
+    else if (!saved) { say('Tap the candy pile to start your trip to Sugarcrown Palace!'); toast(); }
     else if (players[turn].cpu) { say('Welcome back! ' + who() + ' is thinking...'); cpuGo(); }
     else say('Welcome back! Your game was saved. ' + (onlyOneHuman() ? 'Tap the candy pile.' : who() + ', tap the candy pile.'));
   }
@@ -255,6 +259,15 @@ const Game = (() => {
     await nextTurn();
   }
 
+  // With two or more people at one screen: a short banner saying whose turn it is.
+  let toastTimer;
+  function toast() {
+    if (players.filter(p => !p.cpu).length < 2 || players[turn].cpu) return;
+    $('toast-face').src = players[turn].img; $('toast-text').textContent = who() + "'s turn!";
+    $('turn-toast').hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('turn-toast').hidden = true; }, 1800 * pace());
+  }
+
   async function nextTurn() {
     turn = (turn + 1) % players.length;
     if (skip[turn]) {
@@ -265,12 +278,12 @@ const Game = (() => {
     }
     busy = false; updateTurn(); save();
     if (players[turn].cpu) { say(who() + ' is thinking...'); cpuGo(); }
-    else say(onlyOneHuman() ? 'Your turn! Tap the candy pile.' : who() + ', tap the candy pile!');
+    else { say(onlyOneHuman() ? 'Your turn! Tap the candy pile.' : who() + ', tap the candy pile!'); toast(); }
   }
 
   // The setup box: choose how many people and computers, then start.
   function openSetup() {
-    $('humans').value = settings.humans; $('bots').value = settings.bots;
+    $('humans').value = settings.humans; $('bots').value = settings.bots; $('speed').value = settings.speed;
     checkSetup();
     $('setup').showModal();
   }
@@ -304,7 +317,7 @@ const Game = (() => {
     $('bots').addEventListener('change', checkSetup);
     $('setup-go').addEventListener('click', e => {
       e.preventDefault();
-      settings = { humans: Number($('humans').value), bots: Number($('bots').value) };
+      settings = { humans: Number($('humans').value), bots: Number($('bots').value), speed: $('speed').value };
       $('setup').close();
       start();
     });

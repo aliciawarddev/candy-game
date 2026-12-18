@@ -220,3 +220,8 @@ dialog select { font: inherit; padding: 4px 8px; margin-right: 12px; }
   .win-card { padding: 18px 16px; }
   .win-card h2 { font-size: 2rem; }
 }
+
+/* "Fizz's turn!" banner (when two or more people share the screen) */
+#turn-toast { position: fixed; top: 140px; left: 50%; transform: translateX(-50%); z-index: 55; display: flex; align-items: center; gap: 10px; background: #fff; border: 4px solid #ff6fae; border-radius: 999px; padding: 6px 20px 6px 10px; font: 400 1.6rem "Lilita One", sans-serif; color: #c2477a; box-shadow: 0 6px 18px rgba(0,0,0,0.25); animation: pop 0.35s ease-out; pointer-events: none; }
+#turn-toast[hidden] { display: none; }
+#turn-toast img { width: 40px; height: 40px; }
