@@ -15,15 +15,15 @@ const CONFIG = {
     { name: 'Bonbon Bot', img: 'assets/players/cpu.svg', cpu: true },
   ],
   kingdoms: [
-    { name: 'Gingersnap Plum Grove', space: 1, img: 'assets/kingdoms/plum-grove.svg' },
-    { name: 'Wintergreen Woods', space: 14, img: 'assets/kingdoms/wintergreen-woods.svg' },
-    { name: 'Black Twist Tower', space: 30, img: 'assets/kingdoms/black-twist-tower.svg' },
-    { name: 'Gummy Peaks', space: 40, img: 'assets/kingdoms/gummy-peaks.svg' },
-    { name: 'Crackle Cottage', space: 62, img: 'assets/kingdoms/crackle-cottage.svg' },
-    { name: 'Swirl-Pop Forest', space: 79, img: 'assets/kingdoms/swirl-pop-forest.svg' },
-    { name: 'Sorbet Sea', space: 100, img: 'assets/kingdoms/sorbet-sea.svg' },
-    { name: 'Treacle Marsh', space: 124, img: 'assets/kingdoms/treacle-marsh.svg' },
-    { name: 'Sugarcrown Palace', space: 128, img: 'assets/kingdoms/sugarcrown-palace.svg' }, // keep this one last (the final tile)
+    { name: 'Orange Jelly', color: '#da8a44', space: 1, img: 'assets/kingdoms/plum-grove.svg' },
+    { name: 'Rock Candy', color: '#0b9ae4', space: 14, img: 'assets/kingdoms/wintergreen-woods.svg' },
+    { name: 'Licorice', color: '#222222', space: 30, img: 'assets/kingdoms/black-twist-tower.svg' },
+    { name: 'Lemon Drop', color: '#e4d34b', space: 40, img: 'assets/kingdoms/gummy-peaks.svg' },
+    { name: 'Chocolate', color: '#7b4a2a', space: 62, img: 'assets/kingdoms/crackle-cottage.svg' },
+    { name: 'Peppermint', color: '#da545c', space: 79, img: 'assets/kingdoms/swirl-pop-forest.svg' },
+    { name: 'Grape Gumdrop', color: '#9243bc', space: 100, img: 'assets/kingdoms/sorbet-sea.svg' },
+    { name: 'Sour Apple', color: '#52c393', space: 124, img: 'assets/kingdoms/treacle-marsh.svg' },
+    { name: 'Cotton Candy', color: '#ffa6c9', space: 128, img: 'assets/kingdoms/sugarcrown-palace.svg' }, // keep this one last (the final tile)
   ],
   // Land on "from" and you zoom ahead to "to"
   shortcuts: [

@@ -181,7 +181,14 @@ const Board = (() => {
 
     CONFIG.kingdoms.forEach(k => {
       const s = spaces[k.space];
-      el('text', { x: s.x, y: Math.max(s.y - 28, 20), class: 'kingdom-name' }, svg).textContent = k.name;
+      // a name tag in the character's color, with black or white writing (whichever is easier to read)
+      const ty = Math.max(s.y - 28, 22);
+      const w = k.name.length * 8.6 + 16;
+      const r = parseInt(k.color.slice(1, 3), 16), gr = parseInt(k.color.slice(3, 5), 16), b = parseInt(k.color.slice(5, 7), 16);
+      const ink = 0.299 * r + 0.587 * gr + 0.114 * b > 140 ? '#000000' : '#ffffff';
+      el('rect', { x: s.x - w / 2, y: ty - 16, width: w, height: 22, rx: 8, fill: k.color, stroke: '#ffffff', 'stroke-width': 2 }, svg);
+      const t = el('text', { x: s.x, y: ty, class: 'kingdom-name', style: `fill:${ink};stroke:none` }, svg);
+      t.textContent = k.name;
     });
 
     return CONFIG.players.map(p => el('image', { href: p.img, width: 34, height: 34, class: 'token' }, svg));
