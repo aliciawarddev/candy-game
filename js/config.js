@@ -27,7 +27,8 @@ const CONFIG = {
   ],
   // Land on "from" and you zoom ahead to "to"
   shortcuts: [
-    { from: 4, to: 52, name: 'Ribbon Rise', rainbow: true }, // the rainbow: from the 1st blue tile to the 9th blue tile
+    { from: 54, to: 66, name: 'Ribbon Rise', rainbow: true }, // the rainbow: from the 9th green tile to the 11th green tile
+    { from: 90, to: 108, name: 'Candy Arch', rainbow: true }, // a third rainbow: 15th green tile to 18th green tile
     { from: 30, to: 42, name: 'Gummy Gap', rainbow: true }, // same colors as the other rainbow
   ],
   rainbowColors: ['#9243bc', '#0b9ae4', '#52c393', '#e4d34b', '#da8a44', '#da545c'], // purple, blue, green, yellow, orange, red
