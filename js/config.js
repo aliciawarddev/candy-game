@@ -28,12 +28,12 @@ const CONFIG = {
   // What a character's pink tile gives you when you land on it: 'again' = draw another candy.
   giftText: { again: 'Draw another candy!', hop: 'Hop ahead 3 tiles!' },
   kingdoms: [
-    { name: 'Rock Candy', gift: 'again', at: [241, 758], color: '#0b9ae4', space: 39, img: 'assets/kingdoms/wintergreen-woods.svg' },
-    { name: 'Lemon Drop', gift: 'again', at: [240, 1212], color: '#e4d34b', space: 8, img: 'assets/kingdoms/gummy-peaks.svg' },
-    { name: 'Peppermint', gift: 'again', at: [219, 244], color: '#da545c', space: 70, img: 'assets/kingdoms/swirl-pop-forest.svg' },
-    { name: 'Grape Gumdrop', gift: 'again', at: [727, 495], color: '#9243bc', space: 55, img: 'assets/kingdoms/sorbet-sea.svg' },
-    { name: 'Sour Apple', gift: 'again', at: [746, 1015], color: '#52c393', space: 24, img: 'assets/kingdoms/treacle-marsh.svg' },
-    { name: 'Cotton Candy', at: [860, 185], color: '#ffa6c9', space: 86, img: 'assets/kingdoms/sugarcrown-palace.svg' }, // keep this one last (the final tile)
+    { name: 'Rock Candy', gift: 'again', at: [241, 758], color: '#0b9ae4', space: 39, img: 'assets/areas/rock-candy.png' },
+    { name: 'Lemon Drop', gift: 'again', at: [240, 1212], color: '#e4d34b', space: 8, img: 'assets/areas/lollipops.png' },
+    { name: 'Peppermint', gift: 'again', at: [219, 244], color: '#da545c', space: 70, img: 'assets/areas/candy-canes.png' },
+    { name: 'Grape Gumdrop', gift: 'again', at: [727, 495], color: '#9243bc', space: 55, img: 'assets/areas/gumdrops.png' },
+    { name: 'Sour Apple', gift: 'again', at: [746, 1015], color: '#52c393', space: 24, img: 'assets/areas/licorice.png' },
+    { name: 'Cotton Candy', at: [860, 185], color: '#ffa6c9', space: 86, img: 'assets/areas/cotton-candy.png' }, // keep this one last (the final tile)
   ],
   // Land on "from" and you zoom ahead to "to"
   shortcuts: [

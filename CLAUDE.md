@@ -23,7 +23,7 @@ Owner is new to coding. Keep every change small (one thing per request) and expl
 - `assets/` pictures: `players/`, `kingdoms/`, `cards/`
 
 ## Art
-- All art is placeholder SVG. To use her own drawing, replace the file and keep the same name, or add a new file (PNG is fine) and update its path in `js/config.js`.
+- The six area pictures are in `assets/areas/` (cotton-candy, candy-canes, gumdrops, rock-candy, licorice, lollipops, PNG, about 465x465), set by the `img` paths in `js/config.js`. They show in the board circles and on the Characters page; if one is missing the colored circle shows. Replace a file with the same name to change it. The player faces, card back and title are still placeholders.
 - Square-ish images work best (players about 100x100, kingdoms about 100x100, card back 70x100).
 
 ## Style choices

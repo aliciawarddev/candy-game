@@ -160,7 +160,14 @@ const Board = (() => {
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     // a soft colored circle for each character: the open space where their picture will go
     CONFIG.kingdoms.forEach(k => {
-      el('circle', { cx: k.at[0], cy: k.at[1], r: CIRCLE, fill: k.color, stroke: '#ffffff', 'stroke-width': 8 }, svg);
+      el('circle', { cx: k.at[0], cy: k.at[1], r: CIRCLE, fill: k.color }, svg); // (the colored circle shows if a picture is missing)
+      if (k.img) {
+        const id = 'clip-' + k.space, cp = el('clipPath', { id }, svg);
+        el('circle', { cx: k.at[0], cy: k.at[1], r: CIRCLE }, cp);
+        const im = el('image', { href: k.img, x: k.at[0] - CIRCLE, y: k.at[1] - CIRCLE, width: CIRCLE * 2, height: CIRCLE * 2, 'clip-path': 'url(#' + id + ')', preserveAspectRatio: 'xMidYMid slice' }, svg);
+        im.addEventListener('error', () => im.remove());
+      }
+      el('circle', { cx: k.at[0], cy: k.at[1], r: CIRCLE, fill: 'none', stroke: '#ffffff', 'stroke-width': 8 }, svg); // white ring
     });
     const d = 'M' + pts.map(p => p.join(',')).join(' L');
     el('path', { d, class: 'road-edge', style: 'stroke-width:' + (tile + 14) }, svg); // white outline: 7 wider on each side of the road
