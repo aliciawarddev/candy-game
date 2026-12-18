@@ -8,5 +8,5 @@
     </pattern>
   </defs>
   <rect x="0" y="0" width="70" height="100" fill="#ff8fc0"/>
-  <circle cx="35" cy="50" r="20" fill="url(#stripes)" stroke="#fff" stroke-width="3"/>
+  <circle cx="35" cy="50" r="20" fill="url(#stripes)" stroke="#c2477a" stroke-width="3"/>
 </svg>
