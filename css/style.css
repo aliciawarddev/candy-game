@@ -205,3 +205,18 @@ dialog select { font: inherit; padding: 4px 8px; margin-right: 12px; }
 .win-card button { margin: 4px 6px; }
 .win-card button.quiet { background: #fff; color: #c2477a; box-shadow: 0 0 0 3px #ff6fae inset; }
 @keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Phones: a smaller title, buttons that wrap onto two lines, and less padding */
+@media (max-width: 600px) {
+  header h1 { font-size: 3.6rem; letter-spacing: 2px; margin: 8px auto 6px; }
+  header h1::before { -webkit-text-stroke-width: 6px; }
+  header h1::after { -webkit-text-stroke-width: 12px; }
+  #links { flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  #links a, #links button { padding: 4px 12px; font-size: 0.95rem; }
+  main { padding: 4px; }
+  #board { border-width: 4px; border-radius: 18px; }
+  #panel { bottom: 4px; padding: 6px 10px; }
+  #message { font-size: 0.85rem; }
+  .win-card { padding: 18px 16px; }
+  .win-card h2 { font-size: 2rem; }
+}

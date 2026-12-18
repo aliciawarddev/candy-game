@@ -221,7 +221,10 @@ const Game = (() => {
     await wait(1300);
     const start = pos[turn];
     const dest = Cards.target(card, start);
-    if (dest === start) { say((card.color ? 'No ' + card.color.name + ' space ahead, so ' : '') + who() + ' stays put.'); await wait(900); }
+    if (dest === start) {
+      const what = card.kingdom ? card.kingdom.name + "'s pink tile" : card.color.name + ' tile';
+      say('There is no ' + what + ' ahead of ' + who() + ', so ' + who() + ' stays put.'); await wait(1800);
+    }
     else {
       Board.highlight($('board'), dest); await wait(900);
       await walkTo(dest); Board.highlight($('board'), null);
@@ -292,8 +295,9 @@ const Game = (() => {
   window.addEventListener('DOMContentLoaded', () => {
     $('deck').addEventListener('click', pressPile);
     $('deck').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pressPile(); } });
-    $('again').addEventListener('click', openSetup);
-    $('win-again').addEventListener('click', () => { $('winner').hidden = true; openSetup(); });
+    $('again').addEventListener('click', () => start()); // same players again
+    $('win-again').addEventListener('click', () => { $('winner').hidden = true; start(); }); // same players again
+    $('win-change').addEventListener('click', () => { $('winner').hidden = true; openSetup(); });
     $('win-close').addEventListener('click', () => { $('winner').hidden = true; });
     $('new-open').addEventListener('click', newGame);
     $('humans').addEventListener('change', checkSetup);
