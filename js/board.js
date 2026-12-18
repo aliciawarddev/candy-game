@@ -186,7 +186,6 @@ const Board = (() => {
         const cols = CONFIG.rainbowColors;
         cols.forEach((c, k) => { const j = rainbowForward[i] ? k : cols.length - 1 - k; tileShape(i, 0, { fill: c }, g, -1, 1, j / cols.length, (j + 1) / cols.length); });
       }
-      if (i === 0) el('text', { x: s.x, y: s.y + 5 }, g).textContent = 'GO';
     });
 
     CONFIG.kingdoms.forEach(k => {
@@ -200,6 +199,11 @@ const Board = (() => {
       const t = el('text', { x: k.at[0], y: ty, class: 'kingdom-name', style: `fill:${ink};stroke:none` }, svg);
       t.textContent = k.name;
     });
+
+    // the words START and FINISH, next to the first and last tiles
+    const first = spaces[0], end = spaces[spaces.length - 1];
+    el('text', { x: first.x + 52, y: first.y + 52, class: 'edge-label' }, svg).textContent = 'START';
+    el('text', { x: end.x + 44, y: end.y - 2, class: 'edge-label' }, svg).textContent = 'FINISH';
 
     // one face per player, plus a little badge above it (for a shield or a missed turn)
     return players.map(p => {

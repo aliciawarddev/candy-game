@@ -135,3 +135,6 @@ dialog select { font: inherit; padding: 4px 8px; margin-right: 12px; }
 .confetti-box { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
 .confetti-box span { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 2px; animation: fall 3s linear forwards; }
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+/* START and FINISH words on the board */
+.edge-label { font-family: "Lilita One", "Fredoka", sans-serif; font-size: 40px; letter-spacing: 2px; fill: #fff; stroke: #c2477a; stroke-width: 9px; paint-order: stroke; stroke-linejoin: round; pointer-events: none; }
