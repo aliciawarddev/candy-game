@@ -153,7 +153,7 @@ const Board = (() => {
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     // a soft colored circle for each character: the open space where their picture will go
     CONFIG.kingdoms.forEach(k => {
-      el('circle', { cx: k.at[0], cy: k.at[1], r: CIRCLE, fill: k.color, opacity: 0.3 }, svg);
+      el('circle', { cx: k.at[0], cy: k.at[1], r: CIRCLE, fill: k.color }, svg);
     });
     const d = 'M' + pts.map(p => p.join(',')).join(' L');
     el('path', { d, class: 'road-edge' }, svg);

@@ -35,7 +35,7 @@ const CONFIG = {
   pinkColor: { name: 'pink', hex: '#ffc8dd' },   // pink tiles: a pink candy sends you to the next one
   blackColor: { name: 'black', hex: '#222222' }, // black tiles: you miss your next turn
   rainbowTileColor: { name: 'rainbow', hex: '#ffffff' }, // the tile at each end of a rainbow
-  blackAfter: [20, 44, 90, 112, 122], // where the black (lose a turn) tiles go
+  blackAfter: [18, 37, 55, 73, 91, 110], // where the black (lose a turn) tiles go
   rainbowTiles: [ // the two ends of each rainbow, each one is its own tile
     { after: 31, id: 'ribbon-a' }, { after: 50, id: 'ribbon-b' },
     { after: 78, id: 'arch-a' }, { after: 99, id: 'arch-b' },
