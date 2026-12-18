@@ -180,7 +180,7 @@ const Board = (() => {
       const kind = kindOf(i);
       const g = el('g', { class: 'space ' + kind }, svg);
       const fill = (i === 0 || i === spaces.length - 1) ? CONFIG.pinkColor.hex : (s.color ? s.color.hex : '#ffffff'); // the first and last tiles are pink
-      tileShape(i, 0, { fill }, g);
+      tileShape(i, 0, (fill === CONFIG.pinkColor.hex) ? { fill, style: 'stroke:#ffffff;stroke-width:3' } : { fill }, g); // pink tiles get a thin white edge so neighbors don't blur together
       if (kind === 'rainbow') {
         // a rainbow tile: the six rainbow colors side by side across the tile
         const cols = CONFIG.rainbowColors;
