@@ -48,7 +48,7 @@ const CONFIG = {
   const inserts = [];
   // one pink tile by each character (right after them; the last character sits on the finish, so theirs goes just before)
   CONFIG.kingdoms.forEach((k, i) => {
-    inserts.push({ after: i === CONFIG.kingdoms.length - 1 ? k.space - 1 : k.space, type: 'pink' });
+    if (i < CONFIG.kingdoms.length - 1) inserts.push({ after: k.space, type: 'pink' }); // (the last character has no pink tile of their own: the finish tile is pink)
   });
   CONFIG.blackAfter.forEach(n => inserts.push({ after: n, type: 'black' }));
   CONFIG.rainbowTiles.forEach(r => inserts.push({ after: r.after, type: 'rainbow', id: r.id }));
@@ -69,6 +69,8 @@ const CONFIG = {
       if (x.id) ids[x.id] = CONFIG.spaceColors.length - 1;
     });
   }
+  CONFIG.spaceColors.push(CONFIG.pinkColor); CONFIG.spaceKinds.push('pink'); // the finish: one last pink tile after the 22nd purple
   CONFIG.totalSpaces = CONFIG.spaceColors.length;
+  CONFIG.kingdoms[CONFIG.kingdoms.length - 1].space = CONFIG.totalSpaces - 1; // Cotton Candy lives at the finish
   CONFIG.shortcuts.forEach(s => { s.from = ids[s.fromId]; s.to = ids[s.toId]; });
 })();

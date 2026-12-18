@@ -40,7 +40,7 @@ const Game = (() => {
   function showCard(card) {
     const c = $('card');
     c.hidden = false;
-    c.style.background = card.type === 'color' ? card.color.hex : '#fff';
+    c.style.background = card.type !== 'color' ? '#fff' : card.color === CONFIG.rainbowTileColor ? 'linear-gradient(90deg,' + CONFIG.rainbowColors.join(',') + ')' : card.color.hex;
     // white writing on dark cards (purple, blue, red), dark writing on light ones
     const hex = card.type === 'color' ? card.color.hex : '#ffffff';
     const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
@@ -83,8 +83,9 @@ const Game = (() => {
     showCard(card);
     say(who() + ' drew a candy: ' + Cards.describe(card));
     await wait(1300);
-    await walkTo(Cards.target(card, pos[turn]));
-    await land();
+    const dest = Cards.target(card, pos[turn]);
+    if (dest === pos[turn]) { say((card.color ? "No " + card.color.name + " space ahead, so " : "") + who() + " stays put."); await wait(900); }
+    else { await walkTo(dest); await land(); }
     if (pos[turn] >= last()) {
       over = true;
       say(CONFIG.players[turn].cpu ? who() + ' reached Sugarcrown Palace first. Try again!'
