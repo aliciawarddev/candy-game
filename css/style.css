@@ -1,6 +1,6 @@
 /* Colors and fonts for the whole game */
 :root {
-  --bg: #fff4fa;
+  --bg: #ffa6c9; /* same pink as the Cotton Candy circle */
   --accent: #ff6fae;
   --text: #4a2340;
 }
@@ -8,10 +8,10 @@
 body {
   margin: 0;
   font-family: "Trebuchet MS", "Comic Sans MS", sans-serif;
-  background: var(--bg) radial-gradient(#ffd6ea 2px, transparent 2px) 0 0 / 28px 28px;
+  background: var(--bg);
   color: var(--text);
 }
-header h1 { margin: 10px 0 4px; text-align: center; color: var(--accent); font-size: 2rem; letter-spacing: 1px; }
+header h1 { margin: 10px 0 4px; text-align: center; color: #000; font-size: 2rem; letter-spacing: 1px; -webkit-text-stroke: 8px #fff; paint-order: stroke fill; } /* black letters with a white outline */
 main { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; padding: 8px; }
 
 #board {
