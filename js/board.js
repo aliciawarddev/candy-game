@@ -16,14 +16,15 @@ const Board = (() => {
 
   // One space of the road: a piece of the road itself, bending the way the road bends.
   // "extra" makes it a little wider on each side (used for the gold ring around places).
-  function tileShape(i, extra, attrs, parent) {
+  function tileShape(i, extra, attrs, parent, side0 = -1, side1 = 1) {
     const half = tile / 2 + extra, total = roadLens[roadLens.length - 1];
     const from = i * step, to = Math.min(total, (i + 1) * step);
     const left = [], right = [];
     for (let k = 0; k <= 8; k++) {
       const p = pointAt(from + ((to - from) * k) / 8);
-      left.push([p.x - p.ty * half, p.y + p.tx * half]);
-      right.push([p.x + p.ty * half, p.y - p.tx * half]);
+      // side1 / side0 pick which part across the road to cover (1 = one edge, -1 = the other edge)
+      left.push([p.x - p.ty * half * side1, p.y + p.tx * half * side1]);
+      right.push([p.x - p.ty * half * side0, p.y + p.tx * half * side0]);
     }
     const points = left.concat(right.reverse()).map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
     return el('polygon', Object.assign({ points }, attrs), parent);
@@ -107,13 +108,10 @@ const Board = (() => {
     return pts;
   }
 
+  // What kind of space is this? '' (plain colored), 'pink', 'black' (miss a turn) or 'rainbow' (shortcut end)
   function kindOf(i) {
-    if (CONFIG.cardSpaces.includes(i)) return 'card';
-    if (CONFIG.sticky.includes(i)) return 'sticky';
-    if (CONFIG.shortcuts.some(s => s.from === i)) return 'shortcut';
-    return '';
+    return CONFIG.spaceKinds[i] === 'start' ? '' : CONFIG.spaceKinds[i];
   }
-  const ICONS = { card: '\u2605', sticky: '\u2022\u2022', shortcut: '\u2191' };
 
   // A rainbow band from space a to space b: stripes side by side, no outline,
   // curving gently like the rainbow trail on the 1984 board.
@@ -170,14 +168,16 @@ const Board = (() => {
     });
 
     spaces.forEach((s, i) => {
-      // the tile where the rainbow starts looks like any other tile (no arrow, no outline)
-      const plain = true; // no special outline or dots on any tile (the game still knows which ones are Sticky Syrup or shortcut starts)
-      const kind = plain ? '' : kindOf(i);
+      const kind = kindOf(i);
       const g = el('g', { class: 'space ' + kind }, svg);
       const fill = s.color ? s.color.hex : '#ffffff';
       tileShape(i, 0, { fill }, g);
-      const label = i === 0 ? 'GO' : ICONS[kind];
-      if (label) el('text', { x: s.x, y: s.y + 5 }, g).textContent = label;
+      if (kind === 'rainbow') {
+        // a rainbow tile: the six rainbow colors side by side across the tile
+        const cols = CONFIG.rainbowColors;
+        cols.forEach((c, k) => tileShape(i, 0, { fill: c }, g, 1 - (2 * (k + 1)) / cols.length, 1 - (2 * k) / cols.length));
+      }
+      if (i === 0) el('text', { x: s.x, y: s.y + 5 }, g).textContent = 'GO';
     });
 
     CONFIG.kingdoms.forEach(k => {

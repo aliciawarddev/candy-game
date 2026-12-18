@@ -7,8 +7,9 @@ Owner is new to coding. Keep every change small (one thing per request) and expl
 - Each turn, draw one candy from the bag (no die). Color candy = go to the next space of that color (double = twice). Kingdom candy = warp to that kingdom (can move backward); each kingdom candy is used only once per game.
 - When the bag runs out, refill it with the color candies only.
 - (The rules are based on the 2025 board game rulebook Alicia supplied. We copy the mechanics only, never its names, characters or art. More rules from it are being added one at a time: same-space rule, split paths, 2-4 players, team mode.)
-- Arrow spaces: shortcut that jumps ahead.
-- Sticky Syrup spaces (dotted): miss your next turn.
+- Rainbow tiles (striped, at both ends of each rainbow): land on the start end and you take the shortcut. There are 3 rainbows.
+- Pink tiles: one right next to each character (9). A pink candy sends you to the next pink tile.
+- Black tiles (5, spread out): miss your next turn.
 - First to reach Sugarcrown Palace (last space) wins. Any color candy lands you on it (exact count not needed).
 
 ## Story, characters, places (our own names; planned, being built in small steps)

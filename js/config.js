@@ -1,6 +1,6 @@
 // All names, pictures and board settings live here. Change these to customize the game.
 const CONFIG = {
-  totalSpaces: 129, // space 0 is Start, then 128 colored tiles (22 red ... ends on the 22nd purple); 6 pink event spaces are added below
+  totalSpaces: 129, // worked out below: Start + 128 colored tiles + the extra pink, black and rainbow tiles
   // The colors repeat along the road in this order (read from the 1984 board: it starts red and ends purple).
   colors: [
     { name: 'red', hex: '#da545c' },
@@ -27,33 +27,53 @@ const CONFIG = {
   ],
   // Land on "from" and you zoom ahead to "to"
   shortcuts: [
-    { from: 54, to: 66, name: 'Ribbon Rise', rainbow: true }, // the rainbow: from the 9th green tile to the 11th green tile
-    { from: 90, to: 108, name: 'Candy Arch', rainbow: true }, // a third rainbow: 15th green tile to 18th green tile
-    { from: 30, to: 42, name: 'Gummy Gap', rainbow: true }, // same colors as the other rainbow
+    { fromId: 'ribbon-a', toId: 'ribbon-b', name: 'Ribbon Rise', rainbow: true },
+    { fromId: 'arch-a', toId: 'arch-b', name: 'Candy Arch', rainbow: true },
+    { fromId: 'gap-a', toId: 'gap-b', name: 'Gummy Gap', rainbow: true },
   ],
   rainbowColors: ['#9243bc', '#0b9ae4', '#52c393', '#e4d34b', '#da8a44', '#da545c'], // purple, blue, green, yellow, orange, red
-  sticky: [48, 87, 120], // placed where the 1984 board has its three "stay here" spaces
-  cardSpaces: [], // star spaces are not used now: you draw a candy every turn instead
   cardBack: 'assets/cards/card-back.svg',
-  // Pastel pink event spaces. Each number is the colored tile it comes right AFTER
-  // (counted along the road: 8 = 2nd purple, 16 = 3rd blue, 40 = 7th blue, 71 = 12th orange, 91 = 16th red, 98 = 17th purple).
-  eventSpaces: [8, 16, 40, 71, 91, 98],
-  eventColor: { name: 'Pink event', hex: '#ffc8dd', event: true },
+
+  // Extra tiles that sit BETWEEN the colored tiles. "after: 30" means "right after the 30th colored tile".
+  // (The 128 colored tiles are never replaced: these are added in between.)
+  pinkColor: { name: 'pink', hex: '#ffc8dd' },   // pink tiles: a pink candy sends you to the next one
+  blackColor: { name: 'black', hex: '#222222' }, // black tiles: you miss your next turn
+  rainbowTileColor: { name: 'rainbow', hex: '#ffffff' }, // the tile at each end of a rainbow
+  blackAfter: [10, 36, 48, 83, 112], // where the black (lose a turn) tiles go
+  rainbowTiles: [ // the two ends of each rainbow, each one is its own tile
+    { after: 30, id: 'gap-a' }, { after: 42, id: 'gap-b' },
+    { after: 54, id: 'ribbon-a' }, { after: 66, id: 'ribbon-b' },
+    { after: 90, id: 'arch-a' }, { after: 108, id: 'arch-b' },
+  ],
 };
 
-// Add the pink spaces to the road. All the numbers above count only the colored tiles,
-// so move every place, shortcut and sticky space along to make room for the new pink ones.
+// Build the list of every space on the road. Space 0 is Start, then the colored tiles in order,
+// with the pink, rainbow and black tiles slipped in where they belong.
 (() => {
-  const ev = CONFIG.eventSpaces;
-  const shift = n => n + ev.filter(e => e < n).length;
+  const inserts = [];
+  // one pink tile by each character (right after them; the last character sits on the finish, so theirs goes just before)
+  CONFIG.kingdoms.forEach((k, i) => {
+    inserts.push({ after: i === CONFIG.kingdoms.length - 1 ? k.space - 1 : k.space, type: 'pink' });
+  });
+  CONFIG.blackAfter.forEach(n => inserts.push({ after: n, type: 'black' }));
+  CONFIG.rainbowTiles.forEach(r => inserts.push({ after: r.after, type: 'rainbow', id: r.id }));
+
+  const shift = n => n + inserts.filter(x => x.after < n).length; // colored tile number -> real space number
   CONFIG.kingdoms.forEach(k => { k.space = shift(k.space); });
-  CONFIG.shortcuts.forEach(s => { s.from = shift(s.from); s.to = shift(s.to); });
-  CONFIG.sticky = CONFIG.sticky.map(shift);
-  CONFIG.totalSpaces += ev.length;
-  // what color is each space? (0 = Start, which is white)
-  CONFIG.spaceColors = [null];
+
+  CONFIG.spaceColors = [null]; // what color is each space? (0 = Start, which is white)
+  CONFIG.spaceKinds = ['start']; // what is each space? '', 'pink', 'black' or 'rainbow'
+  const ids = {};
+  const colorOf = { pink: CONFIG.pinkColor, black: CONFIG.blackColor, rainbow: CONFIG.rainbowTileColor };
   for (let n = 1; n <= 128; n++) {
     CONFIG.spaceColors.push(CONFIG.colors[(n - 1) % CONFIG.colors.length]);
-    if (ev.includes(n)) CONFIG.spaceColors.push(CONFIG.eventColor);
+    CONFIG.spaceKinds.push('');
+    inserts.filter(x => x.after === n).forEach(x => {
+      CONFIG.spaceColors.push(colorOf[x.type]);
+      CONFIG.spaceKinds.push(x.type);
+      if (x.id) ids[x.id] = CONFIG.spaceColors.length - 1;
+    });
   }
+  CONFIG.totalSpaces = CONFIG.spaceColors.length;
+  CONFIG.shortcuts.forEach(s => { s.from = ids[s.fromId]; s.to = ids[s.toId]; });
 })();

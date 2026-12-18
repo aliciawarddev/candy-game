@@ -58,17 +58,19 @@ const Game = (() => {
     const kingdom = CONFIG.kingdoms.find(k => k.space === i);
     if (kingdom) { say(who() + ' visits ' + kingdom.name + '!'); await wait(900); }
     const kind = Board.kindOf(i);
-    if (kind === 'shortcut') {
+    if (kind === 'rainbow') {
+      // the start of a rainbow is a shortcut; the other end of it does nothing
       const s = CONFIG.shortcuts.find(s => s.from === i);
-      say(who() + ' found the ' + s.name + '! Zoom ahead!');
-      await wait(700);
-      pos[turn] = s.to; place(turn);
-      await wait(700);
-      return land();
+      if (s) {
+        say(who() + ' landed on a rainbow tile: ' + s.name + '! Zoom ahead!');
+        await wait(700);
+        pos[turn] = s.to; place(turn);
+        await wait(700);
+      }
     }
-    if (kind === 'sticky') {
+    if (kind === 'black') {
       skip[turn] = true;
-      say('Oh no! ' + who() + ' is stuck in Sticky Syrup and will miss a turn.');
+      say('Oh no! ' + who() + ' landed on a black tile and will miss a turn.');
       await wait(1200);
     }
   }
@@ -98,7 +100,7 @@ const Game = (() => {
     turn = (turn + 1) % CONFIG.players.length;
     if (skip[turn]) {
       skip[turn] = false;
-      say(who() + ' is still stuck in syrup and skips this turn.');
+      say(who() + ' is stuck on a black tile and skips this turn.');
       await wait(1300);
       return nextTurn();
     }

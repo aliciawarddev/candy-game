@@ -10,6 +10,7 @@ const Cards = (() => {
       for (let i = 0; i < 4; i++) deck.push({ type: 'color', color: c, times: 1 });
       deck.push({ type: 'color', color: c, times: 2 });
     });
+    for (let i = 0; i < 4; i++) deck.push({ type: 'color', color: CONFIG.pinkColor, times: 1 }); // pink candies: go to the next pink tile
     if (withKingdoms) CONFIG.kingdoms.slice(0, -1).forEach(k => deck.push({ type: 'kingdom', kingdom: k }));
     for (let i = deck.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
