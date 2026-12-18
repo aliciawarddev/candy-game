@@ -153,7 +153,7 @@ const Board = (() => {
     });
   }
 
-  function render(svg) {
+  function render(svg, players) {
     svg.innerHTML = '';
     const pts = layout();
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -201,7 +201,7 @@ const Board = (() => {
       t.textContent = k.name;
     });
 
-    return CONFIG.players.map(p => el('image', { href: p.img, width: 34, height: 34, class: 'token' }, svg));
+    return players.map(p => el('image', { href: p.img, width: 34, height: 34, class: 'token' }, svg));
   }
 
   // Draw a pulsing gold ring around a tile (or remove it when index is null).

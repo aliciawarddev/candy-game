@@ -12,8 +12,10 @@ const Cards = (() => {
   function build() {
     deck = [];
     CONFIG.colors.forEach(c => {
-      for (let i = 0; i < 4; i++) deck.push({ type: 'color', color: c, times: 1 });
-      deck.push({ type: 'color', color: c, times: 2 });
+      // fewer single cards, more doubles and a triple: this keeps a game to a sensible length
+      for (let i = 0; i < 2; i++) deck.push({ type: 'color', color: c, times: 1 });
+      for (let i = 0; i < 2; i++) deck.push({ type: 'color', color: c, times: 2 });
+      deck.push({ type: 'color', color: c, times: 3 });
     });
     // one pink card per character: it takes you to THEIR pink tile (never the last character, who is the finish)
     CONFIG.kingdoms.slice(0, -1).forEach(k => deck.push({ type: 'color', color: CONFIG.pinkColor, times: 1, kingdom: k }));
@@ -58,8 +60,8 @@ const Cards = (() => {
 
   function describe(card) {
     if (card.kingdom) return 'Pink! Hop to ' + card.kingdom.name + "'s pink space.";
-    return (card.times === 2 ? 'Double ' : '') + card.color.name + '! Hop to the next ' +
-      (card.times === 2 ? 'two ' + card.color.name + ' spaces' : card.color.name + ' space') + '.';
+    return (card.times === 3 ? 'Triple ' : card.times === 2 ? 'Double ' : '') + card.color.name + '! Hop to the next ' +
+      (card.times > 1 ? (card.times === 3 ? 'three ' : 'two ') + card.color.name + ' spaces' : card.color.name + ' space') + '.';
   }
 
   return { build, draw, target, describe };

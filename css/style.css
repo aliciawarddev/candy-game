@@ -96,3 +96,27 @@ button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #
   #controls { min-height: 0; margin: 4px 0; }
   #message { font-size: 0.9rem; min-height: 2.2em; margin: 2px 0; }
 }
+
+/* Links under the title, and the pop-up boxes */
+#links { display: flex; gap: 16px; justify-content: center; align-items: center; margin: 0 0 8px; font-weight: bold; }
+#links a { color: #000; background: #fff; padding: 6px 14px; border-radius: 999px; text-decoration: none; box-shadow: 0 2px 0 #c2477a; }
+#links button { font-size: 1rem; padding: 6px 14px; box-shadow: 0 2px 0 #c2477a; }
+dialog { border: 6px solid #fff; border-radius: 20px; padding: 18px 22px; max-width: 460px; width: calc(100% - 32px); color: var(--text); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+dialog::backdrop { background: rgba(255, 166, 201, 0.7); }
+dialog h2 { margin-top: 0; }
+dialog li { margin-bottom: 8px; }
+dialog button { font-size: 1.2rem; padding: 10px 28px; }
+dialog select { font: inherit; padding: 4px 8px; margin-right: 12px; }
+
+/* Computer screens (wide): everything fits on one screen with no scrolling.
+   A smaller title, and the tall board is sized to the screen height. */
+@media (min-width: 860px) {
+  header h1 { font-size: 2.6rem; margin: 8px auto 4px; letter-spacing: 3px; -webkit-text-stroke-width: 0; }
+  header h1::before { -webkit-text-stroke-width: 10px; }
+  header h1::after { -webkit-text-stroke-width: 5px; }
+  #links { margin: 0 0 6px; }
+  #links a, #links button { padding: 4px 14px; }
+  main { padding: 4px 8px 8px; gap: 24px; align-items: flex-start; justify-content: center; }
+  #board { max-width: calc((100vh - 120px) * 0.694); }
+  #panel { max-width: 380px; }
+}

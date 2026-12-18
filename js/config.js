@@ -10,9 +10,17 @@ const CONFIG = {
     { name: 'orange', hex: '#da8a44' },
     { name: 'green', hex: '#52c393' },
   ],
-  players: [
+  // Everyone who can play. The setup box picks how many people and how many computers (2 to 4 players in all).
+  humans: [
     { name: 'Pip', img: 'assets/players/player.svg', cpu: false },
+    { name: 'Fizz', img: 'assets/players/player2.svg', cpu: false },
+    { name: 'Jelly', img: 'assets/players/player3.svg', cpu: false },
+    { name: 'Gumbo', img: 'assets/players/player4.svg', cpu: false },
+  ],
+  bots: [
     { name: 'Bonbon Bot', img: 'assets/players/cpu.svg', cpu: true },
+    { name: 'Taffy Bot', img: 'assets/players/cpu2.svg', cpu: true },
+    { name: 'Gizmo Bot', img: 'assets/players/cpu3.svg', cpu: true },
   ],
   kingdoms: [
     { name: 'Rock Candy', at: [241, 758], color: '#0b9ae4', space: 57, img: 'assets/kingdoms/wintergreen-woods.svg' },

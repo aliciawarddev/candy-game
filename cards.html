@@ -12,13 +12,14 @@
   </style>
 </head>
 <body>
-  <header><h1>All the cards</h1></header>
+  <header><h1 data-text="All the cards"><span>All the cards</span></h1></header>
+  <nav id="links"><a href="index.html">Back to the game</a></nav>
   <div id="all"></div>
   <script src="js/config.js"></script>
   <script>
     // Shows one of every kind of card, drawn the same way as in the game. (Open this file by double-clicking it.)
     const cards = [];
-    CONFIG.colors.forEach(c => { cards.push({ color: c, times: 1 }); cards.push({ color: c, times: 2 }); });
+    CONFIG.colors.forEach(c => { cards.push({ color: c, times: 1 }); cards.push({ color: c, times: 2 }); cards.push({ color: c, times: 3 }); });
     CONFIG.kingdoms.slice(0, -1).forEach(k => cards.push({ color: CONFIG.pinkColor, times: 1, kingdom: k }));
     cards.push({ color: CONFIG.rainbowTileColor, times: 1 }, { color: CONFIG.blackColor, times: 1 });
     cards.forEach(card => {
@@ -29,7 +30,7 @@
       face.className = 'face front';
       face.style.background = rainbow ? 'linear-gradient(90deg,' + CONFIG.rainbowColors.map((c, i, a) => c + ' ' + (i * 100 / a.length) + '% ' + ((i + 1) * 100 / a.length) + '%').join(',') + ')' : hex;
       face.style.color = 0.299 * r + 0.587 * g + 0.114 * b < 160 ? '#fff' : '';
-      face.textContent = card.kingdom ? 'pink: ' + card.kingdom.name : card.times === 2 ? card.color.name + ' x2' : card.color.name;
+      face.textContent = card.kingdom ? 'pink: ' + card.kingdom.name : card.times > 1 ? card.color.name + ' x' + card.times : card.color.name;
       face.style.transform = 'none';
       const item = document.createElement('div'); item.className = 'item'; item.appendChild(face);
       document.getElementById('all').appendChild(item);
