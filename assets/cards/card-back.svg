@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 100" preserveAspectRatio="none">
   <!-- Back of the cards (placeholder) -->
-  <rect x="2" y="2" width="66" height="96" rx="10" fill="#ff8fc0" stroke="#fff" stroke-width="4"/>
+  <rect x="0" y="0" width="70" height="100" fill="#ff8fc0"/>
   <circle cx="35" cy="50" r="18" fill="#fff"/>
   <path d="M35 32 A18 18 0 0 1 35 68 A9 9 0 0 1 35 50 A9 9 0 0 0 35 32Z" fill="#ff5a6e"/>
 </svg>
