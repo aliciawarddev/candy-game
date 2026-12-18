@@ -18,14 +18,14 @@ const Game = (() => {
     tokens.forEach((t, i) => place(i));
     $('card').hidden = true;
     updateTurn();
-    say('Press Draw a candy to start your trip to Sugarcrown Palace!');
+    say('Tap the candy pile to start your trip to Sugarcrown Palace!');
   }
 
   function updateTurn() {
     const p = CONFIG.players[turn];
     $('turn-img').src = p.img;
     $('turn-name').textContent = p.cpu ? p.name + "'s turn" : 'Your turn';
-    $('draw').disabled = busy || over || p.cpu;
+    $('deck').classList.toggle('off', busy || over || p.cpu);
   }
 
   async function walkTo(target) {
@@ -40,12 +40,13 @@ const Game = (() => {
   function showCard(card) {
     const c = $('card');
     c.hidden = false;
-    c.classList.remove('deal'); void c.offsetWidth; c.classList.add('deal'); // slide out of the deck and flip
-    c.style.background = card.type !== 'color' ? '#fff' : card.color === CONFIG.rainbowTileColor ? 'linear-gradient(90deg,' + CONFIG.rainbowColors.join(',') + ')' : card.color.hex;
+    c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip'); // lift off the pile and flip over
+    const front = $('card-front');
+    front.style.background = card.type !== 'color' ? '#fff' : card.color === CONFIG.rainbowTileColor ? 'linear-gradient(90deg,' + CONFIG.rainbowColors.join(',') + ')' : card.color.hex;
     // white writing on dark cards (purple, blue, red), dark writing on light ones
     const hex = card.type === 'color' ? card.color.hex : '#ffffff';
     const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
-    c.style.color = 0.299 * r + 0.587 * g + 0.114 * b < 160 ? '#fff' : '';
+    front.style.color = 0.299 * r + 0.587 * g + 0.114 * b < 160 ? '#fff' : '';
     $('card-img').hidden = card.type !== 'kingdom';
     if (card.type === 'kingdom') $('card-img').src = card.kingdom.img;
     $('card-text').textContent = card.type === 'kingdom' ? card.kingdom.name
@@ -108,11 +109,11 @@ const Game = (() => {
     }
     busy = false; updateTurn();
     if (CONFIG.players[turn].cpu) { say(who() + ' is thinking...'); CPU.takeTurn(drawCandy); }
-    else say('Your turn! Press Draw a candy.');
+    else say('Your turn! Tap the candy pile.');
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    $('draw').addEventListener('click', drawCandy);
+    $('deck').addEventListener('click', () => { if (!$('deck').classList.contains('off')) drawCandy(); });
     $('again').addEventListener('click', () => { $('again').hidden = true; start(); });
     start();
   });
