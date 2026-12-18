@@ -116,7 +116,7 @@ const Game = (() => {
     c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip'); // lift off the pile and flip over
     const front = $('card-front');
     front.style.background = card.color === CONFIG.rainbowTileColor
-      ? 'linear-gradient(90deg,' + CONFIG.rainbowColors.map((c, i, a) => c + ' ' + (i * 100 / a.length) + '% ' + ((i + 1) * 100 / a.length) + '%').join(',') + ')'
+      ? 'linear-gradient(90deg,' + CONFIG.rainbowColors.join(',') + ')'
       : card.color.hex;
     // white writing on dark cards (purple, blue, red), dark writing on light ones
     const [r, g, b] = [1, 3, 5].map(i => parseInt(card.color.hex.slice(i, i + 2), 16));
