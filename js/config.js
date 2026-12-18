@@ -46,8 +46,8 @@ const CONFIG = {
   rainbowTileColor: { name: 'rainbow', hex: '#ffffff' }, // the tile at each end of a rainbow
   blackAfter: [12, 25, 37, 49, 61, 73], // where the black (lose a turn) tiles go
   rainbowTiles: [ // the two ends of each rainbow, each one is its own tile
-    { after: 21, id: 'ribbon-a' }, { after: 33, id: 'ribbon-b' },
-    { after: 53, id: 'arch-a' }, { after: 67, id: 'arch-b' },
+    { after: 22, id: 'ribbon-a' }, { after: 35, id: 'ribbon-b' },
+    { after: 52, id: 'arch-a' }, { after: 67, id: 'arch-b' },
   ],
 };
 
