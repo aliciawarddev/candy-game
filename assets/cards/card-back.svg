@@ -2,7 +2,7 @@
   <!-- Back of the cards (placeholder) -->
   <defs>
     <!-- the same candy-cane stripes as the Sugar Road title -->
-    <pattern id="stripes" width="4.2" height="4.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <pattern id="stripes" width="4.2" height="4.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
       <rect width="4.2" height="4.2" fill="#fff4f8"/>
       <rect width="4.2" height="2.1" fill="#ff4f8b"/>
     </pattern>
