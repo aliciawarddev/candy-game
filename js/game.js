@@ -82,7 +82,7 @@ const Game = (() => {
       const img = document.createElement('img'); img.src = p.img; img.alt = '';
       const name = document.createElement('span'); name.className = 'pname'; name.textContent = p.name;
       const bar = document.createElement('span'); bar.className = 'bar';
-      const fill = document.createElement('i'); fill.style.width = Math.round(pos[i] / last() * 100) + '%'; bar.appendChild(fill);
+      const fill = document.createElement('i'); fill.style.width = (100 - Math.round(pos[i] / last() * 100)) + '%'; bar.appendChild(fill); // (the cover hides the part of the bar you have not reached yet)
       const bdg = document.createElement('span'); bdg.className = 'bdg'; bdg.textContent = (skip[i] ? '💤' : '') + (shield[i] ? '🛡️' : '');
       li.append(img, name, bar, bdg);
       ul.appendChild(li);
@@ -120,10 +120,15 @@ const Game = (() => {
       : card.color.hex;
     // white writing on dark cards (purple, blue, red), dark writing on light ones
     const [r, g, b] = [1, 3, 5].map(i => parseInt(card.color.hex.slice(i, i + 2), 16));
-    front.style.color = 0.299 * r + 0.587 * g + 0.114 * b < 160 ? '#fff' : '';
+    const dark = 0.299 * r + 0.587 * g + 0.114 * b < 160;
+    front.style.color = dark ? '#fff' : '#3a1a2a';
+    front.classList.toggle('lightink', dark);
     $('card-img').hidden = true;
+    front.classList.toggle('rainbowcard', card.color === CONFIG.rainbowTileColor);
     $('card-text').textContent = card.kingdom ? 'pink: ' + card.kingdom.name
       : (card.times > 1 ? card.color.name + ' x' + card.times : card.color.name);
+    // long names (like Peppermint) get a smaller size so they fit on the card
+    front.style.fontSize = Math.max(...$('card-text').textContent.split(' ').map(w => w.length)) > 8 ? '1.25rem' : '';
   }
 
   // Two players can't share a tile: if you land on someone, you hop ahead to the next free tile.

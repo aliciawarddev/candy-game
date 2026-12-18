@@ -29,9 +29,13 @@
       const face = document.createElement('div');
       face.className = 'face front';
       face.style.background = rainbow ? 'linear-gradient(90deg,' + CONFIG.rainbowColors.map((c, i, a) => c + ' ' + (i * 100 / a.length) + '% ' + ((i + 1) * 100 / a.length) + '%').join(',') + ')' : hex;
-      face.style.color = 0.299 * r + 0.587 * g + 0.114 * b < 160 ? '#fff' : '';
+      const dark = 0.299 * r + 0.587 * g + 0.114 * b < 160;
+      face.style.color = dark ? '#fff' : '#3a1a2a';
+      face.classList.toggle('lightink', dark);
+      face.classList.toggle('rainbowcard', rainbow);
       face.textContent = card.kingdom ? 'pink: ' + card.kingdom.name : card.times > 1 ? card.color.name + ' x' + card.times : card.color.name;
       face.style.transform = 'none';
+      if (Math.max(...face.textContent.split(' ').map(w => w.length)) > 8) face.style.fontSize = '1rem';
       const item = document.createElement('div'); item.className = 'item'; item.appendChild(face);
       document.getElementById('all').appendChild(item);
     });

@@ -181,3 +181,16 @@ dialog select { font: inherit; padding: 4px 8px; margin-right: 12px; }
   #players .bar, #history { display: none; }
   #turn { font-size: 1rem; } #message { font-size: 0.9rem; }
 }
+
+/* Bigger, easier to read words on the card faces */
+.face.front { font-size: 1.75rem; font-weight: 700; line-height: 1.1; letter-spacing: 0.5px; padding: 8px; }
+.face.front.lightink { text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3), 0 0 6px rgba(0, 0, 0, 0.25); }
+@media (max-width: 859px) { .face.front { font-size: 1.3rem; } }
+/* in the card preview page the cards are a little smaller */
+#all .face.front { font-size: 1.3rem; }
+/* the rainbow card: dark words with a white edge, so they can be read on the stripes */
+.face.front.rainbowcard { -webkit-text-stroke: 7px #fff; paint-order: stroke fill; text-shadow: none; }
+
+/* The progress bar shows how far along the road a player is. The rainbow shows through up to where they are. */
+#players .bar { position: relative; background: linear-gradient(90deg, #9243bc, #0b9ae4, #52c393, #e4d34b, #da8a44, #da545c); }
+#players .bar i { position: absolute; right: 0; top: 0; bottom: 0; background: #f1d6e3; border-radius: 0 6px 6px 0; transition: width 0.3s; }
