@@ -58,6 +58,15 @@
       <ol id="history" aria-label="Recent moves"></ol>
     </section>
   </main>
+  <div id="winner" hidden role="dialog" aria-live="assertive" aria-label="Game over">
+    <div class="win-card">
+      <img id="win-face" alt="">
+      <h2 id="win-title"></h2>
+      <p id="win-sub"></p>
+      <button id="win-again" type="button">Play again</button>
+      <button id="win-close" type="button" class="quiet">Look at the board</button>
+    </div>
+  </div>
   <script src="js/config.js"></script>
   <script src="js/board.js"></script>
   <script src="js/cards.js"></script>

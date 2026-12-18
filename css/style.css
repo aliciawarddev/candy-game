@@ -194,3 +194,14 @@ dialog select { font: inherit; padding: 4px 8px; margin-right: 12px; }
 /* The progress bar shows how far along the road a player is. The rainbow shows through up to where they are. */
 #players .bar { position: relative; background: linear-gradient(90deg, #9243bc, #0b9ae4, #52c393, #e4d34b, #da8a44, #da545c); }
 #players .bar i { position: absolute; right: 0; top: 0; bottom: 0; background: #f1d6e3; border-radius: 0 6px 6px 0; transition: width 0.3s; }
+
+/* The big "who won" box that pops up over the game */
+#winner { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(255, 166, 201, 0.55); }
+#winner[hidden] { display: none; }
+.win-card { background: #fff; border: 6px solid #fff; border-radius: 28px; padding: 24px 34px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.3); max-width: 90vw; animation: pop 0.5s ease-out; }
+.win-card img { width: 90px; height: 90px; animation: hop 0.5s ease-in-out infinite; }
+.win-card h2 { font-family: "Lilita One", "Fredoka", sans-serif; font-weight: 400; font-size: 3rem; margin: 6px 0; color: #c2477a; }
+.win-card p { font-size: 1.3rem; margin: 0 0 16px; }
+.win-card button { margin: 4px 6px; }
+.win-card button.quiet { background: #fff; color: #c2477a; box-shadow: 0 0 0 3px #ff6fae inset; }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }

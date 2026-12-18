@@ -64,10 +64,11 @@ const Game = (() => {
     document.querySelectorAll('.confetti-box').forEach(e => e.remove());
     history = []; $('history').innerHTML = '';
     $('card').hidden = true;
-    $('again').hidden = true;
+    $('again').hidden = true; $('winner').hidden = true;
     updateTurn();
     save();
-    if (!saved) say('Tap the candy pile to start your trip to Sugarcrown Palace!');
+    if (!saved && players[turn].cpu) { say(who() + ' is thinking...'); cpuGo(); } // (a game with only computers plays itself)
+    else if (!saved) say('Tap the candy pile to start your trip to Sugarcrown Palace!');
     else if (players[turn].cpu) { say('Welcome back! ' + who() + ' is thinking...'); cpuGo(); }
     else say('Welcome back! Your game was saved. ' + (onlyOneHuman() ? 'Tap the candy pile.' : who() + ', tap the candy pile.'));
   }
@@ -116,7 +117,7 @@ const Game = (() => {
     c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip'); // lift off the pile and flip over
     const front = $('card-front');
     front.style.background = card.color === CONFIG.rainbowTileColor
-      ? 'linear-gradient(90deg,' + CONFIG.rainbowColors.join(',') + ')'
+      ? 'linear-gradient(90deg,' + CONFIG.rainbowColors.map((c, i, a) => c + ' ' + (i * 100 / a.length) + '% ' + ((i + 1) * 100 / a.length) + '%').join(',') + ')'
       : card.color.hex;
     // white writing on dark cards (purple, blue, red), dark writing on light ones
     const [r, g, b] = [1, 3, 5].map(i => parseInt(card.color.hex.slice(i, i + 2), 16));
@@ -196,6 +197,11 @@ const Game = (() => {
     $('again').hidden = false;
     busy = false; updateTurn();
     celebrate();
+    var w = players[turn], solo = onlyOneHuman();
+    $('win-face').src = w.img;
+    $('win-title').textContent = (!w.cpu && solo) ? 'You win!' : who() + ' wins!';
+    $('win-sub').textContent = w.cpu ? (solo ? 'Sugarcrown Palace was reached by ' + who() + ' first. Try again!' : 'Sugarcrown Palace reached first!') : 'You reached Sugarcrown Palace!';
+    $('winner').hidden = false;
     return true;
   }
 
@@ -287,6 +293,8 @@ const Game = (() => {
     $('deck').addEventListener('click', pressPile);
     $('deck').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pressPile(); } });
     $('again').addEventListener('click', openSetup);
+    $('win-again').addEventListener('click', () => { $('winner').hidden = true; openSetup(); });
+    $('win-close').addEventListener('click', () => { $('winner').hidden = true; });
     $('new-open').addEventListener('click', newGame);
     $('humans').addEventListener('change', checkSetup);
     $('bots').addEventListener('change', checkSetup);

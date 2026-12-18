@@ -28,7 +28,7 @@
       const rainbow = card.color === CONFIG.rainbowTileColor;
       const face = document.createElement('div');
       face.className = 'face front';
-      face.style.background = rainbow ? 'linear-gradient(90deg,' + CONFIG.rainbowColors.join(',') + ')' : hex;
+      face.style.background = rainbow ? 'linear-gradient(90deg,' + CONFIG.rainbowColors.map((c, i, a) => c + ' ' + (i * 100 / a.length) + '% ' + ((i + 1) * 100 / a.length) + '%').join(',') + ')' : hex;
       const dark = 0.299 * r + 0.587 * g + 0.114 * b < 160;
       face.style.color = dark ? '#fff' : '#3a1a2a';
       face.classList.toggle('lightink', dark);

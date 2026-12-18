@@ -116,23 +116,10 @@ const Board = (() => {
 
   // A rainbow band from space a to space b: stripes side by side, no outline,
   // curving gently like the rainbow trail on the 1984 board.
-
-  // Blend the rainbow colors into n smooth steps, so the rainbows fade from one color to the next.
-  function blend(colors, n) {
-    const rgb = colors.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
-    const out = [];
-    for (let k = 0; k < n; k++) {
-      const t = (k / (n - 1)) * (rgb.length - 1), i = Math.min(Math.floor(t), rgb.length - 2), f = t - i;
-      out.push('#' + [0, 1, 2].map(c => Math.round(rgb[i][c] + (rgb[i + 1][c] - rgb[i][c]) * f).toString(16).padStart(2, '0')).join(''));
-    }
-    return out;
-  }
-  const SOFT = 30; // how many thin stripes make up the smooth rainbow
   const STRIPE = 7; // how wide each stripe is
   function drawRainbow(ai, bi, svg, colors) {
     // Leave each end straight out of the side of its tile (sideways to the road), then curve across the gap.
     const edge = 0; // start from the middle of the tile (the tile is drawn on top) so there is never a gap
-    colors = blend(colors, SOFT); // smooth gradient instead of six solid stripes
     const stripe = tile / colors.length; // the stripes together are as wide as a tile
     const sideways = (i, toward) => {
       const p = spaces[Math.max(i - 1, 0)], q = spaces[Math.min(i + 1, spaces.length - 1)];
@@ -197,8 +184,8 @@ const Board = (() => {
       tileShape(i, 0, { fill }, g);
       if (kind === 'rainbow') {
         // a rainbow tile: the six rainbow colors side by side across the tile
-        const cols = blend(CONFIG.rainbowColors, SOFT);
-        cols.forEach((c, k) => { const j = rainbowForward[i] ? k : cols.length - 1 - k; tileShape(i, 0, { fill: c, style: 'stroke:' + c + ';stroke-width:0.7' }, g, -1, 1, j / cols.length, (j + 1) / cols.length); });
+        const cols = CONFIG.rainbowColors;
+        cols.forEach((c, k) => { const j = rainbowForward[i] ? k : cols.length - 1 - k; tileShape(i, 0, { fill: c }, g, -1, 1, j / cols.length, (j + 1) / cols.length); });
       }
     });
 
