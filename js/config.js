@@ -28,7 +28,7 @@ const CONFIG = {
   // Land on "from" and you zoom ahead to "to"
   shortcuts: [
     { from: 5, to: 56, name: 'Ribbon Rise', rainbow: true }, // the rainbow: from an orange tile near the start up to a purple tile above it
-    { from: 32, to: 47, name: 'Gummy Gap' }, // skips the loop on the right
+    { from: 32, to: 47, name: 'Gummy Gap', rainbow: true, colors: ['#a8d8f0', '#b5ead7', '#fdf3a7', '#ffd6a5', '#ffb3ba'] }, // skips the loop on the right: a pastel rainbow
   ],
   rainbowColors: ['#0b9ae4', '#52c393', '#e4d34b', '#da8a44', '#da545c'], // blue, green, yellow, orange, red
   sticky: [48, 87, 120], // placed where the 1984 board has its three "stay here" spaces

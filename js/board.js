@@ -118,13 +118,13 @@ const Board = (() => {
   // A rainbow band from space a to space b: stripes side by side, no outline,
   // curving gently like the rainbow trail on the 1984 board.
   const STRIPE = 7; // how wide each stripe is
-  function drawRainbow(a, b, svg) {
+  function drawRainbow(a, b, svg, colors) {
     const vx = b.x - a.x, vy = b.y - a.y, len = Math.hypot(vx, vy);
     const nx = -vy / len, ny = vx / len; // which way the rainbow bulges out
     const bulge = len * 0.3;
     const cx = (a.x + b.x) / 2 + nx * bulge, cy = (a.y + b.y) / 2 + ny * bulge;
-    CONFIG.rainbowColors.forEach((color, k) => {
-      const off = (k - (CONFIG.rainbowColors.length - 1) / 2) * STRIPE; // first color is on the inside, last on the outside
+    colors.forEach((color, k) => {
+      const off = (k - (colors.length - 1) / 2) * STRIPE; // first color is on the inside, last on the outside
       const pts = [];
       for (let i = 0; i <= 40; i++) {
         const t = i / 40, u = 1 - t;
@@ -149,7 +149,7 @@ const Board = (() => {
       if (s.rainbow) {
         // aim a little past the tile so the rainbow visibly lands on the right tile of the road
         const aim = s.rainbowAim || [0, 0];
-        drawRainbow(a, { x: b.x + aim[0], y: b.y + aim[1] }, svg);
+        drawRainbow(a, { x: b.x + aim[0], y: b.y + aim[1] }, svg, s.colors || CONFIG.rainbowColors);
         return;
       }
       const mx = (a.x + b.x) / 2 + 60, my = (a.y + b.y) / 2;
