@@ -2,7 +2,7 @@
 const Game = (() => {
   const $ = id => document.getElementById(id);
   const last = () => CONFIG.totalSpaces - 1;
-  let players = [], tokens, pos, skip, shield, turn, busy, over;
+  let players = [], tokens, pos, skip, turn, busy, over;
   let settings = { humans: 1, bots: 1, speed: 'normal' }; // how many people and how many computers (2 to 4 players in all)
 
   // Every new game gets a new "generation". Waiting steps from an old game stop quietly, so
@@ -15,14 +15,13 @@ const Game = (() => {
 
   // Saving: the game is remembered in this browser, so you can visit the Characters or Cards page and come back.
   const SAVE_KEY = 'sugarRoadSave-86'; // (changes when the board changes, so an old saved game is never loaded onto a new board)
-  function save() { localStorage.setItem(SAVE_KEY, JSON.stringify({ settings, pos, skip, shield, turn })); }
+  function save() { localStorage.setItem(SAVE_KEY, JSON.stringify({ settings, pos, skip, turn })); }
   function loadSave() {
     try {
       const s = JSON.parse(localStorage.getItem(SAVE_KEY));
       s.settings.speed = SPEEDS[s.settings.speed] ? s.settings.speed : 'normal';
       const n = s.settings.humans + s.settings.bots;
-      if (!s.shield) s.shield = s.pos.map(() => false);
-      return (n >= 2 && n <= 4 && s.pos.length === n && s.skip.length === n && s.shield.length === n &&
+      return (n >= 2 && n <= 4 && s.pos.length === n && s.skip.length === n &&
         s.pos.every(p => p >= 0 && p < last()) && s.turn >= 0 && s.turn < n) ? s : null;
     } catch (e) { return null; }
   }
@@ -37,13 +36,13 @@ const Game = (() => {
     history.slice(-4, -1).reverse().forEach(t => { const li = document.createElement('li'); li.textContent = t; $('history').appendChild(li); });
   }
   function who() { return players[turn].name; }
-  const OFFSETS = { 2: [-17, 17], 3: [-26, 0, 26], 4: [-30, -10, 10, 30] };
+  const OFFSETS = { 2: [-22, 22], 3: [-40, 0, 40], 4: [-51, -17, 17, 51] };
   function place(i) { Board.placeToken(tokens[i], pos[i], OFFSETS[players.length][i]); renderPlayers(); }
   const onlyOneHuman = () => players.filter(p => !p.cpu).length === 1;
 
-  // A little badge above each token: a shield, or "zzz" for a player who will miss a turn.
+  // A little badge above each token: "zzz" for a player who will miss a turn.
   function setBadges() {
-    tokens.forEach((t, i) => { t.badge.textContent = (skip[i] ? '💤' : '') + (shield[i] ? '🛡️' : ''); });
+    tokens.forEach((t, i) => { t.badge.textContent = (skip[i] ? '💤' : ''); });
   }
 
   // The computer's turn (it does nothing if the game was restarted while it was thinking).
@@ -60,7 +59,6 @@ const Game = (() => {
     tokens = Board.render($('board'), players);
     pos = saved ? saved.pos : players.map(() => 0);
     skip = saved ? saved.skip : players.map(() => false);
-    shield = saved ? saved.shield : players.map(() => false);
     turn = saved ? saved.turn : 0; busy = false; over = false;
     Cards.build();
     tokens.forEach((t, i) => place(i));
@@ -77,7 +75,7 @@ const Game = (() => {
     else say('Welcome back! Your game was saved. ' + (onlyOneHuman() ? 'Tap the candy pile.' : who() + ', tap the candy pile.'));
   }
 
-  // The player list in the side panel: face, name, how far along the road, and shield / zzz badges.
+  // The player list in the side panel: face, name, how far along the road, and a zzz badge.
   function renderPlayers() {
     const ul = $('players');
     ul.innerHTML = '';
@@ -88,7 +86,7 @@ const Game = (() => {
       const name = document.createElement('span'); name.className = 'pname'; name.textContent = p.name;
       const bar = document.createElement('span'); bar.className = 'bar';
       const fill = document.createElement('i'); fill.style.width = (100 - Math.round(pos[i] / last() * 100)) + '%'; bar.appendChild(fill); // (the cover hides the part of the bar you have not reached yet)
-      const bdg = document.createElement('span'); bdg.className = 'bdg'; bdg.textContent = (skip[i] ? '💤' : '') + (shield[i] ? '🛡️' : '');
+      const bdg = document.createElement('span'); bdg.className = 'bdg'; bdg.textContent = (skip[i] ? '💤' : '');
       li.append(img, name, bar, bdg);
       ul.appendChild(li);
     });
@@ -100,7 +98,7 @@ const Game = (() => {
     setBadges();
     renderPlayers();
     $('turn-img').src = p.img;
-    $('turn-name').textContent = p.cpu ? p.name + "'s turn" : (onlyOneHuman() ? 'Your turn' : p.name + "'s turn");
+    $('turn-name').textContent = (busy && !over) ? (p.cpu || !onlyOneHuman() ? p.name + ' is moving...' : 'Moving...') : p.cpu ? p.name + "'s turn" : (onlyOneHuman() ? 'Your turn' : p.name + "'s turn");
     const off = busy || over || p.cpu;
     $('deck').classList.toggle('off', off);
     $('deck').setAttribute('aria-disabled', off);
@@ -163,13 +161,8 @@ const Game = (() => {
       }
     }
     if (kind === 'black') {
-      if (shield[turn]) {
-        shield[turn] = false; setBadges();
-        say(who() + "'s shield blocks the black tile!");
-      } else {
-        skip[turn] = true; setBadges();
-        say('Oh no! ' + who() + ' landed on a black tile and will miss a turn.');
-      }
+      skip[turn] = true; setBadges();
+      say('Oh no! ' + who() + ' landed on a black tile and will miss a turn.');
       await wait(1200);
     }
   }
@@ -242,7 +235,6 @@ const Game = (() => {
     if (owner) {
       say(who() + ' landed on ' + owner.name + "'s pink tile: " + CONFIG.giftText[owner.gift]);
       await wait(1500);
-      if (owner.gift === 'shield') { shield[turn] = true; setBadges(); }
       if (owner.gift === 'hop') {
         await walkTo(Math.min(pos[turn] + 3, last()));
         if (pos[turn] < last()) await bumpAhead();

@@ -25,8 +25,8 @@ const CONFIG = {
     { name: 'Taffy Bot', cpu: true },
     { name: 'Gizmo Bot', cpu: true },
   ],
-  // What a character's pink tile gives you when you land on it: 'again' = draw another candy, 'shield' = blocks your next black tile, 'hop' = move ahead 3 tiles.
-  giftText: { again: 'Draw another candy!', shield: 'A shield that blocks your next black tile!', hop: 'Hop ahead 3 tiles!' },
+  // What a character's pink tile gives you when you land on it: 'again' = draw another candy.
+  giftText: { again: 'Draw another candy!', hop: 'Hop ahead 3 tiles!' },
   kingdoms: [
     { name: 'Rock Candy', gift: 'again', at: [241, 758], color: '#0b9ae4', space: 39, img: 'assets/kingdoms/wintergreen-woods.svg' },
     { name: 'Lemon Drop', gift: 'again', at: [240, 1212], color: '#e4d34b', space: 8, img: 'assets/kingdoms/gummy-peaks.svg' },

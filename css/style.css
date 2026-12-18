@@ -37,7 +37,7 @@ path.shortcut { fill: none; stroke: #ff6fae; stroke-width: 6; stroke-dasharray: 
 .space.sticky polygon { stroke: #7a4a2a; stroke-width: 2; stroke-dasharray: 4 3; }
 .space.shortcut polygon { stroke: #ff3d8b; stroke-width: 3; }
 .space.shortcut text { font-size: 17px; }
-.kingdom-name { font-size: 25px; font-weight: bold; text-anchor: middle; fill: var(--text); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.kingdom-name { font-size: 32px; font-weight: bold; text-anchor: middle; fill: var(--text); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
 .token { transition: x 0.15s, y 0.15s; filter: drop-shadow(0 3px 2px rgba(0,0,0,0.3)); }
 
 #panel {
@@ -159,7 +159,7 @@ dialog select { font: inherit; padding: 4px 8px; margin-right: 12px; }
 #players li.current { background: #ffe3ef; box-shadow: inset 0 0 0 2px #ff6fae; }
 #players img { width: 30px; height: 30px; }
 #players .pname { min-width: 6.5em; }
-#players .bar { flex: 1; height: 10px; background: #f1d6e3; border-radius: 6px; overflow: hidden; }
+#players .bar { flex: 1; height: 16px; background: #f1d6e3; border-radius: 8px; overflow: hidden; }
 #players .bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff6fae, #ffb400); border-radius: 6px; }
 #players .bdg { min-width: 3.2em; text-align: right; }
 #history { margin: 10px 0 0; padding: 8px 0 0 0; border-top: 2px dashed #f1d6e3; list-style: none; text-align: left; font-size: 0.9rem; color: #8a6579; }
@@ -167,7 +167,7 @@ dialog select { font: inherit; padding: 4px 8px; margin-right: 12px; }
 #history li:nth-child(1) { opacity: 0.5; } #history li:nth-child(2) { opacity: 0.7; } #history li:nth-child(3) { opacity: 0.9; }
 
 /* the player whose turn it is has a glowing face on the board */
-.token.current { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #fff) drop-shadow(0 0 12px #fff); }
+.token.current { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #fff); }
 
 /* white buttons with dark writing, so they stand out on the pink page */
 #links button { background: #fff; color: #000; }
@@ -193,7 +193,7 @@ dialog select { font: inherit; padding: 4px 8px; margin-right: 12px; }
 
 /* The progress bar shows how far along the road a player is. The rainbow shows through up to where they are. */
 #players .bar { position: relative; background: linear-gradient(90deg, #9243bc, #0b9ae4, #52c393, #e4d34b, #da8a44, #da545c); }
-#players .bar i { position: absolute; right: 0; top: 0; bottom: 0; background: #f1d6e3; border-radius: 0 6px 6px 0; transition: width 0.3s; }
+#players .bar i { position: absolute; right: 0; top: 0; bottom: 0; background: #f1d6e3; border-radius: 0 8px 8px 0; transition: width 0.3s; }
 
 /* The big "who won" box that pops up over the game */
 #winner { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(255, 166, 201, 0.55); }
@@ -225,3 +225,10 @@ dialog select { font: inherit; padding: 4px 8px; margin-right: 12px; }
 #turn-toast { position: fixed; top: 140px; left: 50%; transform: translateX(-50%); z-index: 55; display: flex; align-items: center; gap: 10px; background: #fff; border: 4px solid #ff6fae; border-radius: 999px; padding: 6px 20px 6px 10px; font: 400 1.6rem "Lilita One", sans-serif; color: #c2477a; box-shadow: 0 6px 18px rgba(0,0,0,0.25); animation: pop 0.35s ease-out; pointer-events: none; }
 #turn-toast[hidden] { display: none; }
 #turn-toast img { width: 40px; height: 40px; }
+
+/* "What the tiles mean" key (only when the screen is big enough to have room) */
+#legend { display: none; list-style: none; margin: 6px 0 0; padding: 0; text-align: left; font-size: 0.95rem; font-weight: 600; }
+#legend li { display: flex; align-items: center; gap: 10px; padding: 3px 8px; }
+#legend i { width: 26px; height: 16px; border-radius: 4px; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
+#legend i.rb { background: linear-gradient(90deg, #9243bc 0 16.6%, #0b9ae4 0 33.3%, #52c393 0 50%, #e4d34b 0 66.6%, #da8a44 0 83.3%, #da545c 0); }
+@media (min-width: 860px) and (min-height: 800px) { #legend { display: block; } }

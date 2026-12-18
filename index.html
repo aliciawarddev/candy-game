@@ -34,7 +34,7 @@
       <li><b>Pink card:</b> hop to that character's pink tile. <b>Rainbow card:</b> go to the next rainbow and zoom ahead. <b>Black card:</b> bad luck, you go to the next black tile.</li>
       <li><b>Pink tiles:</b> each character has one. Land on it and you get to draw another candy!</li>
       <li><b>Rainbow tile:</b> land on the start of a rainbow and you ride it ahead.</li>
-      <li><b>Black tile:</b> you miss your next turn (a shield stops this). It is the only bad tile.</li>
+      <li><b>Black tile:</b> you miss your next turn. It is the only bad tile.</li>
       <li>Nobody ever moves backwards. If you land on a tile someone is already on, you hop ahead to the next free one.</li>
     </ul>
     <button id="help-close" type="button">Got it!</button>
@@ -57,6 +57,11 @@
       <button id="again" hidden>Play again</button>
       <ul id="players" aria-label="Players"></ul>
       <ol id="history" aria-label="Recent moves"></ol>
+      <ul id="legend" aria-label="What the tiles mean">
+        <li><i style="background:#ffc8dd"></i> Pink: draw another candy</li>
+        <li><i style="background:#222"></i> Black: miss your next turn</li>
+        <li><i class="rb"></i> Rainbow: take the shortcut</li>
+      </ul>
     </section>
   </main>
   <div id="turn-toast" hidden aria-live="polite"><img id="toast-face" alt=""><span id="toast-text"></span></div>
