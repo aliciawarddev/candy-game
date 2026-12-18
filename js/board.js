@@ -169,7 +169,6 @@ const Board = (() => {
 
     CONFIG.kingdoms.forEach(k => {
       const s = spaces[k.space];
-      el('image', { href: k.img, x: s.x - 30, y: s.y - 92, width: 60, height: 60 }, svg);
       el('text', { x: s.x, y: s.y - 28, class: 'kingdom-name' }, svg).textContent = k.name;
     });
 
