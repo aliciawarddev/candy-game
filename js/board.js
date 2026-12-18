@@ -2,7 +2,7 @@
 const Board = (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const W = 1000, H = 1440; // the board is tall (like a phone screen)
-  const CIRCLE = 100; // size of each character's circle
+  const CIRCLE = 150; // size (radius) of each area picture
   const TOKEN = 68;   // size of each player's face
   const rainbowForward = {}; // for each rainbow end tile: do the stripes run the same way as the road?
   let spaces = [], tile = 36; // tile = how wide the road is
@@ -160,14 +160,18 @@ const Board = (() => {
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     // a soft colored circle for each character: the open space where their picture will go
     CONFIG.kingdoms.forEach(k => {
-      el('circle', { cx: k.at[0], cy: k.at[1], r: CIRCLE, fill: k.color }, svg); // (the colored circle shows if a picture is missing)
-      if (k.img) {
-        const id = 'clip-' + k.space, cp = el('clipPath', { id }, svg);
-        el('circle', { cx: k.at[0], cy: k.at[1], r: CIRCLE }, cp);
-        const im = el('image', { href: k.img, x: k.at[0] - CIRCLE, y: k.at[1] - CIRCLE, width: CIRCLE * 2, height: CIRCLE * 2, 'clip-path': 'url(#' + id + ')', preserveAspectRatio: 'xMidYMid slice' }, svg);
-        im.addEventListener('error', () => im.remove());
-      }
-      el('circle', { cx: k.at[0], cy: k.at[1], r: CIRCLE, fill: 'none', stroke: '#ffffff', 'stroke-width': 8 }, svg); // white ring
+      const [cx, cy] = k.at;
+      if (!k.img) { el('circle', { cx, cy, r: CIRCLE, fill: k.color }, svg); return; }
+      // the picture fades softly into the board: a mask that is solid in the middle and see-through at the edge
+      const defs = el('defs', {}, svg), gid = 'fade-' + k.space;
+      const grad = el('radialGradient', { id: gid }, defs);
+      el('stop', { offset: '0', 'stop-color': '#fff' }, grad);
+      el('stop', { offset: '0.62', 'stop-color': '#fff' }, grad);
+      el('stop', { offset: '1', 'stop-color': '#000' }, grad);
+      const mask = el('mask', { id: 'mask-' + k.space, maskUnits: 'userSpaceOnUse', x: cx - CIRCLE, y: cy - CIRCLE, width: CIRCLE * 2, height: CIRCLE * 2 }, defs);
+      el('rect', { x: cx - CIRCLE, y: cy - CIRCLE, width: CIRCLE * 2, height: CIRCLE * 2, fill: 'url(#' + gid + ')' }, mask);
+      const im = el('image', { href: k.img, x: cx - CIRCLE, y: cy - CIRCLE, width: CIRCLE * 2, height: CIRCLE * 2, mask: 'url(#mask-' + k.space + ')', preserveAspectRatio: 'xMidYMid slice' }, svg);
+      im.addEventListener('error', () => { im.remove(); el('circle', { cx, cy, r: CIRCLE * 0.8, fill: k.color }, svg); }); // (a plain colored circle if a picture is missing)
     });
     const d = 'M' + pts.map(p => p.join(',')).join(' L');
     el('path', { d, class: 'road-edge', style: 'stroke-width:' + (tile + 14) }, svg); // white outline: 7 wider on each side of the road
@@ -199,7 +203,7 @@ const Board = (() => {
     CONFIG.kingdoms.forEach(k => {
       const s = spaces[k.space];
       // a name tag in the character's color, with black or white writing (whichever is easier to read)
-      const ty = k.at[1] + CIRCLE - 6; // near the bottom of the character's circle
+      const ty = k.at[1] + CIRCLE * 0.72; // near the bottom of the picture
       const w = k.name.length * 16 + 30;
       const r = parseInt(k.color.slice(1, 3), 16), gr = parseInt(k.color.slice(3, 5), 16), b = parseInt(k.color.slice(5, 7), 16);
       const ink = 0.299 * r + 0.587 * gr + 0.114 * b > 140 ? '#000000' : '#ffffff';
