@@ -50,7 +50,7 @@ const Game = (() => {
     $('card-img').hidden = card.type !== 'kingdom';
     if (card.type === 'kingdom') $('card-img').src = card.kingdom.img;
     $('card-text').textContent = card.type === 'kingdom' ? card.kingdom.name
-      : (card.times === 2 ? card.color.name + ' x2' : card.color.name);
+      : (card.kingdom ? 'pink: ' + card.kingdom.name : card.times === 2 ? card.color.name + ' x2' : card.color.name);
   }
 
   // What happens on the space you land on.
@@ -81,7 +81,7 @@ const Game = (() => {
   async function drawCandy() {
     if (busy || over) return;
     busy = true; updateTurn();
-    const card = Cards.draw();
+    const card = Cards.draw(pos[turn]);
     showCard(card);
     say(who() + ' drew a candy: ' + Cards.describe(card));
     await wait(1300);
