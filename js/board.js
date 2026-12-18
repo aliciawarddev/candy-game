@@ -170,7 +170,7 @@ const Board = (() => {
 
     spaces.forEach((s, i) => {
       // the tile where the rainbow starts looks like any other tile (no arrow, no outline)
-      const plain = CONFIG.shortcuts.some(sc => sc.rainbow && sc.from === i);
+      const plain = true; // no special outline or dots on any tile (the game still knows which ones are Sticky Syrup or shortcut starts)
       const kind = plain ? '' : kindOf(i);
       const g = el('g', { class: 'space ' + kind }, svg);
       const fill = s.color ? s.color.hex : '#ffffff';
