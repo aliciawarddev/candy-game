@@ -30,7 +30,7 @@ const CONFIG = {
     { from: 4, to: 52, name: 'Ribbon Rise', rainbow: true }, // the rainbow: from the 1st blue tile to the 9th blue tile
     { from: 30, to: 42, name: 'Gummy Gap', rainbow: true }, // same colors as the other rainbow
   ],
-  rainbowColors: ['#0b9ae4', '#52c393', '#e4d34b', '#da8a44', '#da545c'], // blue, green, yellow, orange, red
+  rainbowColors: ['#9243bc', '#0b9ae4', '#52c393', '#e4d34b', '#da8a44', '#da545c'], // purple, blue, green, yellow, orange, red
   sticky: [48, 87, 120], // placed where the 1984 board has its three "stay here" spaces
   cardSpaces: [], // star spaces are not used now: you draw a candy every turn instead
   cardBack: 'assets/cards/card-back.svg',

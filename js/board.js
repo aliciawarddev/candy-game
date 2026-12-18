@@ -121,6 +121,7 @@ const Board = (() => {
   function drawRainbow(ai, bi, svg, colors) {
     // Leave each end straight out of the side of its tile (sideways to the road), then curve across the gap.
     const edge = tile / 2 - 1;
+    const stripe = tile / colors.length; // the stripes together are as wide as a tile
     const sideways = (i, toward) => {
       const p = spaces[Math.max(i - 1, 0)], q = spaces[Math.min(i + 1, spaces.length - 1)];
       let dx = q.x - p.x, dy = q.y - p.y; const l = Math.hypot(dx, dy) || 1;
@@ -134,7 +135,7 @@ const Board = (() => {
     const P0 = [A.x + na.nx * edge, A.y + na.ny * edge], P3 = [B.x + nb.nx * edge, B.y + nb.ny * edge];
     const P1 = [P0[0] + na.nx * k, P0[1] + na.ny * k], P2 = [P3[0] + nb.nx * k, P3[1] + nb.ny * k];
     colors.forEach((color, c) => {
-      const off = (c - (colors.length - 1) / 2) * STRIPE; // first color is on the inside, last on the outside
+      const off = (c - (colors.length - 1) / 2) * stripe; // first color is on the inside, last on the outside
       const pts = [];
       for (let i = 0; i <= 50; i++) {
         const t = i / 50, u = 1 - t;
@@ -145,7 +146,7 @@ const Board = (() => {
         const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
         pts.push((x - ty * off).toFixed(1) + ',' + (y + tx * off).toFixed(1));
       }
-      el('path', { d: 'M' + pts.join(' L'), fill: 'none', stroke: color, 'stroke-width': STRIPE + 0.6, 'stroke-linecap': 'butt' }, svg);
+      el('path', { d: 'M' + pts.join(' L'), fill: 'none', stroke: color, 'stroke-width': stripe + 0.6, 'stroke-linecap': 'butt' }, svg);
     });
   }
 
