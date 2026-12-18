@@ -126,12 +126,13 @@ const Game = (() => {
     const dark = 0.299 * r + 0.587 * g + 0.114 * b < 160;
     front.style.color = dark ? '#fff' : '#3a1a2a';
     front.classList.toggle('lightink', dark);
-    $('card-img').hidden = true;
+    $('card-img').hidden = !(card.kingdom && card.kingdom.symbol);
+    if (!$('card-img').hidden) $('card-img').src = card.kingdom.symbol;
     front.classList.toggle('rainbowcard', card.color === CONFIG.rainbowTileColor);
     $('card-text').textContent = card.kingdom ? 'pink: ' + card.kingdom.name
       : (card.times > 1 ? card.color.name + ' x' + card.times : card.color.name);
     // long names (like Peppermint) get a smaller size so they fit on the card
-    front.style.fontSize = Math.max(...$('card-text').textContent.split(' ').map(w => w.length)) > 8 ? '1.25rem' : '';
+    front.style.fontSize = card.kingdom ? '1rem' : Math.max(...$('card-text').textContent.split(' ').map(w => w.length)) > 8 ? '1.25rem' : '';
   }
 
   // Two players can't share a tile: if you land on someone, you hop ahead to the next free tile.
