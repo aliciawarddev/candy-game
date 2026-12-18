@@ -169,13 +169,13 @@ const Board = (() => {
     };
     // the START and FINISH words are in the way too
     const f0 = spaces[0], f1 = spaces[spaces.length - 1], words = [];
-    for (let x = 0; x <= 150; x += 15) { words.push([f0.x + 56 + x, f0.y + 10], [f1.x + 44 + x, f1.y + 2]); }
+    for (let x = 0; x <= 150; x += 15) { words.push([f0.x + 56 + x, f0.y + 10], [f1.x - 40 - x, f1.y + 2]); }
     const wordGap = (x, y) => Math.min(...words.map(([wx, wy]) => Math.hypot(x - wx, y - wy))) - 26;
     // each picture sits where it has the most room (a small nudge from its spot in config.js), and is made as big as fits
     const roomAt = (x, y) => Math.min(gapTo(x, y), wordGap(x, y), x, W - x, y, H - y) - 14;
     CONFIG.kingdoms.forEach(k => {
       let best = { p: k.at, room: roomAt(k.at[0], k.at[1]) };
-      for (let dx = -80; dx <= 80; dx += 10) for (let dy = -80; dy <= 80; dy += 10) {
+      for (let dx = -110; dx <= 110; dx += 10) for (let dy = -110; dy <= 110; dy += 10) {
         const x = k.at[0] + dx, y = k.at[1] + dy, room = roomAt(x, y);
         if (room > best.room + 1) best = { p: [x, y], room };
       }
@@ -244,7 +244,7 @@ const Board = (() => {
     // the words START and FINISH, next to the first and last tiles
     const first = spaces[0], end = spaces[spaces.length - 1];
     el('text', { x: first.x + 56, y: first.y + 22, class: 'edge-label' }, svg).textContent = 'START';
-    el('text', { x: end.x + 44, y: end.y + 14, class: 'edge-label' }, svg).textContent = 'FINISH';
+    el('text', { x: end.x - 40, y: end.y + 12, class: 'edge-label', 'text-anchor': 'end' }, svg).textContent = 'FINISH'; // (to the left of the last tile)
 
     // one face per player, plus a little badge above it (for a missed turn)
     return players.map(p => {

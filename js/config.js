@@ -33,7 +33,7 @@ const CONFIG = {
     { name: 'Peppermint', gift: 'again', at: [248, 252], color: '#f23535', space: 70, img: 'assets/areas/candy-canes.png', symbol: 'assets/symbols/candy-cane.png' },
     { name: 'Gumdrop', gift: 'again', at: [727, 495], color: '#a24ec6', space: 55, img: 'assets/areas/gumdrops.png', symbol: 'assets/symbols/gumdrop.png' },
     { name: 'Licorice', gift: 'again', at: [728, 1008], color: '#46a836', space: 24, img: 'assets/areas/licorice.png', symbol: 'assets/symbols/licorice.png' },
-    { name: 'Cotton Candy', gift: 'again', at: [828, 215], color: '#ffa6c9', space: 61, img: 'assets/areas/cotton-candy.png', symbol: 'assets/symbols/cotton-candy.png' },
+    { name: 'Cotton Candy', gift: 'again', at: [828, 215], color: '#ffa6c9', space: 63, img: 'assets/areas/cotton-candy.png', symbol: 'assets/symbols/cotton-candy.png' },
   ],
   // Land on "from" and you zoom ahead to "to"
   shortcuts: [
@@ -50,7 +50,7 @@ const CONFIG = {
   rainbowTileColor: { name: 'rainbow', hex: '#ffffff' }, // the tile at each end of a rainbow
   blackAfter: [12, 25, 37, 49, 61, 73], // where the black (lose a turn) tiles go
   rainbowTiles: [ // the two ends of each rainbow, each one is its own tile
-    { after: 22, id: 'ribbon-a' }, { after: 35, id: 'ribbon-b' },
+    { after: 22, id: 'ribbon-a' }, { after: 36, id: 'ribbon-b' },
     { after: 52, id: 'arch-a' }, { after: 67, id: 'arch-b' },
   ],
 };
