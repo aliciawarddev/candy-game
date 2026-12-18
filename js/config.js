@@ -50,7 +50,7 @@ const CONFIG = {
   rainbowTileColor: { name: 'rainbow', hex: '#ffffff' }, // the tile at each end of a rainbow
   blackAfter: [12, 25, 37, 49, 61, 73], // where the black (lose a turn) tiles go
   rainbowTiles: [ // the two ends of each rainbow, each one is its own tile
-    { after: 22, id: 'ribbon-a' }, { after: 36, id: 'ribbon-b' },
+    { after: 22, id: 'ribbon-a' }, { after: 37, id: 'ribbon-b' },
     { after: 52, id: 'arch-a' }, { after: 67, id: 'arch-b' },
   ],
 };
@@ -63,8 +63,8 @@ const CONFIG = {
   CONFIG.kingdoms.forEach((k, i) => {
     inserts.push({ after: k.space, type: 'pink' });
   });
-  CONFIG.blackAfter.forEach(n => inserts.push({ after: n, type: 'black' }));
   CONFIG.rainbowTiles.forEach(r => inserts.push({ after: r.after, type: 'rainbow', id: r.id }));
+  CONFIG.blackAfter.forEach(n => inserts.push({ after: n, type: 'black' }));
 
   const shift = n => n + inserts.filter(x => x.after < n).length; // colored tile number -> real space number
   CONFIG.kingdoms.forEach(k => { k.space = shift(k.space); });

@@ -14,7 +14,7 @@ const Game = (() => {
   const wait = ms => { const g = gen; return new Promise((res, rej) => setTimeout(() => (g === gen ? res() : rej(STALE)), ms * pace())); };
 
   // Saving: the game is remembered in this browser, so you can visit the Biomes or Cards page and come back.
-  const SAVE_KEY = 'sugarRoadSave-88'; // (changes when the board changes, so an old saved game is never loaded onto a new board)
+  const SAVE_KEY = 'sugarRoadSave-89'; // (changes when the board changes, so an old saved game is never loaded onto a new board)
   function save() { localStorage.setItem(SAVE_KEY, JSON.stringify({ settings, pos, skip, turn })); }
   function loadSave() {
     try {
