@@ -42,7 +42,7 @@ const Game = (() => {
     c.hidden = false;
     c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip'); // lift off the pile and flip over
     const front = $('card-front');
-    front.style.background = card.type !== 'color' ? '#fff' : card.color === CONFIG.rainbowTileColor ? 'linear-gradient(90deg,' + CONFIG.rainbowColors.join(',') + ')' : card.color.hex;
+    front.style.background = card.type !== 'color' ? '#fff' : card.color === CONFIG.rainbowTileColor ? 'linear-gradient(90deg,' + CONFIG.rainbowColors.map((c, i, a) => c + ' ' + (i * 100 / a.length) + '% ' + ((i + 1) * 100 / a.length) + '%').join(',') + ')' : card.color.hex;
     // white writing on dark cards (purple, blue, red), dark writing on light ones
     const hex = card.type === 'color' ? card.color.hex : '#ffffff';
     const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
