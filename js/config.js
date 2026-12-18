@@ -1,6 +1,7 @@
 // All names, pictures and board settings live here. Change these to customize the game.
 const CONFIG = {
-  totalSpaces: 129, // worked out below: Start + 128 colored tiles + the extra pink, black and rainbow tiles
+  totalSpaces: 87, // worked out below: Start + the colored tiles + the extra pink, black and rainbow tiles
+  coloredTiles: 86, // how many colored tiles there are. 86 starts on red and ends on the 15th purple (it must be 2 more than a multiple of 6)
   // The colors repeat along the road in this order (read from the 1984 board: it starts red and ends purple).
   colors: [
     { name: 'red', hex: '#da545c' },
@@ -23,12 +24,12 @@ const CONFIG = {
     { name: 'Gizmo Bot', img: 'assets/players/cpu3.svg', cpu: true },
   ],
   kingdoms: [
-    { name: 'Rock Candy', at: [241, 758], color: '#0b9ae4', space: 57, img: 'assets/kingdoms/wintergreen-woods.svg' },
-    { name: 'Lemon Drop', at: [240, 1212], color: '#e4d34b', space: 12, img: 'assets/kingdoms/gummy-peaks.svg' },
-    { name: 'Peppermint', at: [219, 244], color: '#da545c', space: 105, img: 'assets/kingdoms/swirl-pop-forest.svg' },
-    { name: 'Grape Gumdrop', at: [727, 495], color: '#9243bc', space: 82, img: 'assets/kingdoms/sorbet-sea.svg' },
-    { name: 'Sour Apple', at: [746, 1015], color: '#52c393', space: 35, img: 'assets/kingdoms/treacle-marsh.svg' },
-    { name: 'Cotton Candy', at: [833, 125], color: '#ffa6c9', space: 128, img: 'assets/kingdoms/sugarcrown-palace.svg' }, // keep this one last (the final tile)
+    { name: 'Rock Candy', at: [241, 758], color: '#0b9ae4', space: 39, img: 'assets/kingdoms/wintergreen-woods.svg' },
+    { name: 'Lemon Drop', at: [240, 1212], color: '#e4d34b', space: 8, img: 'assets/kingdoms/gummy-peaks.svg' },
+    { name: 'Peppermint', at: [219, 244], color: '#da545c', space: 70, img: 'assets/kingdoms/swirl-pop-forest.svg' },
+    { name: 'Grape Gumdrop', at: [727, 495], color: '#9243bc', space: 55, img: 'assets/kingdoms/sorbet-sea.svg' },
+    { name: 'Sour Apple', at: [746, 1015], color: '#52c393', space: 24, img: 'assets/kingdoms/treacle-marsh.svg' },
+    { name: 'Cotton Candy', at: [833, 125], color: '#ffa6c9', space: 86, img: 'assets/kingdoms/sugarcrown-palace.svg' }, // keep this one last (the final tile)
   ],
   // Land on "from" and you zoom ahead to "to"
   shortcuts: [
@@ -39,14 +40,14 @@ const CONFIG = {
   cardBack: 'assets/cards/card-back.svg',
 
   // Extra tiles that sit BETWEEN the colored tiles. "after: 30" means "right after the 30th colored tile".
-  // (The 128 colored tiles are never replaced: these are added in between.)
+  // (The colored tiles are never replaced: these are added in between.)
   pinkColor: { name: 'pink', hex: '#ffc8dd' },   // pink tiles: a pink candy sends you to the next one
   blackColor: { name: 'black', hex: '#222222' }, // black tiles: you miss your next turn
   rainbowTileColor: { name: 'rainbow', hex: '#ffffff' }, // the tile at each end of a rainbow
-  blackAfter: [18, 37, 55, 73, 91, 110], // where the black (lose a turn) tiles go
+  blackAfter: [12, 25, 37, 49, 61, 73], // where the black (lose a turn) tiles go
   rainbowTiles: [ // the two ends of each rainbow, each one is its own tile
-    { after: 31, id: 'ribbon-a' }, { after: 50, id: 'ribbon-b' },
-    { after: 78, id: 'arch-a' }, { after: 99, id: 'arch-b' },
+    { after: 21, id: 'ribbon-a' }, { after: 33, id: 'ribbon-b' },
+    { after: 53, id: 'arch-a' }, { after: 67, id: 'arch-b' },
   ],
 };
 
@@ -68,7 +69,7 @@ const CONFIG = {
   CONFIG.spaceKinds = ['start']; // what is each space? '', 'pink', 'black' or 'rainbow'
   const ids = {};
   const colorOf = { pink: CONFIG.pinkColor, black: CONFIG.blackColor, rainbow: CONFIG.rainbowTileColor };
-  for (let n = 1; n <= 128; n++) {
+  for (let n = 1; n <= CONFIG.coloredTiles; n++) {
     CONFIG.spaceColors.push(CONFIG.colors[(n - 1) % CONFIG.colors.length]);
     CONFIG.spaceKinds.push('');
     inserts.filter(x => x.after === n).forEach(x => {

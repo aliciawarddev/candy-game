@@ -6,6 +6,17 @@ const Game = (() => {
   let settings = { humans: 1, bots: 1 }; // how many people and how many computers (2 to 4 players in all)
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
+  // Saving: the game is remembered in this browser, so you can visit the Characters or Cards page and come back.
+  const SAVE_KEY = 'sugarRoadSave-86'; // (changes when the board changes, so an old saved game is never loaded onto a new board)
+  function save() { localStorage.setItem(SAVE_KEY, JSON.stringify({ settings, pos, skip, turn })); }
+  function loadSave() {
+    try {
+      const s = JSON.parse(localStorage.getItem(SAVE_KEY));
+      const n = s.settings.humans + s.settings.bots;
+      return (n >= 2 && n <= 4 && s.pos.length === n && s.skip.length === n && s.pos.every(p => p >= 0 && p < last()) && s.turn >= 0 && s.turn < n) ? s : null;
+    } catch (e) { return null; }
+  }
+
   function say(text) { $('message').textContent = text; }
   function who() { return players[turn].name; }
   const OFFSETS = { 2: [-12, 12], 3: [-18, 0, 18], 4: [-21, -7, 7, 21] };
@@ -13,18 +24,21 @@ const Game = (() => {
   const onlyOneHuman = () => players.filter(p => !p.cpu).length === 1;
 
   // Start a new game with the people and computers chosen in the setup box.
-  function start() {
+  function start(saved) {
     players = CONFIG.humans.slice(0, settings.humans).concat(CONFIG.bots.slice(0, settings.bots));
     tokens = Board.render($('board'), players);
-    pos = players.map(() => 0);
-    skip = players.map(() => false);
-    turn = 0; busy = false; over = false;
+    pos = saved ? saved.pos : players.map(() => 0);
+    skip = saved ? saved.skip : players.map(() => false);
+    turn = saved ? saved.turn : 0; busy = false; over = false;
     Cards.build();
     tokens.forEach((t, i) => place(i));
     $('card').hidden = true;
     $('again').hidden = true;
     updateTurn();
-    say('Tap the candy pile to start your trip to Sugarcrown Palace!');
+    save();
+    if (!saved) say('Tap the candy pile to start your trip to Sugarcrown Palace!');
+    else if (players[turn].cpu) { say('Welcome back! ' + who() + ' is thinking...'); CPU.takeTurn(drawCandy); }
+    else say('Welcome back! Your game was saved. ' + (onlyOneHuman() ? 'Tap the candy pile.' : who() + ', tap the candy pile.'));
   }
 
   function updateTurn() {
@@ -110,7 +124,7 @@ const Game = (() => {
       await land();
     }
     if (pos[turn] >= last()) {
-      over = true;
+      over = true; localStorage.removeItem(SAVE_KEY);
       say(players[turn].cpu ? who() + ' reached Sugarcrown Palace first. Try again!'
         : onlyOneHuman() ? 'You reached Sugarcrown Palace! You win!' : who() + ' reached Sugarcrown Palace and wins!');
       $('again').hidden = false;
@@ -121,7 +135,7 @@ const Game = (() => {
     if (dest !== start && Board.kindOf(pos[turn]) === 'pink') {
       say(who() + ' landed on a pink tile: draw another candy!');
       await wait(1300);
-      busy = false; updateTurn();
+      busy = false; updateTurn(); save();
       if (players[turn].cpu) CPU.takeTurn(drawCandy);
       else say('Pink tile! Tap the candy pile again.');
       return;
@@ -137,7 +151,7 @@ const Game = (() => {
       await wait(1300);
       return nextTurn();
     }
-    busy = false; updateTurn();
+    busy = false; updateTurn(); save();
     if (players[turn].cpu) { say(who() + ' is thinking...'); CPU.takeTurn(drawCandy); }
     else say(onlyOneHuman() ? 'Your turn! Tap the candy pile.' : who() + ', tap the candy pile!');
   }
@@ -157,7 +171,7 @@ const Game = (() => {
 
   window.addEventListener('DOMContentLoaded', () => {
     $('deck').addEventListener('click', () => { if (!$('deck').classList.contains('off')) drawCandy(); });
-    $('again').addEventListener('click', openSetup);
+    $('again').addEventListener('click', openSetup); // (a finished game is no longer saved)
     $('humans').addEventListener('change', checkSetup);
     $('bots').addEventListener('change', checkSetup);
     $('setup-go').addEventListener('click', e => {
@@ -169,6 +183,8 @@ const Game = (() => {
     $('help-open').addEventListener('click', () => $('help').showModal());
     $('help-close').addEventListener('click', () => $('help').close());
     $('setup').addEventListener('cancel', e => e.preventDefault()); // the box can only be closed with Start
+    const saved = loadSave(); // a game already in progress? carry on with it
+    if (saved) { settings = saved.settings; start(saved); return; }
     Board.render($('board'), []); // show the empty board behind the box
     openSetup(); // ask who is playing before the first game
   });
