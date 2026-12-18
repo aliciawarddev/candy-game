@@ -13,7 +13,7 @@ body {
 }
 /* The title: fat letters filled with candy-cane stripes, edged in white and then dark pink (three layers stacked) */
 header h1 { position: relative; isolation: isolate; display: table; margin: 14px auto 8px; font-size: 4rem; font-weight: 900; letter-spacing: 4px; line-height: 1.1; font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; text-align: center; }
-header h1 span { color: transparent; background: repeating-linear-gradient(45deg, #ff4f8b 0 12px, #fff4f8 12px 24px); -webkit-background-clip: text; background-clip: text; }
+header h1 span { color: transparent; background: repeating-linear-gradient(45deg, #ff4f8b 0 3px, #fff4f8 3px 6px); -webkit-background-clip: text; background-clip: text; }
 header h1::before, header h1::after { content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; text-align: center; -webkit-text-stroke-style: solid; }
 header h1::before { z-index: -2; color: #c2477a; -webkit-text-stroke-width: 14px; -webkit-text-stroke-color: #c2477a; }
 header h1::after { z-index: -1; color: #fff; -webkit-text-stroke-width: 7px; -webkit-text-stroke-color: #fff; }
