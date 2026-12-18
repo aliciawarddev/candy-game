@@ -3,6 +3,7 @@ const Board = (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const W = 1000, H = 1440; // the board is tall (like a phone screen)
   const CIRCLE = 100; // size of each character's circle
+  const rainbowForward = {}; // for each rainbow end tile: do the stripes run the same way as the road?
   let spaces = [], tile = 36; // tile = how wide the road is
   let roadPts = [], roadLens = [], step = 36; // the road line, distance along it, and distance between spaces
 
@@ -17,9 +18,9 @@ const Board = (() => {
 
   // One space of the road: a piece of the road itself, bending the way the road bends.
   // "extra" makes it a little wider on each side (used for the gold ring around places).
-  function tileShape(i, extra, attrs, parent, side0 = -1, side1 = 1) {
+  function tileShape(i, extra, attrs, parent, side0 = -1, side1 = 1, f0 = 0, f1 = 1) {
     const half = tile / 2 + extra, total = roadLens[roadLens.length - 1];
-    const from = i * step, to = Math.min(total, (i + 1) * step);
+    const a = i * step, b = Math.min(total, (i + 1) * step), from = a + (b - a) * f0, to = a + (b - a) * f1;
     const left = [], right = [];
     for (let k = 0; k <= 8; k++) {
       const p = pointAt(from + ((to - from) * k) / 8);
@@ -128,6 +129,11 @@ const Board = (() => {
     };
     const A = spaces[ai], B = spaces[bi];
     const na = sideways(ai, B), nb = sideways(bi, A);
+    // which way round the stripes go on each end tile, so they line up with the rainbow's stripes
+    const tdir = i => { const p = spaces[Math.max(i - 1, 0)], q = spaces[Math.min(i + 1, spaces.length - 1)], l = Math.hypot(q.x - p.x, q.y - p.y) || 1; return { x: (q.x - p.x) / l, y: (q.y - p.y) / l }; };
+    const forward = (i, dx, dy) => { const t = tdir(i); return -dy * t.x + dx * t.y > 0; };
+    rainbowForward[ai] = forward(ai, na.nx, na.ny);
+    rainbowForward[bi] = forward(bi, -nb.nx, -nb.ny);
     const len = Math.hypot(B.x - A.x, B.y - A.y), k = len * 0.4;
     const P0 = [A.x + na.nx * edge, A.y + na.ny * edge], P3 = [B.x + nb.nx * edge, B.y + nb.ny * edge];
     const P1 = [P0[0] + na.nx * k, P0[1] + na.ny * k], P2 = [P3[0] + nb.nx * k, P3[1] + nb.ny * k];
@@ -178,7 +184,7 @@ const Board = (() => {
       if (kind === 'rainbow') {
         // a rainbow tile: the six rainbow colors side by side across the tile
         const cols = CONFIG.rainbowColors;
-        cols.forEach((c, k) => tileShape(i, 0, { fill: c }, g, 1 - (2 * (k + 1)) / cols.length, 1 - (2 * k) / cols.length));
+        cols.forEach((c, k) => { const j = rainbowForward[i] ? k : cols.length - 1 - k; tileShape(i, 0, { fill: c }, g, -1, 1, j / cols.length, (j + 1) / cols.length); });
       }
       if (i === 0) el('text', { x: s.x, y: s.y + 5 }, g).textContent = 'GO';
     });
