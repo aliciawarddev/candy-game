@@ -204,11 +204,19 @@ const Board = (() => {
     return CONFIG.players.map(p => el('image', { href: p.img, width: 34, height: 34, class: 'token' }, svg));
   }
 
+  // Draw a pulsing gold ring around a tile (or remove it when index is null).
+  function highlight(svg, index) {
+    svg.querySelectorAll('.target-ring').forEach(e => e.remove());
+    if (index == null) return;
+    const ring = tileShape(index, 3, { class: 'target-ring' }, null);
+    svg.insertBefore(ring, svg.querySelector('.token'));
+  }
+
   function placeToken(token, index, offset) {
     const s = spaces[index];
     token.setAttribute('x', s.x - 17 + offset);
     token.setAttribute('y', s.y - 24);
   }
 
-  return { render, placeToken, kindOf, get spaces() { return spaces; } };
+  return { render, placeToken, highlight, kindOf, get spaces() { return spaces; } };
 })();

@@ -40,6 +40,7 @@ const Game = (() => {
   function showCard(card) {
     const c = $('card');
     c.hidden = false;
+    c.classList.remove('deal'); void c.offsetWidth; c.classList.add('deal'); // slide out of the deck and flip
     c.style.background = card.type !== 'color' ? '#fff' : card.color === CONFIG.rainbowTileColor ? 'linear-gradient(90deg,' + CONFIG.rainbowColors.join(',') + ')' : card.color.hex;
     // white writing on dark cards (purple, blue, red), dark writing on light ones
     const hex = card.type === 'color' ? card.color.hex : '#ffffff';
@@ -85,7 +86,7 @@ const Game = (() => {
     await wait(1300);
     const dest = Cards.target(card, pos[turn]);
     if (dest === pos[turn]) { say((card.color ? "No " + card.color.name + " space ahead, so " : "") + who() + " stays put."); await wait(900); }
-    else { await walkTo(dest); await land(); }
+    else { Board.highlight($('board'), dest); await wait(900); await walkTo(dest); Board.highlight($('board'), null); await land(); }
     if (pos[turn] >= last()) {
       over = true;
       say(CONFIG.players[turn].cpu ? who() + ' reached Sugarcrown Palace first. Try again!'
