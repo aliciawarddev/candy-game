@@ -3,6 +3,7 @@ const Board = (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const W = 1000, H = 1440; // the board is tall (like a phone screen)
   const CIRCLE = 100; // size of each character's circle
+  const TOKEN = 52;   // size of each player's face
   const rainbowForward = {}; // for each rainbow end tile: do the stripes run the same way as the road?
   let spaces = [], tile = 36; // tile = how wide the road is
   let roadPts = [], roadLens = [], step = 36; // the road line, distance along it, and distance between spaces
@@ -191,23 +192,23 @@ const Board = (() => {
     CONFIG.kingdoms.forEach(k => {
       const s = spaces[k.space];
       // a name tag in the character's color, with black or white writing (whichever is easier to read)
-      const ty = k.at[1] + CIRCLE - 22; // near the bottom of the character's circle
-      const w = k.name.length * 8.6 + 16;
+      const ty = k.at[1] + CIRCLE - 12; // near the bottom of the character's circle
+      const w = k.name.length * 12.5 + 26;
       const r = parseInt(k.color.slice(1, 3), 16), gr = parseInt(k.color.slice(3, 5), 16), b = parseInt(k.color.slice(5, 7), 16);
       const ink = 0.299 * r + 0.587 * gr + 0.114 * b > 140 ? '#000000' : '#ffffff';
-      el('rect', { x: k.at[0] - w / 2, y: ty - 16, width: w, height: 22, rx: 8, fill: k.color, stroke: '#ffffff', 'stroke-width': 2 }, svg);
+      el('rect', { x: k.at[0] - w / 2, y: ty - 25, width: w, height: 36, rx: 14, fill: k.color, stroke: '#ffffff', 'stroke-width': 3 }, svg);
       const t = el('text', { x: k.at[0], y: ty, class: 'kingdom-name', style: `fill:${ink};stroke:none` }, svg);
       t.textContent = k.name;
     });
 
     // the words START and FINISH, next to the first and last tiles
     const first = spaces[0], end = spaces[spaces.length - 1];
-    el('text', { x: first.x + 52, y: first.y + 52, class: 'edge-label' }, svg).textContent = 'START';
-    el('text', { x: end.x + 44, y: end.y - 2, class: 'edge-label' }, svg).textContent = 'FINISH';
+    el('text', { x: first.x + 56, y: first.y + 22, class: 'edge-label' }, svg).textContent = 'START';
+    el('text', { x: end.x + 44, y: end.y + 14, class: 'edge-label' }, svg).textContent = 'FINISH';
 
     // one face per player, plus a little badge above it (for a shield or a missed turn)
     return players.map(p => {
-      const token = el('image', { href: p.img, width: 34, height: 34, class: 'token' }, svg);
+      const token = el('image', { href: p.img, width: TOKEN, height: TOKEN, class: 'token' }, svg);
       token.badge = el('text', { class: 'badge', 'text-anchor': 'middle' }, svg);
       return token;
     });
@@ -223,9 +224,9 @@ const Board = (() => {
 
   function placeToken(token, index, offset) {
     const s = spaces[index];
-    token.setAttribute('x', s.x - 17 + offset);
-    token.setAttribute('y', s.y - 24);
-    if (token.badge) { token.badge.setAttribute('x', s.x + offset); token.badge.setAttribute('y', s.y - 28); }
+    token.setAttribute('x', s.x - TOKEN / 2 + offset);
+    token.setAttribute('y', s.y - TOKEN + 12);
+    if (token.badge) { token.badge.setAttribute('x', s.x + offset); token.badge.setAttribute('y', s.y - TOKEN - 2); }
   }
 
   return { render, placeToken, highlight, kindOf, get spaces() { return spaces; } };

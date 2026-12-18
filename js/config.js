@@ -33,7 +33,7 @@ const CONFIG = {
     { name: 'Peppermint', gift: 'hop', at: [219, 244], color: '#da545c', space: 70, img: 'assets/kingdoms/swirl-pop-forest.svg' },
     { name: 'Grape Gumdrop', gift: 'shield', at: [727, 495], color: '#9243bc', space: 55, img: 'assets/kingdoms/sorbet-sea.svg' },
     { name: 'Sour Apple', gift: 'again', at: [746, 1015], color: '#52c393', space: 24, img: 'assets/kingdoms/treacle-marsh.svg' },
-    { name: 'Cotton Candy', at: [833, 125], color: '#ffa6c9', space: 86, img: 'assets/kingdoms/sugarcrown-palace.svg' }, // keep this one last (the final tile)
+    { name: 'Cotton Candy', at: [860, 185], color: '#ffa6c9', space: 86, img: 'assets/kingdoms/sugarcrown-palace.svg' }, // keep this one last (the final tile)
   ],
   // Land on "from" and you zoom ahead to "to"
   shortcuts: [

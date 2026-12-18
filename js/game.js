@@ -24,10 +24,18 @@ const Game = (() => {
     } catch (e) { return null; }
   }
 
-  function say(text) { $('message').textContent = text; }
+  // The newest message is shown big; the few before it are listed small underneath.
+  let history = [];
+  function say(text) {
+    $('message').textContent = text;
+    if (/thinking|andy pile/.test(text)) return; // (leave out the "tap the pile" reminders)
+    history.push(text);
+    $('history').innerHTML = '';
+    history.slice(-4, -1).reverse().forEach(t => { const li = document.createElement('li'); li.textContent = t; $('history').appendChild(li); });
+  }
   function who() { return players[turn].name; }
-  const OFFSETS = { 2: [-12, 12], 3: [-18, 0, 18], 4: [-21, -7, 7, 21] };
-  function place(i) { Board.placeToken(tokens[i], pos[i], OFFSETS[players.length][i]); }
+  const OFFSETS = { 2: [-17, 17], 3: [-26, 0, 26], 4: [-30, -10, 10, 30] };
+  function place(i) { Board.placeToken(tokens[i], pos[i], OFFSETS[players.length][i]); renderPlayers(); }
   const onlyOneHuman = () => players.filter(p => !p.cpu).length === 1;
 
   // A little badge above each token: a shield, or "zzz" for a player who will miss a turn.
@@ -54,6 +62,7 @@ const Game = (() => {
     Cards.build();
     tokens.forEach((t, i) => place(i));
     document.querySelectorAll('.confetti-box').forEach(e => e.remove());
+    history = []; $('history').innerHTML = '';
     $('card').hidden = true;
     $('again').hidden = true;
     updateTurn();
@@ -63,9 +72,28 @@ const Game = (() => {
     else say('Welcome back! Your game was saved. ' + (onlyOneHuman() ? 'Tap the candy pile.' : who() + ', tap the candy pile.'));
   }
 
+  // The player list in the side panel: face, name, how far along the road, and shield / zzz badges.
+  function renderPlayers() {
+    const ul = $('players');
+    ul.innerHTML = '';
+    players.forEach((p, i) => {
+      const li = document.createElement('li');
+      if (i === turn) li.className = 'current';
+      const img = document.createElement('img'); img.src = p.img; img.alt = '';
+      const name = document.createElement('span'); name.className = 'pname'; name.textContent = p.name;
+      const bar = document.createElement('span'); bar.className = 'bar';
+      const fill = document.createElement('i'); fill.style.width = Math.round(pos[i] / last() * 100) + '%'; bar.appendChild(fill);
+      const bdg = document.createElement('span'); bdg.className = 'bdg'; bdg.textContent = (skip[i] ? '💤' : '') + (shield[i] ? '🛡️' : '');
+      li.append(img, name, bar, bdg);
+      ul.appendChild(li);
+    });
+    tokens.forEach((t, i) => t.classList.toggle('current', i === turn && !over));
+  }
+
   function updateTurn() {
     const p = players[turn];
     setBadges();
+    renderPlayers();
     $('turn-img').src = p.img;
     $('turn-name').textContent = p.cpu ? p.name + "'s turn" : (onlyOneHuman() ? 'Your turn' : p.name + "'s turn");
     const off = busy || over || p.cpu;

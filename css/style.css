@@ -37,7 +37,7 @@ path.shortcut { fill: none; stroke: #ff6fae; stroke-width: 6; stroke-dasharray: 
 .space.sticky polygon { stroke: #7a4a2a; stroke-width: 2; stroke-dasharray: 4 3; }
 .space.shortcut polygon { stroke: #ff3d8b; stroke-width: 3; }
 .space.shortcut text { font-size: 17px; }
-.kingdom-name { font-size: 15px; font-weight: bold; text-anchor: middle; fill: var(--text); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.kingdom-name { font-size: 25px; font-weight: bold; text-anchor: middle; fill: var(--text); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
 .token { transition: x 0.15s, y 0.15s; filter: drop-shadow(0 3px 2px rgba(0,0,0,0.3)); }
 
 #panel {
@@ -138,3 +138,46 @@ dialog select { font: inherit; padding: 4px 8px; margin-right: 12px; }
 
 /* START and FINISH words on the board */
 .edge-label { font-family: "Lilita One", "Fredoka", sans-serif; font-size: 40px; letter-spacing: 2px; fill: #fff; stroke: #c2477a; stroke-width: 9px; paint-order: stroke; stroke-linejoin: round; pointer-events: none; }
+
+/* ---- A roomier side panel: bigger pile, player list, recent moves, "tap me" hint ---- */
+#pile { width: 330px; height: 182px; }
+#deck, #card { width: 130px; height: 182px; }
+@keyframes flip {
+  0%   { transform: translate(0, 0) rotateY(0deg); }
+  30%  { transform: translate(0, -55px) rotateY(0deg) scale(1.08); }
+  100% { transform: translate(170px, 0) rotateY(180deg); }
+}
+.face.front { font-size: 1.05rem; }
+#turn { font-size: 1.6rem; }
+#message { font-size: 1.2rem; }
+/* the pile gently bounces when it is a person's turn to draw */
+#deck:not(.off) { animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+#players { list-style: none; margin: 10px 0 0; padding: 0; text-align: left; }
+#players li { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 12px; font-weight: 600; }
+#players li.current { background: #ffe3ef; box-shadow: inset 0 0 0 2px #ff6fae; }
+#players img { width: 30px; height: 30px; }
+#players .pname { min-width: 6.5em; }
+#players .bar { flex: 1; height: 10px; background: #f1d6e3; border-radius: 6px; overflow: hidden; }
+#players .bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff6fae, #ffb400); border-radius: 6px; }
+#players .bdg { min-width: 3.2em; text-align: right; }
+#history { margin: 10px 0 0; padding: 8px 0 0 0; border-top: 2px dashed #f1d6e3; list-style: none; text-align: left; font-size: 0.9rem; color: #8a6579; }
+#history li { padding: 1px 0; }
+#history li:nth-child(1) { opacity: 0.5; } #history li:nth-child(2) { opacity: 0.7; } #history li:nth-child(3) { opacity: 0.9; }
+
+/* the player whose turn it is has a glowing face on the board */
+.token.current { filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px #ffb400); }
+
+/* white buttons with dark writing, so they stand out on the pink page */
+#links button { background: #fff; color: #000; }
+
+@media (min-width: 860px) { #panel { max-width: 460px; } }
+
+/* on small screens keep the panel compact */
+@media (max-width: 859px) {
+  #pile { width: 250px; height: 140px; }
+  #deck, #card { width: 100px; height: 140px; }
+  #players .bar, #history { display: none; }
+  #turn { font-size: 1rem; } #message { font-size: 0.9rem; }
+}
